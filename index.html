@@ -193,7 +193,7 @@ async function api(action,body){var r=await fetch(CFG.api,{method:"POST",headers
 function mapL(a){var o={id:a.id,kind:a.kind,lang:a.language||"vi",day:fmt(a.sent_at),ch:CH[a.chapter]||"",title:a.title||"",body:String(a.content||"").split(/\n+/).filter(Boolean),q:a.interaction_question||"",opts:a.interaction_options||[],itype:a.interaction_type||"none",media:a.media||[],author:a.quote_author,tr:a.quote_translation};if(a.response)R[a.id]={sel:a.response.selected_option,text:a.response.response_text,saved:1};return o}
 async function verifyPin(p){PMSG="";if(!TOKEN||!CFG.api){PMSG="Hãy mở trang bằng liên kết trong thư";return false}
  try{var u=await api("unlock",{token:TOKEN,pin:p});
-  if(!u.data.ok){PMSG=u.data.locked?"Thử lại sau "+(u.data.minutes||15)+" phút":(u.status===401?"Liên kết không còn hiệu lực":"");return false}
+  if(!u.data.ok){PMSG=u.data.locked?"Thử lại sau "+(u.data.minutes||15)+" phút":(u.status===401?(u.data.ok===false?"Liên kết không còn hiệu lực":"Chưa kết nối được máy chủ (lỗi 401, kiểm tra khóa API)"):(u.status>=400&&u.data.ok!==false?"Máy chủ báo lỗi "+u.status:""));return false}
   SESSION=u.data.session;var l=await api("letters",{session:SESSION});if(!l.data.letters){PMSG="Chưa tải được thư, em thử lại nhé";return false}
   L=l.data.letters.map(mapL);if(WANT){var i=L.findIndex(function(x){return x.id===WANT});if(i>=0)cur=i}return true}catch(e){PMSG="Không kết nối được, em thử lại nhé";return false}}
 function list(){$("list").innerHTML=L.map(function(l,i){return '<button class="env" aria-current="'+(i===cur)+'" data-i="'+i+'"><small>'+esc(l.day)+'</small><b>'+esc(l.kind==="quote"?(l.author||"Một câu nói"):l.title)+'</b></button>'}).join("")}
