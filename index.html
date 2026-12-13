@@ -150,6 +150,10 @@ select{font:inherit;font-size:13px;background:var(--bg);color:var(--ink);border:
 .qt{font:italic 500 clamp(26px,5vw,38px)/1.3 "Cormorant Garamond",serif;margin:0 0 14px;animation:rise 1s .4s both}.qa{margin:0 0 18px;font-size:15px;color:var(--mute);animation:rise 1s .8s both}.tr{font:400 22px/1.6 "Charm",cursive;max-width:30em;margin:0;animation:rise 1s 1.2s both}
 .photo img,.photo iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}.yt{position:relative;display:block;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:none}.yt span{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.62);color:#fff;padding:6px 14px;border-radius:999px;font-size:12px}
 .datein{border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:400 20px "Be Vietnam Pro",sans-serif;padding:8px 0}.index{max-height:70vh;overflow:auto}
+
+html,body,button,input,textarea,select,a,#pad,#pad button{touch-action:manipulation}
+button,.envelope,.opt,.env,.mini,#pad button{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+textarea,input{-webkit-user-select:text;user-select:text}
 </style>
 </head>
 <body>
@@ -184,7 +188,7 @@ var HINT={vi:"Em trả lời lúc nào cũng được, không trả lời cũng 
 var SEND={vi:"Gửi",en:"Send",fr:"Envoyer",zh:"发送",ja:"送る"},DONE={vi:"Anh đã nhận rồi. Em đổi ý lúc nào cũng được.",en:"Received. You can change your mind any time.",fr:"Bien reçu. Tu peux changer d’avis quand tu veux.",zh:"收到了，随时可以改。",ja:"受け取りました。いつでも変えて大丈夫です。"};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmt(d){try{return new Date(d).toLocaleDateString("vi-VN",{day:"numeric",month:"long",year:"numeric"})}catch(e){return""}}
-(function(){var p=new URLSearchParams(location.hash.replace(/^#/,"")),k=p.get("k");WANT=p.get("l");if(k){try{localStorage.setItem("dvk",k)}catch(e){}history.replaceState(null,"",location.pathname+location.search)}try{TOKEN=localStorage.getItem("dvk")}catch(e){}})();
+(function(){var h=location.hash,mk=h.match(/[#&]k=([^&]+)/),ml=h.match(/[#&]l=([^&]+)/),k=mk&&mk[1];WANT=ml&&ml[1];if(k){try{localStorage.setItem("dvk",k)}catch(e){}history.replaceState(null,"",location.pathname+location.search)}try{TOKEN=localStorage.getItem("dvk")}catch(e){}})();
 async function api(action,body){var r=await fetch(CFG.api,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+CFG.anon,apikey:CFG.anon},body:JSON.stringify(Object.assign({action:action},body))}),j=null;try{j=await r.json()}catch(e){}return{status:r.status,data:j||{}}}
 function mapL(a){var o={id:a.id,kind:a.kind,lang:a.language||"vi",day:fmt(a.sent_at),ch:CH[a.chapter]||"",title:a.title||"",body:String(a.content||"").split(/\n+/).filter(Boolean),q:a.interaction_question||"",opts:a.interaction_options||[],itype:a.interaction_type||"none",media:a.media||[],author:a.quote_author,tr:a.quote_translation};if(a.response)R[a.id]={sel:a.response.selected_option,text:a.response.response_text,saved:1};return o}
 async function verifyPin(p){PMSG="";if(!TOKEN||!CFG.api){PMSG="Hãy mở trang bằng liên kết trong thư";return false}
