@@ -65,13 +65,13 @@ main{max-width:1000px;margin:0 auto;padding:8px clamp(14px,4vw,40px) 72px}
 @media(max-width:760px){.env:hover{padding-left:0}.env[aria-current=true]{border-bottom:1px solid var(--gold)}}
 .letter{background:var(--paper);padding:clamp(34px,7vw,72px) clamp(24px,7vw,76px);box-shadow:0 1px 0 var(--line),0 30px 60px -36px rgba(0,0,0,.35);position:relative;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
 .letter::before{content:"";position:absolute;inset:10px;border:1px solid var(--line);pointer-events:none;opacity:.7}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .meta{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
 .letter h2{font:italic 500 clamp(34px,6vw,48px)/1.08 "Cormorant Garamond",serif;margin:0 0 30px}
 .rule{width:44px;height:1px;background:var(--gold);margin:0 0 34px;transform-origin:left;animation:draw 1.2s .3s both}
 @keyframes draw{from{transform:scaleX(0)}}
 .body{font:400 24px/1.85 "Charm","Cormorant Garamond",cursive;max-width:34em}
-.body p{margin:0 0 1.2em;opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*.45s + .5s)}
+.body p{margin:0 0 1.2em;animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.45s + .5s)}
 .body p:first-child{font-size:30px}
 .sig{display:flex;align-items:center;gap:16px;font-weight:700;font-size:26px!important}
 .sigst{flex:none;width:48px;height:48px;transform:rotate(-6deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.28));animation:stamp .6s calc(var(--i)*.45s + 1s) both}
@@ -185,6 +185,7 @@ textarea,input{-webkit-user-select:text;user-select:text}
 var CH={little_things:"Little Things",places_to_go:"Places to Go",your_world_my_world:"Your World, My World",adventures_together:"Adventures Together",always_becoming:"Always Becoming"};
 var SIGN={vi:"Anh luôn bên em,",en:"Always with you,",fr:"Toujours avec toi,",zh:"永远陪着你，",ja:"いつもそばにいるよ、"};
 var HINT={vi:"Em trả lời lúc nào cũng được, không trả lời cũng không sao.",en:"Reply whenever you like, or not at all.",fr:"Réponds quand tu veux, ou pas du tout.",zh:"想回的时候再回，不回也没关系。",ja:"返事はいつでも、しなくても大丈夫です。"};
+var FREE={vi:"Em muốn nhắn lại điều gì cho anh không?",en:"Anything you would like to write back?",fr:"Un mot à me répondre ?",zh:"想回我几句吗？",ja:"返事を書いてくれますか？"};
 var SEND={vi:"Gửi",en:"Send",fr:"Envoyer",zh:"发送",ja:"送る"},DONE={vi:"Anh đã nhận rồi. Em đổi ý lúc nào cũng được.",en:"Received. You can change your mind any time.",fr:"Bien reçu. Tu peux changer d’avis quand tu veux.",zh:"收到了，随时可以改。",ja:"受け取りました。いつでも変えて大丈夫です。"};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmt(d){try{return new Date(d).toLocaleDateString("vi-VN",{day:"numeric",month:"long",year:"numeric"})}catch(e){return""}}
@@ -198,7 +199,7 @@ async function verifyPin(p){PMSG="";if(!TOKEN||!CFG.api){PMSG="Hãy mở trang b
   L=l.data.letters.map(mapL);if(WANT){var i=L.findIndex(function(x){return x.id===WANT});if(i>=0)cur=i}return true}catch(e){PMSG="Không kết nối được, em thử lại nhé";return false}}
 function list(){$("list").innerHTML=L.map(function(l,i){return '<button class="env" aria-current="'+(i===cur)+'" data-i="'+i+'"><small>'+esc(l.day)+'</small><b>'+esc(l.kind==="quote"?(l.author||"Một câu nói"):l.title)+'</b></button>'}).join("")}
 function mediaHtml(l){var m=l.media[0];if(!m)return"";if(m.type==="photo"&&m.url)return'<div class="photo"><img src="'+esc(m.url)+'" alt="'+esc(m.title)+'"></div>';if(m.type==="youtube")return'<div class="photo"><button class="yt" data-yt="'+esc(m.youtube_id)+'"><img src="'+esc(m.thumb)+'" alt=""><span>▶ '+esc(m.title||"")+'</span></button></div>';return""}
-function askHtml(l,r){var h='<div class="ask"><h3>'+esc(l.q)+'</h3><p class="hint">'+esc(HINT[l.lang]||HINT.vi)+'</p>';
+function askHtml(l,r){var h='<div class="ask"><h3>'+esc(l.q||FREE[l.lang]||FREE.vi)+'</h3><p class="hint">'+esc(HINT[l.lang]||HINT.vi)+'</p>';
  if(l.itype==="date")h+='<input type="date" id="dat" class="datein" value="'+esc(r.text||"")+'">';
  else if(l.opts.length&&l.itype!=="open_text")h+='<div class="opts">'+l.opts.map(function(o){return'<button class="opt" aria-pressed="'+(r.sel===o)+'" data-o="'+esc(o)+'">'+esc(o)+'</button>'}).join("")+'</div>';
  else h+='<textarea id="txt" placeholder="…">'+esc(r.text||"")+'</textarea>';
@@ -206,7 +207,7 @@ function askHtml(l,r){var h='<div class="ask"><h3>'+esc(l.q)+'</h3><p class="hin
 function show(d,q){var l=L[cur],r=R[l.id]||{},h;
  if(l.kind==="quote")h='<p class="meta">'+esc(l.day)+'</p><div class="rule"></div><p class="qt">“'+esc(l.body.join(" "))+'”</p><p class="qa">— '+esc(l.author||"")+'</p>'+(l.tr?'<p class="tr">'+esc(l.tr)+'</p>':"");
  else h='<p class="meta">'+esc(l.ch)+(l.ch?" · ":"")+esc(l.day)+'</p><h2>'+esc(l.title)+'</h2><div class="rule"></div><div class="body">'+l.body.map(function(p,i){return'<p style="--i:'+i+'">'+esc(p)+'</p>'}).join("")+'<p class="sig" style="--i:'+l.body.length+'">'+esc(SIGN[l.lang]||SIGN.vi)+'<svg class="stamp sigst" viewBox="0 0 80 80" aria-hidden="true"><use href="#wax"/></svg></p></div>';
- h+=mediaHtml(l);if(l.itype!=="none"&&l.q&&l.kind!=="quote")h+=askHtml(l,r);
+ h+=mediaHtml(l);if(l.itype!=="none"&&l.kind!=="quote")h+=askHtml(l,r);
  var el=$("letter");el.innerHTML=h;el.lang=l.lang;el.className="letter"+(q?" quiet":d>0?" inR":d<0?" inL":"");list()}
 function go(i){if(i===cur)return;var d=i>cur?1:-1;$("letter").className="letter "+(d>0?"outL":"outR");setTimeout(function(){cur=i;show(d)},420)}
 var RR=[-4,2,-2],YY=[6,18,10];
