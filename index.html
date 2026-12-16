@@ -163,6 +163,7 @@ textarea,input{-webkit-user-select:text;user-select:text}
 .photo.vid .yt img{width:100%;height:100%;object-fit:cover;display:block}
 .nopic{padding:28px;color:var(--mute);text-align:center;font-size:13px}
 .boxbtn.off{opacity:.5;text-decoration:line-through}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:rgba(20,28,35,.9);color:#fff;padding:9px 16px;border-radius:999px;font-size:12.5px;z-index:20;max-width:88vw;text-align:center}
 </style>
 </head>
 <body>
@@ -230,12 +231,13 @@ async function pinKey(k){if(pinLock)return;if(k==="del")pinBuf=pinBuf.slice(0,-1
  if(pinBuf.length===4){pinLock=true;if(await verifyPin(pinBuf))unlock();else{$("dots").classList.add("shake");$("pmsg").textContent=PMSG||"Mã chưa đúng, em thử lại nhé";setTimeout(function(){$("dots").classList.remove("shake");pinBuf="";dots();pinLock=false},650)}}}
 function unlock(){var eb=$("envBtn"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;$("pin").style.opacity=0;eb.classList.add("open");eb.style.animation="none";setTimeout(function(){$("pin").hidden=true},rm?0:500);setTimeout(reveal,rm?0:1500)}
 document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&t.closest&&t.closest(".photo")){t.closest(".photo").innerHTML='<div class="nopic">Ảnh chưa tải được. Hãy tải lại trang nhé.</div>'}},true);
-var BGM={a:null,on:false,iv:null};
+var BGM={a:null,on:false,iv:null,tt:null};
+function bgmNote(m){var t=$("toast");if(!t)return;t.textContent=m;t.hidden=false;clearTimeout(BGM.tt);BGM.tt=setTimeout(function(){t.hidden=true},7000)}
 function bgmUi(){var b=$("musicBtn");if(!b)return;b.hidden=!BGM.a;b.classList.toggle("off",!BGM.on);b.setAttribute("aria-pressed",String(BGM.on))}
 function bgmFade(to,sec){var a=BGM.a;if(!a)return;clearInterval(BGM.iv);var from=a.volume,n=0,steps=24;BGM.iv=setInterval(function(){n++;try{a.volume=Math.max(0,Math.min(1,from+(to-from)*n/steps))}catch(e){}if(n>=steps)clearInterval(BGM.iv)},sec*1000/steps)}
 var MUSIC=CFG.music===undefined?"music.mp3":CFG.music;
-function bgmStart(){if(!MUSIC)return;if(!BGM.a){var a=new Audio(MUSIC);a.loop=true;a.preload="auto";a.setAttribute("playsinline","");try{a.volume=0}catch(e){}a.addEventListener("error",function(){BGM.a=null;BGM.on=false;bgmUi()});BGM.a=a}
- var p=BGM.a.play();if(p&&p.catch)p.catch(function(){BGM.on=false;bgmUi()});BGM.on=true;bgmFade(CFG.musicVolume||0.35,3);bgmUi()}
+function bgmStart(){if(!MUSIC)return;if(!BGM.a){var a=new Audio(MUSIC);a.loop=true;a.preload="auto";a.setAttribute("playsinline","");try{a.volume=0}catch(e){}a.addEventListener("error",function(){var c=a.error?a.error.code:0;BGM.a=null;BGM.on=false;bgmUi();bgmNote("Chưa tải được nhạc ("+(c===4?"không tìm thấy file hoặc sai định dạng":c===3?"file bị lỗi":c===2?"lỗi mạng":"mã "+c)+")")});BGM.a=a}
+ var p=BGM.a.play();if(p&&p.catch)p.catch(function(err){BGM.on=false;bgmUi();bgmNote("Chưa phát được nhạc ("+((err&&err.name)||"lỗi")+")")});BGM.on=true;bgmFade(CFG.musicVolume||0.35,3);bgmUi()}
 function bgmStop(){if(!BGM.a)return;BGM.on=false;bgmFade(0,0.6);setTimeout(function(){if(!BGM.on&&BGM.a)BGM.a.pause()},700);bgmUi()}
 document.addEventListener("visibilitychange",function(){if(!BGM.a)return;if(document.hidden)BGM.a.pause();else if(BGM.on){var p=BGM.a.play();if(p&&p.catch)p.catch(function(){})}});
 document.addEventListener("keydown",function(e){if($("pin").hidden||pinLock)return;if(/^\d$/.test(e.key))pinKey(e.key);else if(e.key==="Backspace")pinKey("del")});
@@ -256,5 +258,6 @@ document.addEventListener("input",function(e){if(e.target.id==="txt"){var l=L[cu
 $("pad").innerHTML=[1,2,3,4,5,6,7,8,9,"",0,"del"].map(function(k){return k===""?"<span></span>":'<button data-k="'+k+'" aria-label="'+(k==="del"?"Xóa":k)+'">'+(k==="del"?"⌫":k)+"</button>"}).join("");
 if(!TOKEN||!CFG.api){$("cue").innerHTML='Trang riêng tư<small>Hãy mở bằng liên kết trong thư</small>'}
 </script>
+<div id="toast" hidden role="status"></div>
 </body>
 </html>
