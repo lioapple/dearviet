@@ -162,6 +162,7 @@ textarea,input{-webkit-user-select:text;user-select:text}
 .photo.vid .yt,.photo.vid iframe{position:absolute;left:10px;top:10px;width:calc(100% - 20px);height:calc(100% - 20px);border:0}
 .photo.vid .yt img{width:100%;height:100%;object-fit:cover;display:block}
 .nopic{padding:28px;color:var(--mute);text-align:center;font-size:13px}
+.boxbtn.off{opacity:.5;text-decoration:line-through}
 </style>
 </head>
 <body>
@@ -175,7 +176,7 @@ textarea,input{-webkit-user-select:text;user-select:text}
 </defs></svg>
 <header>
   <h1>Dear Việt</h1>
-  <div class="hr"><button class="boxbtn" id="boxBtn" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h18v10H3zM3 9l2-4h14l2 4M10 13h4"/></svg>Hộp thư</button>
+  <div class="hr"><button class="boxbtn" id="musicBtn" hidden aria-label="Bật hoặc tắt nhạc">♪</button><button class="boxbtn" id="boxBtn" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h18v10H3zM3 9l2-4h14l2 4M10 13h4"/></svg>Hộp thư</button>
   </div>
 </header>
 <main>
@@ -229,13 +230,22 @@ async function pinKey(k){if(pinLock)return;if(k==="del")pinBuf=pinBuf.slice(0,-1
  if(pinBuf.length===4){pinLock=true;if(await verifyPin(pinBuf))unlock();else{$("dots").classList.add("shake");$("pmsg").textContent=PMSG||"Mã chưa đúng, em thử lại nhé";setTimeout(function(){$("dots").classList.remove("shake");pinBuf="";dots();pinLock=false},650)}}}
 function unlock(){var eb=$("envBtn"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;$("pin").style.opacity=0;eb.classList.add("open");eb.style.animation="none";setTimeout(function(){$("pin").hidden=true},rm?0:500);setTimeout(reveal,rm?0:1500)}
 document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&t.closest&&t.closest(".photo")){t.closest(".photo").innerHTML='<div class="nopic">Ảnh chưa tải được. Hãy tải lại trang nhé.</div>'}},true);
+var BGM={a:null,on:false,iv:null};
+function bgmUi(){var b=$("musicBtn");if(!b)return;b.hidden=!BGM.a;b.classList.toggle("off",!BGM.on);b.setAttribute("aria-pressed",String(BGM.on))}
+function bgmFade(to,sec){var a=BGM.a;if(!a)return;clearInterval(BGM.iv);var from=a.volume,n=0,steps=24;BGM.iv=setInterval(function(){n++;try{a.volume=Math.max(0,Math.min(1,from+(to-from)*n/steps))}catch(e){}if(n>=steps)clearInterval(BGM.iv)},sec*1000/steps)}
+var MUSIC=CFG.music===undefined?"music.mp3":CFG.music;
+function bgmStart(){if(!MUSIC)return;if(!BGM.a){var a=new Audio(MUSIC);a.loop=true;a.preload="auto";a.setAttribute("playsinline","");try{a.volume=0}catch(e){}a.addEventListener("error",function(){BGM.a=null;BGM.on=false;bgmUi()});BGM.a=a}
+ var p=BGM.a.play();if(p&&p.catch)p.catch(function(){BGM.on=false;bgmUi()});BGM.on=true;bgmFade(CFG.musicVolume||0.35,3);bgmUi()}
+function bgmStop(){if(!BGM.a)return;BGM.on=false;bgmFade(0,0.6);setTimeout(function(){if(!BGM.on&&BGM.a)BGM.a.pause()},700);bgmUi()}
+document.addEventListener("visibilitychange",function(){if(!BGM.a)return;if(document.hidden)BGM.a.pause();else if(BGM.on){var p=BGM.a.play();if(p&&p.catch)p.catch(function(){})}});
 document.addEventListener("keydown",function(e){if($("pin").hidden||pinLock)return;if(/^\d$/.test(e.key))pinKey(e.key);else if(e.key==="Backspace")pinKey("del")});
 document.addEventListener("click",function(e){var t=e.target,b;
  if(b=t.closest("[data-k]")){pinKey(b.dataset.k);return}
- if(t.closest("#envBtn")&&!opened){if(TOKEN)showPin();return}
+ if(t.closest("#envBtn")&&!opened){if(TOKEN){showPin();bgmStart()}return}
+ if(t.closest("#musicBtn")){if(BGM.on)bgmStop();else bgmStart();return}
  if(t.closest("#boxBtn")){stow();return}
  if(b=t.closest("[data-m]")){cur=+b.dataset.m;$("box").hidden=true;$("read").hidden=false;show(1);syncBox();return}
- if(b=t.closest("[data-yt]")){b.parentNode.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="video"></iframe>';return}
+ if(b=t.closest("[data-yt]")){if(BGM.on)bgmStop();b.parentNode.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="video"></iframe>';return}
  if(t.closest(".env")){go(+t.closest(".env").dataset.i);return}
  if(t.classList.contains("opt")){var l=L[cur];R[l.id]={sel:t.dataset.o};show(0,1);return}
  if(t.id==="send"){var l2=L[cur],r=R[l2.id]||{};if($("txt"))r.text=$("txt").value.trim();if($("dat"))r.text=$("dat").value;
