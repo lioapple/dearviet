@@ -191,7 +191,7 @@ textarea,input{-webkit-user-select:text;user-select:text}
   <div id="box" hidden><div class="boxwrap"><div class="tray" id="tray"></div><div class="boxfront"><span>Dear Việt</span><small>Hộp thư · 2027</small></div></div><p class="cue" style="margin-top:34px">Chọn một lá thư để đọc lại<small>Thư nào cũng luôn ở đây</small></p></div>
 </section>
 </main>
-<script>var CFG=window.DV_SITE||{},$=function(i){return document.getElementById(i)},L=[],R={},cur=0,opened=false,SESSION=null,TOKEN=null,WANT=null,PMSG="",pinBuf="",pinLock=false;
+<script>var OPENED={},CFG=window.DV_SITE||{},$=function(i){return document.getElementById(i)},L=[],R={},cur=0,opened=false,SESSION=null,TOKEN=null,WANT=null,PMSG="",pinBuf="",pinLock=false;
 var CH={little_things:"Little Things",places_to_go:"Places to Go",your_world_my_world:"Your World, My World",adventures_together:"Adventures Together",always_becoming:"Always Becoming"};
 var SIGN={vi:"Anh luôn bên em,",en:"Always with you,",fr:"Toujours avec toi,",zh:"永远陪着你，",ja:"いつもそばにいるよ、"};
 var HINT={vi:"Em trả lời lúc nào cũng được, không trả lời cũng không sao.",en:"Reply whenever you like, or not at all.",fr:"Réponds quand tu veux, ou pas du tout.",zh:"想回的时候再回，不回也没关系。",ja:"返事はいつでも、しなくても大丈夫です。"};
@@ -218,7 +218,7 @@ function show(d,q,first){var l=L[cur],r=R[l.id]||{},h;
  if(l.kind==="quote")h='<p class="meta">'+esc(l.day)+'</p><div class="rule"></div><p class="qt">“'+esc(l.body.join(" "))+'”</p><p class="qa">— '+esc(l.author||"")+'</p>'+(l.tr?'<p class="tr">'+esc(l.tr)+'</p>':"");
  else h='<p class="meta">'+esc(l.ch)+(l.ch?" · ":"")+esc(l.day)+'</p><h2>'+esc(l.title)+'</h2><div class="rule"></div><div class="body">'+l.body.map(function(p,i){return'<p style="--i:'+i+'">'+esc(p)+'</p>'}).join("")+'<p class="sig" style="--i:'+l.body.length+'">'+esc(SIGN[l.lang]||SIGN.vi)+'<svg class="stamp sigst" viewBox="0 0 80 80" aria-hidden="true"><use href="#wax"/></svg></p></div>';
  h+=mediaHtml(l);if(l.itype!=="none"&&l.kind!=="quote")h+=askHtml(l,r);
- var el=$("letter");el.innerHTML=h;el.lang=l.lang;el.className="letter"+(q?" quiet":first?" inUp":d>0?" inR":d<0?" inL":"");list()}
+ var el=$("letter");el.innerHTML=h;el.lang=l.lang;el.className="letter"+(q?" quiet":first?" inUp":d>0?" inR":d<0?" inL":"");list();if(SESSION&&!OPENED[l.id]){OPENED[l.id]=1;api("opened",{session:SESSION,letter_id:l.id}).catch(function(){})}}
 function go(i){if(i===cur)return;var d=i>cur?1:-1;$("letter").className="letter "+(d>0?"outL":"outR");setTimeout(function(){cur=i;show(d)},420)}
 var RR=[-4,2,-2],YY=[6,18,10];
 function pos(i,n){var w=matchMedia("(max-width:760px)").matches?58:42;return n>1?i*(100-w)/(n-1):(100-w)/2}
