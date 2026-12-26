@@ -289,8 +289,8 @@ document.addEventListener("input",function(e){if(e.target.id==="txt"){var l=L[cu
   var t=e.changedTouches[0];if(!t)return;
   var dx=t.clientX-tx,dy=t.clientY-ty;
   if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.4)return;
-  if(dx<0&&cur>0)go(cur-1);
-  else if(dx>0&&cur<L.length-1)go(cur+1);
+  if(dx<0&&cur<L.length-1)go(cur+1);
+  else if(dx>0&&cur>0)go(cur-1);
  },{passive:true});
 })();
 $("pad").innerHTML=[1,2,3,4,5,6,7,8,9,"",0,"del"].map(function(k){return k===""?"<span></span>":'<button data-k="'+k+'" aria-label="'+(k==="del"?"Xóa":k)+'">'+(k==="del"?"⌫":k)+"</button>"}).join("");
