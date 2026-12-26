@@ -234,7 +234,7 @@ function show(d,q,first){var l=L[cur],r=R[l.id]||{},h;
 function go(i){if(i===cur)return;var d=i>cur?1:-1;$("letter").className="letter "+(d>0?"outL":"outR");setTimeout(function(){cur=i;show(d)},420)}
 var RR=[-4,2,-2],YY=[6,18,10];
 function pos(i,n){var w=matchMedia("(max-width:760px)").matches?58:42;return n>1?i*(100-w)/(n-1):(100-w)/2}
-function syncBox(){$("boxBtn").hidden=$("read").hidden}
+function syncBox(){$("boxBtn").hidden=$("read").hidden;$("albumBtn").hidden=$("read").hidden}
 function stow(){$("boxBtn").hidden=true;$("letter").className="letter stow";setTimeout(function(){$("read").hidden=true;var B=L.slice(0,6);$("tray").innerHTML=B.map(function(l,i){return'<button class="mini" style="--l:'+pos(i,B.length)+'%;--k:'+i+';--r:'+RR[i%3]+'deg;--y:'+YY[i%3]+'px" data-m="'+i+'" aria-label="'+esc(l.title)+'"><svg class="m-svg" viewBox="0 0 300 200" aria-hidden="true"><use href="#envc"/></svg><svg class="stamp m-st" viewBox="0 0 80 80" aria-hidden="true"><use href="#wax"/></svg><div class="m-lab"><small>'+esc(l.day)+'</small><b>'+esc(l.kind==="quote"?(l.author||""):l.title)+'</b></div></button>'}).join("");$("box").hidden=false},700)}
 function reveal(){opened=true;$("stage").classList.add("gone");$("read").hidden=false;if(L.length)show(0,0,1);else $("letter").innerHTML='<p class="meta">Chưa có thư nào</p><h2>Thư đầu tiên sẽ đến sớm thôi</h2>';syncBox();setTimeout(function(){$("stage").hidden=true},1000)}
 function showPin(){if(!$("pin").hidden)return;$("cue").hidden=true;$("pin").hidden=false}
