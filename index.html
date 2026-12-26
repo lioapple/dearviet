@@ -23,7 +23,8 @@ h1{font:italic 500 30px/1 "Cormorant Garamond",serif;letter-spacing:.02em;margin
 .boxbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 11px "Be Vietnam Pro",sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:999px;cursor:pointer;transition:all .35s;animation:fade .6s both}
 .boxbtn:hover{border-color:var(--gold);transform:translateY(-1px)}
 @media(max-width:430px){.boxbtn{padding:7px 10px;letter-spacing:.06em}nav.tabs{gap:14px}}
-@media(max-width:760px){#album>div{grid-template-columns:1fr}}
+.album-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.album-grid{grid-template-columns:1fr}}
 nav.tabs{display:flex;gap:22px}
 nav.tabs button{border:0;background:none;color:var(--mute);font:500 12px "Be Vietnam Pro",sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:6px 0;cursor:pointer;position:relative;transition:color .3s}
 nav.tabs button::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .4s cubic-bezier(.2,.7,.2,1)}
@@ -194,7 +195,7 @@ textarea,input{-webkit-user-select:text;user-select:text}
   <div id="album" hidden>
     <h2 style="font:italic 500 24px 'Cormorant Garamond',serif;margin:0 0 14px">Album nhạc chung</h2>
     <div id="currentPlayer" style="margin-bottom:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div class="album-grid">
       <div style="padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)">
         <div style="font:500 12px 'Be Vietnam Pro',sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px">Thêm bài của em</div>
         <input id="songUrl" type="text" placeholder="Link YouTube / nhạc…" style="padding:8px 12px;border:1px solid var(--line);border-radius:8px;width:100%;margin-bottom:8px">
@@ -279,7 +280,7 @@ if(!TOKEN||!CFG.api){$("cue").innerHTML='Trang riêng tư<small>Hãy mở bằng
 var SBP=supabase.createClient('https://tfjqxhswsjnngipwmkad.supabase.co',CFG.anon),ALBUM=[];
 function isYt(u){return u.match(/(?:youtu\.be\/|youtube\.com\/.*[?&]v=|shorts\/|embed\/)([\w-]{11})/)}
 function ytEmbed(u){var m=isYt(u);return m?'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1':null}
-function loadSongs(){SBP.from('songs').select('*').order('added_at',{ascending:false}).then(function(r){ALBUM=r.data||[];renderSongs()}).catch(function(){})}
+function loadSongs(){SBP.from('songs').select('*').order('added_at',{ascending:false}).then(function(r){if(r.error){$("albumList").innerHTML='<p style="font-size:12px;color:var(--lotus)">Không tải được danh sách: '+esc(r.error.message)+'</p>';return}ALBUM=r.data||[];renderSongs()}).catch(function(){$("albumList").innerHTML='<p style="font-size:12px;color:var(--lotus)">Không kết nối được máy chủ.</p>'})}
 function renderSongs(){var el=$("albumList");el.innerHTML=ALBUM.map(function(s){var yt=isYt(s.url);return'<div style="display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--paper)"><button class="boxbtn" style="flex:none;padding:4px 8px;font-size:11px" onclick="playSong(\''+esc(s.url)+'\',\''+esc(s.title)+'\')">'+(yt?'\u25b6':'\u2197')+'</button><div style="flex:1"><div style="font-weight:600">'+esc(s.title||'Không tên')+'</div></div><button class="boxbtn" style="flex:none;padding:4px 8px;font-size:11px;color:var(--lotus)" onclick="deleteSong(\''+esc(s.id)+'\')">Xoá</button></div>'}).join('')||'<p style="font-size:12px;color:var(--mute)">Chưa có bài nhạc nào.</p>'}
 function playSong(url,title){bgmStop();var yt=ytEmbed(url);if(yt){$("currentPlayer").innerHTML='<div style="font-weight:600;margin-bottom:6px">'+esc(title||'Bài hát')+'</div><iframe src="'+yt+'" style="width:100%;height:200px;border:0;border-radius:8px"></iframe>'}else{$("currentPlayer").innerHTML='<div style="font-weight:600;margin-bottom:6px">'+esc(title||'Bài hát')+'</div><div style="color:var(--mute);font-size:12px;margin-bottom:8px">Link không phải YouTube, nhấn để mở ngoài trình duyệt</div><button class="boxbtn" onclick="window.open(\''+esc(url)+'\',\'_blank\')">Mở link ngoài</button>'}}
 function deleteSong(id){if(!confirm('Xoá bài này khỏi album?'))return;SBP.from('songs').delete().eq('id',id).then(function(r){if(r.error){alert(r.error.message);return}loadSongs()})}
