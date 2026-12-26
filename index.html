@@ -209,7 +209,7 @@ textarea,input{-webkit-user-select:text;user-select:text}
   </div>
 </section>
 </main>
-<script>var OPENED={},CFG=window.DV_SITE||{},$=function(i){return document.getElementById(i)},L=[],R={},cur=0,opened=false,SESSION=null,TOKEN=null,WANT=null,PMSG="",pinBuf="",pinLock=false;
+<script>var OPENED={},CFG=window.DV_SITE||{},$=function(i){return document.getElementById(i)},L=[],R={},cur=0,opened=false,SESSION=null,TOKEN=null,WANT=null,PMSG="",pinBuf="",pinLock=false;var wantAlbum=false;
 var CH={little_things:"Little Things",places_to_go:"Places to Go",your_world_my_world:"Your World, My World",adventures_together:"Adventures Together",always_becoming:"Always Becoming"};
 var SIGN={vi:"Anh luôn bên em,",en:"Always with you,",fr:"Toujours avec toi,",zh:"永远陪着你，",ja:"いつもそばにいるよ、"};
 var HINT={vi:"Em trả lời lúc nào cũng được, không trả lời cũng không sao.",en:"Reply whenever you like, or not at all.",fr:"Réponds quand tu veux, ou pas du tout.",zh:"想回的时候再回，不回也没关系。",ja:"返事はいつでも、しなくても大丈夫です。"};
@@ -248,7 +248,7 @@ function showPin(){if(!$("pin").hidden)return;$("cue").hidden=true;$("pin").hidd
 function dots(){document.querySelectorAll("#dots i").forEach(function(d,i){d.className=i<pinBuf.length?"on":""})}
 async function pinKey(k){if(pinLock)return;if(k==="del")pinBuf=pinBuf.slice(0,-1);else if(pinBuf.length<4)pinBuf+=k;dots();$("pmsg").textContent="";
  if(pinBuf.length===4){pinLock=true;if(await verifyPin(pinBuf))unlock();else{$("dots").classList.add("shake");$("pmsg").textContent=PMSG||"Mã chưa đúng, em thử lại nhé";setTimeout(function(){$("dots").classList.remove("shake");pinBuf="";dots();pinLock=false},650)}}}
-function unlock(){var eb=$("envBtn"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;$("pin").style.opacity=0;eb.classList.add("open");eb.style.animation="none";setTimeout(function(){$("pin").hidden=true},rm?0:500);setTimeout(reveal,rm?0:1500)}
+function unlock(){var eb=$("envBtn"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;$("pin").style.opacity=0;eb.classList.add("open");eb.style.animation="none";setTimeout(function(){$("pin").hidden=true},rm?0:500);setTimeout(function(){reveal();if(wantAlbum){wantAlbum=false;$("read").hidden=true;$("album").hidden=false;loadSongs();syncBox();}},rm?0:1500)}
 document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&t.closest&&t.closest(".photo")){t.closest(".photo").innerHTML='<div class="nopic">Ảnh chưa tải được. Hãy tải lại trang nhé.</div>'}},true);
 var BGM={a:null,on:false,iv:null,tt:null};
 function bgmNote(m){var t=$("toast");if(!t)return;t.textContent=m;t.hidden=false;clearTimeout(BGM.tt);BGM.tt=setTimeout(function(){t.hidden=true},7000)}
@@ -263,7 +263,7 @@ document.addEventListener("keydown",function(e){if($("pin").hidden||pinLock)retu
 document.addEventListener("click",function(e){var t=e.target,b;
  if(b=t.closest("[data-k]")){pinKey(b.dataset.k);return}
  if(t.closest("#envBtn")&&!opened){if(TOKEN){showPin();bgmStart()}return}
- if(t.closest("#musicBtn")){bgmStop();$("read").hidden=true;$("album").hidden=false;loadSongs();return}
+ if(t.closest("#musicBtn")){bgmStop();if(!SESSION){wantAlbum=true;showPin();return}$("read").hidden=true;$("album").hidden=false;loadSongs();return}
  if(t.closest("#boxBtn")){stow();return}
   if(t.closest("#songAddBtn")){addSong();return}
  if(b=t.closest("[data-m]")){cur=+b.dataset.m;$("box").hidden=true;$("read").hidden=false;show(1);syncBox();return}
