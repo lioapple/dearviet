@@ -178,7 +178,7 @@ textarea,input{-webkit-user-select:text;user-select:text}
 </defs></svg>
 <header>
   <h1>Dear Việt</h1>
-  <div class="hr"><button class="boxbtn" id="boxBtn" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h18v10H3zM3 9l2-4h14l2 4M10 13h4"/></svg>Hộp thư</button><button class="boxbtn" id="albumBtn" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 6a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM9 12l2 2 4-4"/></svg>Nghe nhạc</button><button class="boxbtn" id="musicBtn" hidden aria-label="Bật hoặc tắt nhạc">♪</button>
+  <div class="hr"><button class="boxbtn" id="boxBtn" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h18v10H3zM3 9l2-4h14l2 4M10 13h4"/></svg>Hộp thư</button><button class="boxbtn" id="musicBtn" hidden aria-label="Bật hoặc tắt nhạc">♪</button>
   </div>
 </header>
 <main>
@@ -234,8 +234,8 @@ function show(d,q,first){var l=L[cur],r=R[l.id]||{},h;
 function go(i){if(i===cur)return;var d=i>cur?1:-1;$("letter").className="letter "+(d>0?"outL":"outR");setTimeout(function(){cur=i;show(d)},420)}
 var RR=[-4,2,-2],YY=[6,18,10];
 function pos(i,n){var w=matchMedia("(max-width:760px)").matches?58:42;return n>1?i*(100-w)/(n-1):(100-w)/2}
-function syncBox(){$("boxBtn").hidden=$("read").hidden;$("albumBtn").hidden=$("read").hidden;$("musicBtn").hidden=$("read").hidden}
-function stow(){$("boxBtn").hidden=true;$("letter").className="letter stow";setTimeout(function(){$("read").hidden=true;var B=L.slice(0,6);$("tray").innerHTML=B.map(function(l,i){return'<button class="mini" style="--l:'+pos(i,B.length)+'%;--k:'+i+';--r:'+RR[i%3]+'deg;--y:'+YY[i%3]+'px" data-m="'+i+'" aria-label="'+esc(l.title)+'"><svg class="m-svg" viewBox="0 0 300 200" aria-hidden="true"><use href="#envc"/></svg><svg class="stamp m-st" viewBox="0 0 80 80" aria-hidden="true"><use href="#wax"/></svg><div class="m-lab"><small>'+esc(l.day)+'</small><b>'+esc(l.kind==="quote"?(l.author||""):l.title)+'</b></div></button>'}).join("");$("box").hidden=false},700)}
+function syncBox(){$("boxBtn").hidden=$("read").hidden;$("musicBtn").hidden=$("read").hidden}
+function stow(){$("boxBtn").hidden=true;$("letter").className="letter stow";setTimeout(function(){$("read").hidden=true;var B=L.slice(0,6);$("tray").innerHTML=B.map(function(l,i){return'<button class="mini" style="--l:'+pos(i,B.length)+'%;--k:'+i+';--r:'+RR[i%3]+'deg;--y:'+YY[i%3]+'px" data-m="'+i+'" aria-label="'+esc(l.title)+'"><svg class="m-svg" viewBox="0 0 300 200" aria-hidden="true"><use href="#envc"/></svg><svg class="stamp m-st" viewBox="0 0 80 80" aria-hidden="true"><use href="#wax"/></svg><div class="m-lab"><small>'+esc(l.day)+'</small><b>'+esc(l.kind==="quote"?(l.author||""):l.title)+'</b></div></button>'}).join("");$("box").hidden=false;$("album").hidden=false;loadSongs()},700)}
 function reveal(){opened=true;$("stage").classList.add("gone");$("read").hidden=false;if(L.length)show(0,0,1);else $("letter").innerHTML='<p class="meta">Chưa có thư nào</p><h2>Thư đầu tiên sẽ đến sớm thôi</h2>';syncBox();setTimeout(function(){$("stage").hidden=true},1000)}
 function showPin(){if(!$("pin").hidden)return;$("cue").hidden=true;$("pin").hidden=false}
 function dots(){document.querySelectorAll("#dots i").forEach(function(d,i){d.className=i<pinBuf.length?"on":""})}
@@ -258,8 +258,7 @@ document.addEventListener("click",function(e){var t=e.target,b;
  if(t.closest("#envBtn")&&!opened){if(TOKEN){showPin();bgmStart()}return}
  if(t.closest("#musicBtn")){if(BGM.on)bgmStop();else bgmStart();return}
  if(t.closest("#boxBtn")){stow();return}
- if(t.closest("#albumBtn")){$("album").hidden=false;loadSongs();return}
- if(t.closest("#songAddBtn")){addSong();return}
+  if(t.closest("#songAddBtn")){addSong();return}
  if(b=t.closest("[data-m]")){cur=+b.dataset.m;$("box").hidden=true;$("read").hidden=false;show(1);syncBox();return}
  if(b=t.closest("[data-yt]")){if(BGM.on)bgmStop();b.parentNode.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="video"></iframe>';return}
  if(t.closest(".env")){go(+t.closest(".env").dataset.i);return}
