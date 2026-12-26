@@ -23,6 +23,7 @@ h1{font:italic 500 30px/1 "Cormorant Garamond",serif;letter-spacing:.02em;margin
 .boxbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 11px "Be Vietnam Pro",sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:999px;cursor:pointer;transition:all .35s;animation:fade .6s both}
 .boxbtn:hover{border-color:var(--gold);transform:translateY(-1px)}
 @media(max-width:430px){.boxbtn{padding:7px 10px;letter-spacing:.06em}nav.tabs{gap:14px}}
+@media(max-width:760px){#album>div{grid-template-columns:1fr}}
 nav.tabs{display:flex;gap:22px}
 nav.tabs button{border:0;background:none;color:var(--mute);font:500 12px "Be Vietnam Pro",sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:6px 0;cursor:pointer;position:relative;transition:color .3s}
 nav.tabs button::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .4s cubic-bezier(.2,.7,.2,1)}
@@ -191,16 +192,18 @@ textarea,input{-webkit-user-select:text;user-select:text}
   <div id="read" hidden><nav class="index" id="list" aria-label="Các lá thư"></nav><article class="letter" id="letter"></article></div>
   <div id="box" hidden><div class="boxwrap"><div class="tray" id="tray"></div><div class="boxfront"><span>Dear Việt</span><small>Hộp thư · 2027</small></div></div><p class="cue" style="margin-top:34px">Chọn một lá thư để đọc lại<small>Thư nào cũng luôn ở đây</small></p></div>
   <div id="album" hidden>
-    <h2 style="font:italic 500 24px 'Cormorant Garamond',serif;margin:0 0 10px">Cuốn album nhạc chung</h2>
-    <div id="albumList" style="display:flex;flex-direction:column;gap:8px"></div>
-    <div style="margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)">
-      <div style="font:500 12px 'Be Vietnam Pro',sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px">Thêm bài của em</div>
-      <input id="songUrl" type="text" placeholder="Link YouTube / nhạc…" style="padding:8px 12px;border:1px solid var(--line);border-radius:8px;width:100%;margin-bottom:8px">
-      <input id="songTitle" type="text" placeholder="Tên bài hát" style="padding:8px 12px;border:1px solid var(--line);border-radius:8px;width:100%;margin-bottom:8px">
-      <button class="boxbtn" id="songAddBtn">Lưu bài</button>
-      <p id="songMsg" style="font-size:12px;color:var(--mute);margin:6px 0 0"></p>
+    <h2 style="font:italic 500 24px 'Cormorant Garamond',serif;margin:0 0 14px">Album nhạc chung</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div style="padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)">
+        <div style="font:500 12px 'Be Vietnam Pro',sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px">Thêm bài của em</div>
+        <input id="songUrl" type="text" placeholder="Link YouTube / nhạc…" style="padding:8px 12px;border:1px solid var(--line);border-radius:8px;width:100%;margin-bottom:8px">
+        <input id="songTitle" type="text" placeholder="Tên bài hát" style="padding:8px 12px;border:1px solid var(--line);border-radius:8px;width:100%;margin-bottom:8px">
+        <button class="boxbtn" id="songAddBtn">Lưu bài</button>
+        <p id="songMsg" style="font-size:12px;color:var(--mute);margin:6px 0 0"></p>
+      </div>
+      <div id="albumList" style="display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow-y:auto;max-height:60vh"></div>
     </div>
-    <p class="cue" style="margin-top:24px;font-size:14px">Bấm vào bài để nghe. Nhạc nền sẽ tắt tự động.</p>
+    <p class="cue" style="margin-top:14px;font-size:14px">Bấm vào bài để nghe. Nhạc nền sẽ tắt tự động.</p>
   </div>
 </section>
 </main>
