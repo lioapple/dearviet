@@ -237,7 +237,8 @@ function show(d,q,first){var l=L[cur],r=R[l.id]||{},h;
  else h='<p class="meta">'+esc(l.ch)+(l.ch?" · ":"")+esc(l.day)+'</p><h2>'+esc(l.title)+'</h2><div class="rule"></div><div class="body">'+l.body.map(function(p,i){return'<p style="--i:'+i+'">'+esc(p)+'</p>'}).join("")+'<p class="sig" style="--i:'+l.body.length+'">'+esc(SIGN[l.lang]||SIGN.vi)+'<svg class="stamp sigst" viewBox="0 0 80 80" aria-hidden="true"><use href="#wax"/></svg></p></div>';
  h+=mediaHtml(l);if(l.itype!=="none"&&l.kind!=="quote")h+=askHtml(l,r);
  var el=$("letter");el.innerHTML=h;el.lang=l.lang;el.className="letter"+(q?" quiet":first?" inUp":d>0?" inR":d<0?" inL":"");list();if(SESSION&&!OPENED[l.id]){OPENED[l.id]=1;api("opened",{session:SESSION,letter_id:l.id}).catch(function(){})}}
-function go(i){if(i===cur)return;var d=i>cur?1:-1;$("letter").className="letter "+(d>0?"outL":"outR");setTimeout(function(){cur=i;show(d)},420)}
+var going=false;
+function go(i){if(going||i===cur||i<0||i>=L.length)return;going=true;var d=i>cur?1:-1;$("letter").className="letter "+(d>0?"outL":"outR");setTimeout(function(){cur=i;show(d);window.scrollTo(0,0);going=false},420)}
 var RR=[-4,2,-2],YY=[6,18,10];
 function pos(i,n){var w=matchMedia("(max-width:760px)").matches?58:42;return n>1?i*(100-w)/(n-1):(100-w)/2}
 function syncBox(){$("boxBtn").hidden=$("read").hidden;$("musicBtn").hidden=$("read").hidden}
@@ -274,6 +275,26 @@ document.addEventListener("click",function(e){var t=e.target,b;
   t.disabled=true;api("respond",{session:SESSION,letter_id:l2.id,selected_option:r.sel||null,response_text:r.text||null}).then(function(x){if(x.data.ok){r.saved=1;R[l2.id]=r;show(0,1)}else{t.disabled=false;$("done").textContent=x.status===401?"Phiên đã hết hạn, hãy tải lại trang":"Chưa gửi được, em thử lại nhé"}}).catch(function(){t.disabled=false;$("done").textContent="Chưa gửi được, em thử lại nhé"})}
 });
 document.addEventListener("input",function(e){if(e.target.id==="txt"){var l=L[cur];R[l.id]={text:e.target.value}}});
+(function(){var tx=0,ty=0,atTop=false,atBot=false,track=false;
+ function skip(el){return!el||el.closest("input,textarea,select,button,iframe,#list")}
+ document.addEventListener("touchstart",function(e){
+  if($("read").hidden||!L.length||going||e.touches.length!==1||skip(e.target)){track=false;return}
+  var t=e.touches[0],se=document.documentElement;
+  tx=t.clientX;ty=t.clientY;
+  atTop=window.scrollY<=4;
+  atBot=window.innerHeight+window.scrollY>=se.scrollHeight-4;
+  track=true;
+ },{passive:true});
+ document.addEventListener("touchend",function(e){
+  if(!track||$("read").hidden||going){track=false;return}
+  track=false;
+  var t=e.changedTouches[0];if(!t)return;
+  var dx=t.clientX-tx,dy=t.clientY-ty;
+  if(Math.abs(dy)<65||Math.abs(dy)<Math.abs(dx)*1.4)return;
+  if(dy<0&&atBot&&cur<L.length-1)go(cur+1);
+  else if(dy>0&&atTop&&cur>0)go(cur-1);
+ },{passive:true});
+})();
 $("pad").innerHTML=[1,2,3,4,5,6,7,8,9,"",0,"del"].map(function(k){return k===""?"<span></span>":'<button data-k="'+k+'" aria-label="'+(k==="del"?"Xóa":k)+'">'+(k==="del"?"⌫":k)+"</button>"}).join("");
 if(!TOKEN||!CFG.api){$("cue").innerHTML='Trang riêng tư<small>Hãy mở bằng liên kết trong thư</small>'}
 // Album nhạc
