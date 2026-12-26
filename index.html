@@ -263,7 +263,7 @@ document.addEventListener("keydown",function(e){if($("pin").hidden||pinLock)retu
 document.addEventListener("click",function(e){var t=e.target,b;
  if(b=t.closest("[data-k]")){pinKey(b.dataset.k);return}
  if(t.closest("#envBtn")&&!opened){if(TOKEN){showPin();bgmStart()}return}
- if(t.closest("#musicBtn")){if(BGM.on)bgmStop();else bgmStart();return}
+ if(t.closest("#musicBtn")){bgmStop();$("read").hidden=true;$("album").hidden=false;loadSongs();return}
  if(t.closest("#boxBtn")){stow();return}
   if(t.closest("#songAddBtn")){addSong();return}
  if(b=t.closest("[data-m]")){cur=+b.dataset.m;$("box").hidden=true;$("read").hidden=false;show(1);syncBox();return}
