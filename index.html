@@ -178,7 +178,7 @@ textarea,input{-webkit-user-select:text;user-select:text}
 </defs></svg>
 <header>
   <h1>Dear Việt</h1>
-  <div class="hr"><button class="boxbtn" id="boxBtn" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h18v10H3zM3 9l2-4h14l2 4M10 13h4"/></svg>Hộp thư</button><button class="boxbtn" id="albumBtn" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 6a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM9 12l2 2 4-4"/></svg>Nghe nhạc</button><button class="boxbtn" id="musicBtn" hidden aria-label="Bật hoặc tắt nhạc">♪</button>
+  <div class="hr"><button class="boxbtn" id="boxBtn" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h18v10H3zM3 9l2-4h14l2 4M10 13h4"/></svg>Hộp thư</button><button class="boxbtn" id="musicBtn" hidden aria-label="Bật hoặc tắt nhạc">♪</button>
   </div>
 </header>
 <main>
@@ -190,18 +190,7 @@ textarea,input{-webkit-user-select:text;user-select:text}
   </div>
   <div id="read" hidden><nav class="index" id="list" aria-label="Các lá thư"></nav><article class="letter" id="letter"></article></div>
   <div id="box" hidden><div class="boxwrap"><div class="tray" id="tray"></div><div class="boxfront"><span>Dear Việt</span><small>Hộp thư · 2027</small></div></div><p class="cue" style="margin-top:34px">Chọn một lá thư để đọc lại<small>Thư nào cũng luôn ở đây</small></p></div>
-  <div id="album" hidden>
-    <h2 style="font:italic 500 24px 'Cormorant Garamond',serif;margin:0 0 10px">Cuốn album nhạc chung</h2>
-    <div id="albumList" style="display:flex;flex-direction:column;gap:8px"></div>
-    <div style="margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)">
-      <div style="font:500 12px 'Be Vietnam Pro',sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px">Thêm bài của em</div>
-      <input id="songUrl" type="text" placeholder="Link YouTube / nhạc…" style="padding:8px 12px;border:1px solid var(--line);border-radius:8px;width:100%;margin-bottom:8px">
-      <button class="boxbtn" id="songAddBtn">Lưu bài</button>
-      <p id="songMsg" style="font-size:12px;color:var(--mute);margin:6px 0 0"></p>
-    </div>
-    <p class="cue" style="margin-top:24px;font-size:14px">Bấm vào bài để nghe. Nhạc nền sẽ tắt tự động.</p>
-  </div>
-</section>
+  </section>
 </main>
 <script>var OPENED={},CFG=window.DV_SITE||{},$=function(i){return document.getElementById(i)},L=[],R={},cur=0,opened=false,SESSION=null,TOKEN=null,WANT=null,PMSG="",pinBuf="",pinLock=false;
 var CH={little_things:"Little Things",places_to_go:"Places to Go",your_world_my_world:"Your World, My World",adventures_together:"Adventures Together",always_becoming:"Always Becoming"};
@@ -234,7 +223,7 @@ function show(d,q,first){var l=L[cur],r=R[l.id]||{},h;
 function go(i){if(i===cur)return;var d=i>cur?1:-1;$("letter").className="letter "+(d>0?"outL":"outR");setTimeout(function(){cur=i;show(d)},420)}
 var RR=[-4,2,-2],YY=[6,18,10];
 function pos(i,n){var w=matchMedia("(max-width:760px)").matches?58:42;return n>1?i*(100-w)/(n-1):(100-w)/2}
-function syncBox(){$("boxBtn").hidden=$("read").hidden;$("albumBtn").hidden=$("read").hidden;$("musicBtn").hidden=$("read").hidden}
+function syncBox(){$("boxBtn").hidden=$("read").hidden;$("musicBtn").hidden=$("read").hidden}
 function stow(){$("boxBtn").hidden=true;$("letter").className="letter stow";setTimeout(function(){$("read").hidden=true;var B=L.slice(0,6);$("tray").innerHTML=B.map(function(l,i){return'<button class="mini" style="--l:'+pos(i,B.length)+'%;--k:'+i+';--r:'+RR[i%3]+'deg;--y:'+YY[i%3]+'px" data-m="'+i+'" aria-label="'+esc(l.title)+'"><svg class="m-svg" viewBox="0 0 300 200" aria-hidden="true"><use href="#envc"/></svg><svg class="stamp m-st" viewBox="0 0 80 80" aria-hidden="true"><use href="#wax"/></svg><div class="m-lab"><small>'+esc(l.day)+'</small><b>'+esc(l.kind==="quote"?(l.author||""):l.title)+'</b></div></button>'}).join("");$("box").hidden=false},700)}
 function reveal(){opened=true;$("stage").classList.add("gone");$("read").hidden=false;if(L.length)show(0,0,1);else $("letter").innerHTML='<p class="meta">Chưa có thư nào</p><h2>Thư đầu tiên sẽ đến sớm thôi</h2>';syncBox();setTimeout(function(){$("stage").hidden=true},1000)}
 function showPin(){if(!$("pin").hidden)return;$("cue").hidden=true;$("pin").hidden=false}
@@ -258,9 +247,7 @@ document.addEventListener("click",function(e){var t=e.target,b;
  if(t.closest("#envBtn")&&!opened){if(TOKEN){showPin();bgmStart()}return}
  if(t.closest("#musicBtn")){if(BGM.on)bgmStop();else bgmStart();return}
  if(t.closest("#boxBtn")){stow();return}
- if(t.closest("#albumBtn")){$("album").hidden=false;loadSongs();return}
- if(t.closest("#songAddBtn")){addSong();return}
- if(b=t.closest("[data-m]")){cur=+b.dataset.m;$("box").hidden=true;$("read").hidden=false;show(1);syncBox();return}
+   if(b=t.closest("[data-m]")){cur=+b.dataset.m;$("box").hidden=true;$("read").hidden=false;show(1);syncBox();return}
  if(b=t.closest("[data-yt]")){if(BGM.on)bgmStop();b.parentNode.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="video"></iframe>';return}
  if(t.closest(".env")){go(+t.closest(".env").dataset.i);return}
  if(t.classList.contains("opt")){var l=L[cur];R[l.id]={sel:t.dataset.o};show(0,1);return}
@@ -272,7 +259,6 @@ document.addEventListener("input",function(e){if(e.target.id==="txt"){var l=L[cu
 $("pad").innerHTML=[1,2,3,4,5,6,7,8,9,"",0,"del"].map(function(k){return k===""?"<span></span>":'<button data-k="'+k+'" aria-label="'+(k==="del"?"Xóa":k)+'">'+(k==="del"?"⌫":k)+"</button>"}).join("");
 if(!TOKEN||!CFG.api){$("cue").innerHTML='Trang riêng tư<small>Hãy mở bằng liên kết trong thư</small>'}
 // Album nhạc
-var SBP=supabase.createClient('https://tfjqxhswsjnngipwmkad.supabase.co',CFG.anon),ALBUM=[];function ytEmbed(u){var m=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m?'https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1':u+'?autoplay=1'}function loadSongs(){SBP.from('songs').select('*').order('added_at',{ascending:false}).then(function(r){ALBUM=r.data||[];renderSongs()}).catch(function(){})}function renderSongs(){var el=$("albumList");el.innerHTML=ALBUM.map(function(s){return'<div style="display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--paper)"><button class="boxbtn" style="flex:none;padding:4px 8px;font-size:11px" onclick="playSong(\''+esc(s.url)+'\')">▶</button><div style="flex:1"><div style="font-weight:600">'+esc(s.title)+'</div><div style="font-size:12px;color:var(--mute)">'+esc(s.url)+' <span style="color:var(--gold)">· '+(s.added_by==='viet'?'Việt':'Anh')+'</span></div></div></div>'}).join('')||'<p style="font-size:12px;color:var(--mute)">Chưa có bài nhạc nào.</p>'}function playSong(url){bgmStop();$("albumList").innerHTML='<iframe src="'+ytEmbed(url)+'" style="width:100%;height:200px;border:0;border-radius:8px"></iframe>'}function addSong(){var url=$("songUrl").value.trim();if(!url){$("songMsg").textContent='Nhập link bài nhạc';return}SBP.from('songs').insert({url:url,title:'',added_by:'viet'}).then(function(r){if(r.error){$("songMsg").textContent=r.error.message;return}$("songUrl").value='';$("songMsg").textContent='Đã thêm bài';loadSongs()})}
 </script>
 <div id="toast" hidden role="status"></div>
 </body>
