@@ -180,7 +180,7 @@ textarea,input{-webkit-user-select:text;user-select:text}
 </defs></svg>
 <header>
   <h1>Dear Việt</h1>
-  <div class="hr"><button class="boxbtn" id="boxBtn" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h18v10H3zM3 9l2-4h14l2 4M10 13h4"/></svg>Hộp thư</button><button class="boxbtn" id="musicBtn" hidden aria-label="Bật hoặc tắt nhạc">♪</button>
+  <div class="hr"><button class="boxbtn" id="boxBtn" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9h18v10H3zM3 9l2-4h14l2 4M10 13h4"/></svg>Hộp thư</button><button class="boxbtn" id="musicBtn" hidden aria-label="Mở album nhạc">Album nhạc</button>
   </div>
 </header>
 <main>
@@ -262,7 +262,7 @@ document.addEventListener("keydown",function(e){if($("pin").hidden||pinLock)retu
 document.addEventListener("click",function(e){var t=e.target,b;
  if(b=t.closest("[data-k]")){pinKey(b.dataset.k);return}
  if(t.closest("#envBtn")&&!opened){if(TOKEN){showPin();bgmStart()}return}
- if(t.closest("#musicBtn")){bgmStop();if(!SESSION){wantAlbum=true;showPin();return}$("read").hidden=true;$("album").hidden=false;loadSongs();return}
+ if(t.closest("#musicBtn")){if(!SESSION){wantAlbum=true;showPin();return}$("read").hidden=true;$("album").hidden=false;loadSongs();return}
  if(t.closest("#boxBtn")){stow();return}
   if(t.closest("#songAddBtn")){addSong();return}
  if(b=t.closest("[data-m]")){cur=+b.dataset.m;$("box").hidden=true;$("read").hidden=false;show(1);syncBox();return}
