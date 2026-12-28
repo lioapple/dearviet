@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tài liệu tham chiếu · Trạm Nghiên Cứu Hoạt Chất Hỗ Trợ AML</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #fafaf8;
+      --surface-pure: #ffffff;
+      --surface-container-low: #ece8e1;
+      --surface-container: #e5e0d8;
+      --surface-container-high: #ddd7cd;
+      --on-surface: #111111;
+      --on-surface-variant: #5b5752;
+      --outline: #111111;
+      --outline-variant: #d8d3cb;
+      --primary: #111111;
+      --on-primary: #fafaf8;
+      --primary-container: #ece8e1;
+      --on-primary-container: #111111;
+      --secondary: #7a5c48;
+      --tertiary: #a89c8c;
+      --error: #9a2b22;
+      --on-error: #fafaf8;
+      --positive: #2d5a3c;
+      --warning: #875516;
+      --focus: #111111;
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --rounded: 0px;
+      --rule-ink: 1px solid var(--outline);
+      --rule-stone: 1px solid var(--outline-variant);
+      --label-tracking: 0.11em;
+      --display-size: clamp(2.15rem, 1.5rem + 2vw, 3.1rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 0.9vw, 2.05rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.14vw, 1.02rem);
+      --label-size: 0.75rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    .page-shell { max-width: 1180px; margin: 0 auto; padding: var(--space-xl) var(--space-xl) var(--space-3xl); }
+    .label-caps {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .lede {
+      font-weight: 300;
+      font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.18rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      margin: var(--space-md) 0 0;
+    }
+    .kicker { color: var(--secondary); margin-bottom: var(--space-sm); display: block; }
+    .masthead {
+      border-bottom: var(--rule-stone);
+      padding: var(--space-lg) 0 var(--space-xl);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border: var(--rule-ink);
+      background: transparent;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background-color: var(--surface-container-low); }
+    .ref-list { margin-top: var(--space-lg); }
+    .ref-item {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-stone);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+    .ref-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .ref-item strong { color: var(--on-surface); font-weight: 600; }
+    .ref-item .pmc { color: var(--secondary); font-family: var(--font-mono); font-size: 0.75rem; }
+    .ref-item .pmc::before { content: "PMC"; }
+    .disclaimer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-stone);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+    }
+    @media (max-width: 640px) {
+      .page-shell { padding: var(--space-md) var(--space-md) var(--space-2xl); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <div>
+        <span class="label-caps kicker">Tài liệu tham chiếu</span>
+        <h1 class="display-title">Tài liệu tham chiếu & nguồn nghiên cứu</h1>
+        <p class="lede">Danh sách các tài liệu, nghiên cứu và nguồn tham khảo đã tổng hợp trong hồ sơ lâm sàng AML post allo-HCT của Việt.</p>
+      </div>
+    </header>
+
+    <a href="cures.html" class="btn">← Về trang chủ</a>
+
+    <div class="ref-list">
+      <div class="ref-item">
+        <strong>Make Your Cake and Eat It: Refueling of Immune Fitness in AML Post Allo-HCT Using Baking Soda</strong>
+        <span class="pmc">7116668</span> · Động lực học tế bào T sau ghép đồng loài & Bicarbonate
+      </div>
+      <div class="ref-item">
+        <strong>Neutralization of tumor acidity improves anti-tumor responses to immunotherapies</strong>
+        <span class="pmc">4829106</span> · pH 6.6 vs 7.4 trên IFN-γ, ECAR và cảm biến H+ (TDAG8, OGR1, ASIC)
+      </div>
+      <div class="ref-item">
+        <strong>Back to basic: Trials and tribulations of alkalizing agents in cancer</strong> & Bicarbonate inhibits metastases
+      </div>
+      <div class="ref-item">
+        <strong>Frontiers in Oncology (2022)</strong>
+        <span class="pmc">2834485</span> · Liều quy đổi 16,3 g/ngày & dung nạp lâm sàng
+      </div>
+      <div class="ref-item">
+        <strong>Continuous high-dose ivermectin in AML</strong> & Molecular mechanisms of ivermectin
+        <br>de Castro et al., Leukemia & Lymphoma (2020) · Dove Medical Press (DDDT) · SanareLab Guide
+      </div>
+      <div class="ref-item">
+        <strong>Repurposing Drugs for Acute Myeloid Leukemia: A Worthy Cause or a Futile Pursuit?</strong>
+        <br>Cancers · <span class="pmc">7072462</span> · Mebendazole/c-MYB, Niclosamide, Statin, Valproic acid
+      </div>
+      <div class="ref-item">
+        <strong>EGCG in AML:</strong> FLT3 inhibition, DAPK2/67LR apoptosis, PIN1/ROS & Daunorubicin Nanocomplex
+        <br>PLOS ONE (2013) · Br J Haematol (2010) · <span class="pmc">8079435</span> (2021) · <span class="pmc">7995304</span> (2021) · IJMS (2022)
+      </div>
+      <div class="ref-item">
+        <strong>Complete and Durable Molecular Remission of CLL Following Treatment with EGCG (Glenn Sabin)</strong>
+        <br>Lemanne, Block, Kressel, Sukhatme, White · <span class="pmc">4739749</span> (2015) · EGCG 1.200 mg/ngày
+      </div>
+      <div class="ref-item">
+        <strong>Tổng hợp Findings Nghiên cứu Y học & Hồ sơ Lâm sàng Việt (06–11/2026)</strong>
+        <br>Ghi chú chuyên môn tổng hợp · Phác đồ Acyclovir, Fenbendazole & Psycho-oncology
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      <strong>Lưu ý:</strong> Tất cả tài liệu trên được tổng hợp để hỗ trợ thảo luận với bác sĩ ung thư, không phải khuyên dùng thuốc hay thay thế liệu trình điều trị chuẩn.
+    </p>
+
+    <footer style="margin-top:var(--space-3xl);padding-top:var(--space-lg);border-top:var(--rule-stone);color:var(--on-surface-variant);font-size:0.8125rem;">
+      Nghiên Cứu Lâm Sàng · AML Sau Ghép Tủy
+    </footer>
+  </div>
+</body>
+</html>
