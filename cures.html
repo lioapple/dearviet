@@ -891,18 +891,7 @@
       }
     }
   
-    .mindmap-section {
-      margin-top: var(--space-2xl);
-      padding-top: var(--space-xl);
-      border-top: var(--rule-ink);
-    }
-    .mindmap-wrapper {
-      margin: var(--space-md) 0;
-      border: 1px solid var(--outline-variant);
-      border-radius: 8px;
-      overflow: hidden;
-      background: var(--background);
-    }
+
 
   </style>
 </head>
@@ -1688,24 +1677,6 @@
         <button type="button" class="btn-atelier" id="btn-prev-step" onclick="changeStep(-1)" disabled>← Bước trước</button>
         <button type="button" class="btn-atelier" id="btn-toggle-complete" onclick="toggleCurrentStepComplete()">Đánh dấu đã rà soát bước này</button>
         <button type="button" class="btn-atelier btn-atelier-primary" id="btn-next-step" onclick="changeStep(1)">Bước tiếp theo →</button>
-      </div>
-    </section>
-
-    <!-- MINDMAP FROM NOTEBOOKLM -->
-    <section class="mindmap-section">
-      <div class="section-header-row">
-        <div>
-          <span class="label-caps kicker">Mindmap Nghiên Cứu</span>
-          <h2 class="section-headline">Bản đồ tri thức từ NotebookLM</h2>
-        </div>
-      </div>
-      <div class="card">
-        <div class="mindmap-wrapper">
-          <iframe src="https://notebook.google.com/notebook/11816be0-30fb-410a-a61d-6219892a0c97/artifact/85c5eb0b-46b3-4d92-8da2-9ec563553b4e" 
-                  style="width:100%;height:700px;border:none;border-radius:12px;" 
-                  title="Mindmap nghiên cứu AML" allowfullscreen></iframe>
-        </div>
-        <p class="note">Nếu bản đồ không hiển thị, <a href="https://notebook.google.com/notebook/11816be0-30fb-410a-a61d-6219892a0c97/artifact/85c5eb0b-46b3-4d92-8da2-9ec563553b4e" target="_blank" rel="noopener">xem mindmap trên NotebookLM</a>.</p>
       </div>
     </section>
 
