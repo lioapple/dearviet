@@ -890,6 +890,20 @@
         scroll-behavior: auto !important;
       }
     }
+  
+    .mindmap-section {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-xl);
+      border-top: var(--rule-ink);
+    }
+    .mindmap-wrapper {
+      margin: var(--space-md) 0;
+      border: 1px solid var(--outline-variant);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--background);
+    }
+
   </style>
 </head>
 <body>
@@ -1015,7 +1029,139 @@
       </div>
     </section>
 
-    <!-- 5-STEP INTERACTIVE GUIDED WORKFLOW -->
+    
+
+    
+  </div>
+
+  <!-- FOCUSED ANALYTICAL WORKBENCH: INCOMPATIBILITY MATRIX & ACYCLOVIR COMPARISON -->
+    <section class="analysis-section" id="analysis-section">
+      <div class="section-header-row">
+        <div>
+          <span class="label-caps kicker">Tổng hợp tương tác chéo &amp; Dược lý so sánh</span>
+          <h2 class="section-headline">Ma Trận <em>Độc Tính</em> &amp; Đối Chiếu Acyclovir</h2>
+        </div>
+      </div>
+
+      <div class="segmented-bar" role="tablist" aria-label="Công cụ phân tích an toàn">
+        <button type="button" class="seg-btn is-active" id="tab-analysis-matrix" onclick="selectAnalysisTab('matrix')">1. Ma trận Cảnh báo Độc tính &amp; Tương khắc 4 Chất</button>
+        <button type="button" class="seg-btn" id="tab-analysis-acyclovir" onclick="selectAnalysisTab('acyclovir')">2. So sánh Acyclovir vs. Ivermectin &amp; Độc tính Thận / Thần kinh</button>
+      </div>
+
+      <!-- Panel 1: Toxicity & Incompatibility Matrix Simulator -->
+      <div class="sub-panel is-active" id="panel-analysis-matrix">
+        <div class="matrix-simulator">
+          <div>
+            <span class="label-caps">Chọn các hoạt chất phối hợp đồng thời</span>
+            <p style="font-size:0.85rem; color:var(--on-surface-variant); margin: var(--space-xs) 0 var(--space-md);">
+              Bấm chọn hoặc bỏ chọn từng hoạt chất để kiểm tra xung đột cơ chế và gánh nặng chuyển hóa gan/thận/điện giải:
+            </p>
+            <div class="preset-row">
+              <button type="button" class="preset-link" onclick="applyMatrixPreset('all4')">Phối hợp 4 chất (Xung đột tối đa)</button>
+              <button type="button" class="preset-link" onclick="applyMatrixPreset('egcg_ivm')">EGCG + Ivermectin</button>
+              <button type="button" class="preset-link" onclick="applyMatrixPreset('egcg_only')">Đơn độc EGCG chuẩn</button>
+            </div>
+            <div class="agent-toggles">
+              <button type="button" class="agent-toggle-btn is-selected" id="toggle-ivermectin" onclick="toggleMatrixAgent('ivermectin')">
+                <span>
+                  <span class="agent-toggle-name">Ivermectin (0.4–1.0 mg/kg)</span>
+                  <span class="agent-toggle-pathway">Tăng ROS ty thể · Gan CYP3A4 · Bơm P-gp/MDR1</span>
+                </span>
+                <span class="agent-status-tag" id="tag-ivermectin">ĐANG CHỌN</span>
+              </button>
+
+              <button type="button" class="agent-toggle-btn is-selected" id="toggle-fenbendazole" onclick="toggleMatrixAgent('fenbendazole')">
+                <span>
+                  <span class="agent-toggle-name">Fenbendazole (222 mg/ngày)</span>
+                  <span class="agent-toggle-pathway">Ức chế vi ống · Gan CYP1A / CYP2C</span>
+                </span>
+                <span class="agent-status-tag" id="tag-fenbendazole">ĐANG CHỌN</span>
+              </button>
+
+              <button type="button" class="agent-toggle-btn is-selected" id="toggle-egcg" onclick="toggleMatrixAgent('egcg')">
+                <span>
+                  <span class="agent-toggle-name">Chiết xuất Trà xanh (EGCG)</span>
+                  <span class="agent-toggle-pathway">Chống oxy hóa triệt ROS · Giảm NRF2 · FLT3/DAPK2</span>
+                </span>
+                <span class="agent-status-tag" id="tag-egcg">ĐANG CHỌN</span>
+              </button>
+
+              <button type="button" class="agent-toggle-btn is-selected" id="toggle-bicanorm" onclick="toggleMatrixAgent('bicanorm')">
+                <span>
+                  <span class="agent-toggle-name">Bicanorm (Sodium Bicarbonate)</span>
+                  <span class="agent-toggle-pathway">Đệm pH 7.4 · Tải lượng Natri · Thải trừ thận</span>
+                </span>
+                <span class="agent-status-tag" id="tag-bicanorm">ĐANG CHỌN</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="matrix-verdict-box" id="matrix-verdict-output">
+            <!-- Dynamically updated by renderMatrix() -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Acyclovir vs Ivermectin Comparison -->
+      <div class="sub-panel" id="panel-analysis-acyclovir">
+        <div class="step-layout-2col">
+          <div>
+            <span class="label-caps kicker">Bảng đối chiếu dược lý</span>
+            <h3 class="subhead">Acyclovir vs. Ivermectin trong Bối cảnh Hậu Ghép Tủy AML</h3>
+            <div class="atelier-table-wrap">
+              <table class="atelier-table">
+                <thead>
+                  <tr>
+                    <th>Tiêu chí đối chiếu</th>
+                    <th>Acyclovir (Kháng virus chuẩn)</th>
+                    <th>Ivermectin (Tái sử dụng AML)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Nhóm &amp; Chỉ định chính</td>
+                    <td>Tương tự nucleoside kháng virus (HSV/VZV); dự phòng chuẩn sau ghép allo-HCT.</td>
+                    <td>Thuốc trị ký sinh trùng nhóm avermectin; đang ở mức tiền lâm sàng / ca đơn lẻ với AML.</td>
+                  </tr>
+                  <tr>
+                    <td>Cơ chế phân tử</td>
+                    <td>Ức chế chọn lọc enzyme DNA polymerase của virus sau khi được phosphoryl hóa.</td>
+                    <td>Mở kênh Cl⁻ màng → tăng phân cực → rò rỉ Phức hợp I ty thể → bùng nổ ROS → caspase-9/3.</td>
+                  </tr>
+                  <tr>
+                    <td>Đường chuyển hóa &amp; Thải trừ</td>
+                    <td>Thải trừ chủ yếu nguyên dạng qua <strong>thận</strong> (lọc cầu thận và bài tiết ống thận).</td>
+                    <td>Chuyển hóa chủ yếu tại <strong>gan (CYP3A4)</strong>; đào thải qua phân dưới kiểm soát P-gp.</td>
+                  </tr>
+                  <tr>
+                    <td>Độc tính cơ quan trọng yếu</td>
+                    <td><strong>Thận (AKI kết tinh ống thận)</strong> &amp; <strong>Thần kinh (tích tụ CMMG)</strong> khi suy thận.</td>
+                    <td><strong>Thần kinh trung ương</strong> (vượt BBB nếu khiếm khuyết MDR1) &amp; <strong>Gan</strong> (tăng ALT/AST).</td>
+                  </tr>
+                  <tr>
+                    <td>Yêu cầu phòng ngừa</td>
+                    <td>Bù dịch/uống nhiều nước, truyền IV chậm, chỉnh liều theo eGFR/Creatinine.</td>
+                    <td>Xét nghiệm gen MDR1/ABCB1, theo dõi ALT/AST, tránh thuốc ức chế CYP3A4/P-gp.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="stone-plate">
+            <span class="label-caps kicker">Phân tích chuyên sâu độc tính Acyclovir</span>
+            <h4 class="subhead">Cơ chế Tổn thương Thận (AKI) &amp; Thần kinh (CMMG)</h4>
+            <ul class="clean-list">
+              <li><strong>Tắc nghẽn ống thận do tinh thể hình kim:</strong> Acyclovir ít tan trong nước tiểu; khi nồng độ ống thận vượt ngưỡng hòa tan (tiêm tĩnh mạch nhanh, liều cao, mất nước), thuốc kết tủa thành <strong>tinh thể hình kim</strong> gây tắc ống thận và suy thận cấp (AKI).</li>
+              <li><strong>Hội chứng Thần kinh do chất chuyển hóa CMMG:</strong> Khi chức năng thận suy giảm, chất chuyển hóa chính <strong>CMMG</strong> (9-carboxymethoxymethylguanine) không được đào thải kịp sẽ tích tụ trong huyết tương và dịch não tủy, gây lú lẫn, ảo giác, mất thăng bằng (ataxia), rung giật cơ, co giật hoặc hôn mê.</li>
+              <li><strong>Tác dụng phụ thường gặp:</strong> Buồn nôn, tiêu chảy, đau đầu, nổi phát ban, và viêm tĩnh mạch tại vị trí tiêm truyền IV.</li>
+              <li><strong>Điểm lưu ý lâm sàng:</strong> Nếu bệnh nhân dùng đồng thời nhiều thuốc có nguy cơ thần kinh hoặc mất nước, cần tách bạch nguyên nhân bằng chỉ số Creatinine/BUN và nồng độ điện giải ngay lập tức.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- 5-STEP INTERACTIVE GUIDED WORKFLOW -->
     <section class="workflow-section" id="workflow-section">
       <div class="section-header-row">
         <div>
@@ -1545,136 +1691,25 @@
       </div>
     </section>
 
-    <!-- FOCUSED ANALYTICAL WORKBENCH: INCOMPATIBILITY MATRIX & ACYCLOVIR COMPARISON -->
-    <section class="analysis-section" id="analysis-section">
+    <!-- MINDMAP FROM NOTEBOOKLM -->
+    <section class="mindmap-section">
       <div class="section-header-row">
         <div>
-          <span class="label-caps kicker">Tổng hợp tương tác chéo &amp; Dược lý so sánh</span>
-          <h2 class="section-headline">Ma Trận <em>Độc Tính</em> &amp; Đối Chiếu Acyclovir</h2>
+          <span class="label-caps kicker">Mindmap Nghiên Cứu</span>
+          <h2 class="section-headline">Bản đồ tri thức từ NotebookLM</h2>
         </div>
       </div>
-
-      <div class="segmented-bar" role="tablist" aria-label="Công cụ phân tích an toàn">
-        <button type="button" class="seg-btn is-active" id="tab-analysis-matrix" onclick="selectAnalysisTab('matrix')">1. Ma trận Cảnh báo Độc tính &amp; Tương khắc 4 Chất</button>
-        <button type="button" class="seg-btn" id="tab-analysis-acyclovir" onclick="selectAnalysisTab('acyclovir')">2. So sánh Acyclovir vs. Ivermectin &amp; Độc tính Thận / Thần kinh</button>
-      </div>
-
-      <!-- Panel 1: Toxicity & Incompatibility Matrix Simulator -->
-      <div class="sub-panel is-active" id="panel-analysis-matrix">
-        <div class="matrix-simulator">
-          <div>
-            <span class="label-caps">Chọn các hoạt chất phối hợp đồng thời</span>
-            <p style="font-size:0.85rem; color:var(--on-surface-variant); margin: var(--space-xs) 0 var(--space-md);">
-              Bấm chọn hoặc bỏ chọn từng hoạt chất để kiểm tra xung đột cơ chế và gánh nặng chuyển hóa gan/thận/điện giải:
-            </p>
-            <div class="preset-row">
-              <button type="button" class="preset-link" onclick="applyMatrixPreset('all4')">Phối hợp 4 chất (Xung đột tối đa)</button>
-              <button type="button" class="preset-link" onclick="applyMatrixPreset('egcg_ivm')">EGCG + Ivermectin</button>
-              <button type="button" class="preset-link" onclick="applyMatrixPreset('egcg_only')">Đơn độc EGCG chuẩn</button>
-            </div>
-            <div class="agent-toggles">
-              <button type="button" class="agent-toggle-btn is-selected" id="toggle-ivermectin" onclick="toggleMatrixAgent('ivermectin')">
-                <span>
-                  <span class="agent-toggle-name">Ivermectin (0.4–1.0 mg/kg)</span>
-                  <span class="agent-toggle-pathway">Tăng ROS ty thể · Gan CYP3A4 · Bơm P-gp/MDR1</span>
-                </span>
-                <span class="agent-status-tag" id="tag-ivermectin">ĐANG CHỌN</span>
-              </button>
-
-              <button type="button" class="agent-toggle-btn is-selected" id="toggle-fenbendazole" onclick="toggleMatrixAgent('fenbendazole')">
-                <span>
-                  <span class="agent-toggle-name">Fenbendazole (222 mg/ngày)</span>
-                  <span class="agent-toggle-pathway">Ức chế vi ống · Gan CYP1A / CYP2C</span>
-                </span>
-                <span class="agent-status-tag" id="tag-fenbendazole">ĐANG CHỌN</span>
-              </button>
-
-              <button type="button" class="agent-toggle-btn is-selected" id="toggle-egcg" onclick="toggleMatrixAgent('egcg')">
-                <span>
-                  <span class="agent-toggle-name">Chiết xuất Trà xanh (EGCG)</span>
-                  <span class="agent-toggle-pathway">Chống oxy hóa triệt ROS · Giảm NRF2 · FLT3/DAPK2</span>
-                </span>
-                <span class="agent-status-tag" id="tag-egcg">ĐANG CHỌN</span>
-              </button>
-
-              <button type="button" class="agent-toggle-btn is-selected" id="toggle-bicanorm" onclick="toggleMatrixAgent('bicanorm')">
-                <span>
-                  <span class="agent-toggle-name">Bicanorm (Sodium Bicarbonate)</span>
-                  <span class="agent-toggle-pathway">Đệm pH 7.4 · Tải lượng Natri · Thải trừ thận</span>
-                </span>
-                <span class="agent-status-tag" id="tag-bicanorm">ĐANG CHỌN</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="matrix-verdict-box" id="matrix-verdict-output">
-            <!-- Dynamically updated by renderMatrix() -->
-          </div>
+      <div class="card">
+        <div class="mindmap-wrapper">
+          <iframe src="https://notebook.google.com/notebook/11816be0-30fb-410a-a61d-6219892a0c97/artifact/85c5eb0b-46b3-4d92-8da2-9ec563553b4e" 
+                  style="width:100%;height:700px;border:none;border-radius:12px;" 
+                  title="Mindmap nghiên cứu AML" allowfullscreen></iframe>
         </div>
-      </div>
-
-      <!-- Panel 2: Acyclovir vs Ivermectin Comparison -->
-      <div class="sub-panel" id="panel-analysis-acyclovir">
-        <div class="step-layout-2col">
-          <div>
-            <span class="label-caps kicker">Bảng đối chiếu dược lý</span>
-            <h3 class="subhead">Acyclovir vs. Ivermectin trong Bối cảnh Hậu Ghép Tủy AML</h3>
-            <div class="atelier-table-wrap">
-              <table class="atelier-table">
-                <thead>
-                  <tr>
-                    <th>Tiêu chí đối chiếu</th>
-                    <th>Acyclovir (Kháng virus chuẩn)</th>
-                    <th>Ivermectin (Tái sử dụng AML)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Nhóm &amp; Chỉ định chính</td>
-                    <td>Tương tự nucleoside kháng virus (HSV/VZV); dự phòng chuẩn sau ghép allo-HCT.</td>
-                    <td>Thuốc trị ký sinh trùng nhóm avermectin; đang ở mức tiền lâm sàng / ca đơn lẻ với AML.</td>
-                  </tr>
-                  <tr>
-                    <td>Cơ chế phân tử</td>
-                    <td>Ức chế chọn lọc enzyme DNA polymerase của virus sau khi được phosphoryl hóa.</td>
-                    <td>Mở kênh Cl⁻ màng → tăng phân cực → rò rỉ Phức hợp I ty thể → bùng nổ ROS → caspase-9/3.</td>
-                  </tr>
-                  <tr>
-                    <td>Đường chuyển hóa &amp; Thải trừ</td>
-                    <td>Thải trừ chủ yếu nguyên dạng qua <strong>thận</strong> (lọc cầu thận và bài tiết ống thận).</td>
-                    <td>Chuyển hóa chủ yếu tại <strong>gan (CYP3A4)</strong>; đào thải qua phân dưới kiểm soát P-gp.</td>
-                  </tr>
-                  <tr>
-                    <td>Độc tính cơ quan trọng yếu</td>
-                    <td><strong>Thận (AKI kết tinh ống thận)</strong> &amp; <strong>Thần kinh (tích tụ CMMG)</strong> khi suy thận.</td>
-                    <td><strong>Thần kinh trung ương</strong> (vượt BBB nếu khiếm khuyết MDR1) &amp; <strong>Gan</strong> (tăng ALT/AST).</td>
-                  </tr>
-                  <tr>
-                    <td>Yêu cầu phòng ngừa</td>
-                    <td>Bù dịch/uống nhiều nước, truyền IV chậm, chỉnh liều theo eGFR/Creatinine.</td>
-                    <td>Xét nghiệm gen MDR1/ABCB1, theo dõi ALT/AST, tránh thuốc ức chế CYP3A4/P-gp.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="stone-plate">
-            <span class="label-caps kicker">Phân tích chuyên sâu độc tính Acyclovir</span>
-            <h4 class="subhead">Cơ chế Tổn thương Thận (AKI) &amp; Thần kinh (CMMG)</h4>
-            <ul class="clean-list">
-              <li><strong>Tắc nghẽn ống thận do tinh thể hình kim:</strong> Acyclovir ít tan trong nước tiểu; khi nồng độ ống thận vượt ngưỡng hòa tan (tiêm tĩnh mạch nhanh, liều cao, mất nước), thuốc kết tủa thành <strong>tinh thể hình kim</strong> gây tắc ống thận và suy thận cấp (AKI).</li>
-              <li><strong>Hội chứng Thần kinh do chất chuyển hóa CMMG:</strong> Khi chức năng thận suy giảm, chất chuyển hóa chính <strong>CMMG</strong> (9-carboxymethoxymethylguanine) không được đào thải kịp sẽ tích tụ trong huyết tương và dịch não tủy, gây lú lẫn, ảo giác, mất thăng bằng (ataxia), rung giật cơ, co giật hoặc hôn mê.</li>
-              <li><strong>Tác dụng phụ thường gặp:</strong> Buồn nôn, tiêu chảy, đau đầu, nổi phát ban, và viêm tĩnh mạch tại vị trí tiêm truyền IV.</li>
-              <li><strong>Điểm lưu ý lâm sàng:</strong> Nếu bệnh nhân dùng đồng thời nhiều thuốc có nguy cơ thần kinh hoặc mất nước, cần tách bạch nguyên nhân bằng chỉ số Creatinine/BUN và nồng độ điện giải ngay lập tức.</li>
-            </ul>
-          </div>
-        </div>
+        <p class="note">Nếu bản đồ không hiển thị, <a href="https://notebook.google.com/notebook/11816be0-30fb-410a-a61d-6219892a0c97/artifact/85c5eb0b-46b3-4d92-8da2-9ec563553b4e" target="_blank" rel="noopener">xem mindmap trên NotebookLM</a>.</p>
       </div>
     </section>
-  </div>
 
-  <api-shim></api-shim>
+<api-shim></api-shim>
   <script>
     const appState = {
       activeStep: 1,
