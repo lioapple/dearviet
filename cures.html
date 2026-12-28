@@ -346,10 +346,29 @@
       </div>
       <button class="btn btn-primary" onclick="savePatientInfo()">Lưu thông tin</button>
       <p id="weight-status" style="margin-top:var(--space-sm); font-size:0.875rem; color:var(--on-surface-variant);"></p>
+
+      <div class="clinical-context" style="margin-top:var(--space-lg); padding-top:var(--space-md); border-top:var(--rule-stone);">
+        <h3 class="section-headline" style="font-size:1.1rem;">Bối cảnh lâm sàng từ hồ sơ của Việt</h3>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:var(--space-md); margin-top:var(--space-sm);">
+          <div style="padding:var(--space-sm); background:var(--surface-container-low); border:var(--rule-stone);">
+            <div class="label-caps" style="font-size:0.7rem;">Tiền sử điều trị &amp; theo dõi</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">2012 – 2026</div>
+          </div>
+          <div style="padding:var(--space-sm); background:var(--surface-container-low); border:var(--rule-stone);">
+            <div class="label-caps" style="font-size:0.7rem;">Diễn biến mới</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">Tháng 10 – 11/2026</div>
+          </div>
+          <div style="padding:var(--space-sm); background:var(--surface-container-low); border:var(--rule-stone);">
+            <div class="label-caps" style="font-size:0.7rem;">Khả năng hiến tế bào gốc</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">&amp; Định hướng HLA</div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <footer style="margin-top:var(--space-3xl);padding-top:var(--space-lg);border-top:var(--rule-stone);color:var(--on-surface-variant);font-size:0.8125rem;">
-      Nghiên Cứu Lâm Sàng · AML Sau Ghép Tủy
+      Nghiên Cứu Lâm Sàng · AML Sau Ghép Tủy<br>
+      <a href="#" class="label-caps" style="text-decoration:none; color:var(--secondary); margin-top:var(--space-xs); display:inline-block;">TÀI LIỆU THAM CHIẾU — Mở xem</a>
     </footer>
   </div>
 </body>
