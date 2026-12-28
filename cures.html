@@ -1060,21 +1060,33 @@
       margin-top: var(--space-xs);
     }
 
+
+    /* Top right button bar */
+    .footline {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-xl);
+      border-top: var(--rule-stone);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
   </style>
 </head>
 <body>
   <div class="page-shell">
     <!-- MASTHEAD -->
+    <!-- Top right button above horizontal rule -->
+    <div style="display:flex; justify-content:flex-end; padding:var(--space-xs) var(--space-xl) 0 0;">
+      <a href="index.html" class="boxbtn" style="padding:0.5rem 1rem; font-size:0.85rem;">Hộp thư</a>
+    </div>
     <header class="masthead">
-      <div class="masthead-nav" style="margin-bottom:var(--space-md); display:flex; gap:var(--space-sm);">
-        <a href="index.html" class="boxbtn" style="padding:0.5rem 1rem; font-size:0.85rem;">Hộp thư</a>
-      </div>
       <div>
         <span class="label-caps kicker">Hồ Sơ Nghiên Cứu Lâm Sàng · AML Sau Ghép Tủy Allo-HCT</span>
         <h1 class="display-title">Trạm Nghiên Cứu Hoạt Chất Hỗ Trợ <em>AML</em> — Hồ Sơ Việt</h1>
-        <p class="lede">
-          Quy trình đánh giá tương tác 5 bước từ xác minh giải phẫu bệnh tủy xương đến cơ chế phân tử của thuốc tái sử dụng, chiết xuất trà xanh EGCG, đối chiếu độc tính chéo và chăm sóc tâm lý.
-        </p>
       </div>
     </header>
 
@@ -1947,6 +1959,11 @@
         </div>
       </div>
     </section>
+
+  
+    <div class="footline">
+      Quy trình đánh giá tương tác 5 bước từ xác minh giải phẫu bệnh tủy xương đến cơ chế phân tử của thuốc tái sử dụng, chiết xuất trà xanh EGCG, đối chiếu độc tính chéo và chăm sóc tâm lý.
+    </div>
 
   </div>
 
