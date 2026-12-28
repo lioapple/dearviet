@@ -247,8 +247,8 @@
       align-items: start;
     }
     .agent-toggles {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: var(--space-sm);
     }
     .agent-toggle-btn {
@@ -493,7 +493,7 @@
     <nav class="sub-nav">
       <a href="cures.html">Trang chủ Hồ sơ</a>
       <a href="cures-conflict.html" class="is-active">Xung đột dược lực</a>
-      <a href="cures-pharma.html">Mô hình tác dụng phân tử 5 Hoạt chất</a>
+      <a href="cures-pharma.html">Mô hình tác dụng phân tử 4 Hoạt chất</a>
       <a href="cures-workflow.html">Workflow Y Khoa & Dược Lý 5 Bước</a>
     </nav>
 
@@ -502,13 +502,12 @@
       <div class="section-header-row">
         <div>
           <span class="label-caps kicker">Xung đột dược lực</span>
-          <h2 class="section-headline">Ma Trận <em>Độc Tính</em> &amp; Đối Chiếu Acyclovir</h2>
+          <h2 class="section-headline">Ma Trận <em>Độc Tính</em> &amp; Đối Chiếu 4 Chất</h2>
         </div>
       </div>
 
       <div class="segmented-bar" role="tablist" aria-label="Công cụ phân tích an toàn">
         <button type="button" class="seg-btn is-active" id="tab-analysis-matrix" onclick="selectAnalysisTab('matrix')">1. Ma trận Cảnh báo Độc tính &amp; Tương khắc 4 Chất</button>
-        <button type="button" class="seg-btn" id="tab-analysis-acyclovir" onclick="selectAnalysisTab('acyclovir')">2. So sánh Acyclovir vs. Ivermectin &amp; Độc tính Thận / Thần kinh</button>
       </div>
 
       <!-- Panel 1: Toxicity & Incompatibility Matrix Simulator -->
@@ -561,64 +560,7 @@
         </div>
       </div>
 
-      <!-- Panel 2: Acyclovir vs Ivermectin Comparison -->
-      <div class="sub-panel" id="panel-analysis-acyclovir">
-        <div class="step-layout-2col">
-          <div>
-            <span class="label-caps kicker">Bảng đối chiếu dược lý</span>
-            <h3 class="subhead">Acyclovir vs. Ivermectin trong Bối cảnh Hậu Ghép Tủy AML</h3>
-            <div class="atelier-table-wrap">
-              <table class="atelier-table">
-                <thead>
-                  <tr>
-                    <th>Tiêu chí đối chiếu</th>
-                    <th>Acyclovir (Kháng virus chuẩn)</th>
-                    <th>Ivermectin (Tái sử dụng AML)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Nhóm &amp; Chỉ định chính</td>
-                    <td>Tương tự nucleoside kháng virus (HSV/VZV); dự phòng chuẩn sau ghép allo-HCT.</td>
-                    <td>Thuốc trị ký sinh trùng nhóm avermectin; đang ở mức tiền lâm sàng / ca đơn lẻ với AML.</td>
-                  </tr>
-                  <tr>
-                    <td>Cơ chế phân tử</td>
-                    <td>Ức chế chọn lọc enzyme DNA polymerase của virus sau khi được phosphoryl hóa.</td>
-                    <td>Mở kênh Cl⁻ màng → tăng phân cực → rò rỉ Phức hợp I ty thể → bùng nổ ROS → caspase-9/3.</td>
-                  </tr>
-                  <tr>
-                    <td>Đường chuyển hóa &amp; Thải trừ</td>
-                    <td>Thải trừ chủ yếu nguyên dạng qua <strong>thận</strong> (lọc cầu thận và bài tiết ống thận).</td>
-                    <td>Chuyển hóa chủ yếu tại <strong>gan (CYP3A4)</strong>; đào thải qua phân dưới kiểm soát P-gp.</td>
-                  </tr>
-                  <tr>
-                    <td>Độc tính cơ quan trọng yếu</td>
-                    <td><strong>Thận (AKI kết tinh ống thận)</strong> &amp; <strong>Thần kinh (tích tụ CMMG)</strong> khi suy thận.</td>
-                    <td><strong>Thần kinh trung ương</strong> (vượt BBB nếu khiếm khuyết MDR1) &amp; <strong>Gan</strong> (tăng ALT/AST).</td>
-                  </tr>
-                  <tr>
-                    <td>Yêu cầu phòng ngừa</td>
-                    <td>Bù dịch/uống nhiều nước, truyền IV chậm, chỉnh liều theo eGFR/Creatinine.</td>
-                    <td>Xét nghiệm gen MDR1/ABCB1, theo dõi ALT/AST, tránh thuốc ức chế CYP3A4/P-gp.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <div class="stone-plate">
-            <span class="label-caps kicker">Phân tích chuyên sâu độc tính Acyclovir</span>
-            <h4 class="subhead">Cơ chế Tổn thương Thận (AKI) &amp; Thần kinh (CMMG)</h4>
-            <ul class="clean-list">
-              <li><strong>Tắc nghẽn ống thận do tinh thể hình kim:</strong> Acyclovir ít tan trong nước tiểu; khi nồng độ ống thận vượt ngưỡng hòa tan (tiêm tĩnh mạch nhanh, liều cao, mất nước), thuốc kết tủa thành <strong>tinh thể hình kim</strong> gây tắc ống thận và suy thận cấp (AKI).</li>
-              <li><strong>Hội chứng Thần kinh do chất chuyển hóa CMMG:</strong> Khi chức năng thận suy giảm, chất chuyển hóa chính <strong>CMMG</strong> (9-carboxymethoxymethylguanine) không được đào thải kịp sẽ tích tụ trong huyết tương và dịch não tủy, gây lú lẫn, ảo giác, mất thăng bằng (ataxia), rung giật cơ, co giật hoặc hôn mê.</li>
-              <li><strong>Tác dụng phụ thường gặp:</strong> Buồn nôn, tiêu chảy, đau đầu, nổi phát ban, và viêm tĩnh mạch tại vị trí tiêm truyền IV.</li>
-              <li><strong>Điểm lưu ý lâm sàng:</strong> Nếu bệnh nhân dùng đồng thời nhiều thuốc có nguy cơ thần kinh hoặc mất nước, cần tách bạch nguyên nhân bằng chỉ số Creatinine/BUN và nồng độ điện giải ngay lập tức.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+          </section>
 
     <div class="footline">
       Quy trình đánh giá tương tác 5 bước từ xác minh giải phẫu bệnh tủy xương đến cơ chế phân tử của thuốc tái sử dụng, chiết xuất trà xanh EGCG, đối chiếu độc tính chéo và chăm sóc tâm lý.
@@ -659,15 +601,11 @@
 
     function renderAnalysisTab() {
       const tabMatrix = document.getElementById('tab-analysis-matrix');
-      const tabAcy = document.getElementById('tab-analysis-acyclovir');
       const panelMatrix = document.getElementById('panel-analysis-matrix');
-      const panelAcy = document.getElementById('panel-analysis-acyclovir');
 
       const isMatrix = appState.analysisTab === 'matrix';
       if (tabMatrix) tabMatrix.classList.toggle('is-active', isMatrix);
-      if (tabAcy) tabAcy.classList.toggle('is-active', !isMatrix);
       if (panelMatrix) panelMatrix.classList.toggle('is-active', isMatrix);
-      if (panelAcy) panelAcy.classList.toggle('is-active', !isMatrix);
     }
 
     function toggleMatrixAgent(agentKey) {
