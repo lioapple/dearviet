@@ -305,7 +305,7 @@
           <span class="hub-kicker">Trang chủ</span>
           <h3 class="hub-title">Trạm Nghiên Cứu Hoạt Chất Hỗ Trợ AML</h3>
           <p class="hub-desc">Trang tổng quan, giới thiệu hệ thống và các mục điều tra chính.</p>
-          <a href="#" class="hub-arrow">Xem chi tiết</a>
+          <a href="#" class="hub-arrow" onclick="togglePatientInfo(event)">Xem chi tiết</a>
         </div>
         <a href="cures-conflict.html" class="hub-card">
           <span class="hub-kicker">Xung đột dược lực</span>
@@ -320,12 +320,32 @@
           <span class="hub-arrow">→ Mở công cụ</span>
         </a>
         <a href="cures-workflow.html" class="hub-card">
-          <span class="hub-kicker">Workflow 5 bước</span>
-          <h3 class="hub-title">Workflow Y Khoa & Dược Lý</h3>
-          <p class="hub-desc">Quy trình lâm sàng 5 bước từ khám, chẩn đoán, chọn thuốc, theo dõi đến điều chỉnh và duy trì.</p>
+          <span class="hub-kicker">Liều lượng và cách dùng</span>
+          <h3 class="hub-title">Liều lượng và cách dùng theo cân nặng</h3>
+          <p class="hub-desc">Chi tiết liều lượng và cách dùng cho 4 hoạt chất, tính toán theo cân nặng bệnh nhân.</p>
           <span class="hub-arrow">→ Mở công cụ</span>
         </a>
       </div>
+    </section>
+
+    <section id="patient-info" class="patient-section" style="display:none; margin-top:var(--space-xl); padding:var(--space-xl); background:var(--surface-pure); border:var(--rule-ink);">
+      <h2 class="section-headline">Thông tin bệnh nhân &amp; tiền sử bệnh án</h2>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:var(--space-md); margin-bottom:var(--space-md);">
+        <div>
+          <label class="label-caps">Họ tên bệnh nhân</label>
+          <input type="text" id="patient-name" placeholder="Nhập họ tên..." style="width:100%; padding:var(--space-sm); border:var(--rule-stone); background:var(--background);">
+        </div>
+        <div>
+          <label class="label-caps">Cân nặng hiện tại (kg)</label>
+          <input type="number" id="patient-weight" placeholder="66" step="0.1" style="width:100%; padding:var(--space-sm); border:var(--rule-stone); background:var(--background);">
+        </div>
+      </div>
+      <div>
+        <label class="label-caps">Tiền sử bệnh án</label>
+        <textarea id="patient-history" rows="4" placeholder="Nhập chẩn đoán, tiền sử bệnh án, các chỉ số lâm sàng..." style="width:100%; padding:var(--space-sm); border:var(--rule-stone); background:var(--background);"></textarea>
+      </div>
+      <button class="btn btn-primary" onclick="savePatientInfo()">Lưu thông tin</button>
+      <p id="weight-status" style="margin-top:var(--space-sm); font-size:0.875rem; color:var(--on-surface-variant);"></p>
     </section>
 
     <footer style="margin-top:var(--space-3xl);padding-top:var(--space-lg);border-top:var(--rule-stone);color:var(--on-surface-variant);font-size:0.8125rem;">

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Workflow Y Khoa & Dược Lý 5 Bước · Trạm Nghiên Cứu Hoạt Chất Hỗ Trợ AML</title>
+  <title>Liều lượng và cách dùng · Trạm Nghiên Cứu Hoạt Chất Hỗ Trợ AML</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -182,109 +182,81 @@
       padding-top: var(--space-xl);
       border-top: var(--rule-ink);
     }
-    .stepper-rail {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      border-top: var(--rule-ink);
-      border-bottom: var(--rule-ink);
-      background: var(--background);
-    }
-    .step-tab {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-xs);
-      padding: var(--space-md);
-      min-height: 88px;
-      background: transparent;
-      border: none;
-      border-right: var(--rule-stone);
-      cursor: pointer;
-      text-align: left;
-      color: var(--on-surface-variant);
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-    }
-    .step-tab:last-child { border-right: none; }
-    .step-tab:hover { background-color: var(--surface-container-low); color: var(--on-surface); }
-    .step-tab.is-active {
-      background-color: var(--primary);
-      color: var(--on-primary);
-    }
-    .step-tab-top {
-      width: 100%;
+    .section-header-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-    }
-    .step-num {
-      font-family: var(--font-mono);
-      font-size: var(--label-size);
-      letter-spacing: 0.08em;
-    }
-    .step-title {
-      font-family: var(--font-headline);
-      font-size: 1.1rem;
-      font-weight: 500;
-      line-height: 1.2;
-    }
-    .step-desc {
-      font-size: 0.875rem;
-      color: var(--on-surface-variant);
-      line-height: 1.5;
-    }
-    .step-panel {
-      display: none;
-      padding: var(--space-lg) 0;
-      border-top: var(--rule-stone);
-      animation: fadeDrift var(--dur-short) var(--ease-out);
-    }
-    .step-panel.is-active { display: block; }
-    .step-panel h3 {
-      font-family: var(--font-headline);
-      font-size: var(--headline-size);
-      margin: 0 0 var(--space-md);
-      color: var(--on-surface);
-    }
-    .step-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: flex-end;
       gap: var(--space-lg);
-    }
-    @media (max-width: 760px) {
-      .step-grid { grid-template-columns: 1fr; }
-      .masthead { grid-template-columns: 1fr; }
-    }
-    .card {
-      border: var(--rule-stone);
-      background: var(--surface-pure);
-      padding: var(--space-lg);
-    }
-    .card h4 {
-      margin: 0 0 var(--space-xs);
-      font-family: var(--font-headline);
-      font-size: 1.05rem;
-      color: var(--on-surface);
-    }
-    .card p {
-      margin: 0;
-      font-size: 0.875rem;
-      color: var(--on-surface-variant);
-      line-height: 1.55;
-    }
-    .agent-list {
-      display: flex;
       flex-wrap: wrap;
-      gap: var(--space-xs);
-      margin-top: var(--space-sm);
+      margin-bottom: var(--space-lg);
     }
-    .agent-chip {
+    /* Pharmacology cards */
+    .pharma-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .pharma-card {
       border: var(--rule-stone);
-      background: var(--surface-container-low);
-      color: var(--on-surface-variant);
+      padding: var(--space-lg);
+      background: var(--surface-pure);
+    }
+    .pharma-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-sm);
+    }
+    .pharma-card .subtitle {
       font-family: var(--font-mono);
       font-size: 0.75rem;
-      padding: 0.2rem 0.5rem;
+      color: var(--secondary);
+      margin: 0 0 var(--space-md) 0;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .pharma-card ul {
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+    }
+    .pharma-card li {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-stone);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+    .pharma-card li:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .pharma-card li strong {
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+    @media (max-width: 760px) {
+      .pharma-grid { grid-template-columns: 1fr; }
+      .masthead { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-shell { padding: var(--space-md) var(--space-md) var(--space-2xl); }
+      .masthead-meta { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
@@ -292,20 +264,20 @@
   <div class="page-shell">
     <header class="masthead">
       <div>
-        <span class="label-caps kicker">Workflow Y Khoa &amp; Dược Lý</span>
-        <h1 class="display-title">5 Bước Điều Trị Hỗ Trợ AML</h1>
-        <p class="lede">Quy trình lâm sàng từ đánh giá bệnh nhân, chọn hoạt chất, theo dõi phản ứng đến điều chỉnh liều lượng — áp dụng cho nhóm 4 hoạt chất: Ivermectin, Fenbendazole, Bicanorm, EGCG.</p>
+        <span class="label-caps kicker">Liều lượng và cách dùng</span>
+        <h1 class="display-title">Liều lượng và cách dùng theo cân nặng</h1>
+        <p class="lede">Chi tiết liều lượng và cách dùng cho 4 hoạt chất: Ivermectin, Fenbendazole, Bicanorm, EGCG. Nếu đã nhập cân nặng trên trang chủ, liều sẽ được tính toán tự động theo cân nặng hiện tại.</p>
       </div>
       <div class="masthead-meta">
-        <div>
-          <span class="meta-stat-label">Số bước</span>
-          <span class="meta-stat-value">5</span>
-          <span class="meta-stat-note">Từ khám đến duy trì</span>
-        </div>
         <div>
           <span class="meta-stat-label">Hoạt chất</span>
           <span class="meta-stat-value">4</span>
           <span class="meta-stat-note">Iver · Fend · Bica · EGCG</span>
+        </div>
+        <div>
+          <span class="meta-stat-label">Cân nặng</span>
+          <span class="meta-stat-value" id="display-weight">--</span>
+          <span class="meta-stat-note">kg · từ trang chủ</span>
         </div>
       </div>
     </header>
@@ -315,145 +287,79 @@
     <section class="workflow-section">
       <div class="section-header-row">
         <div>
-          <h2 class="section-headline">Trình tự 5 bước</h2>
-          <p style="color:var(--on-surface-variant);font-size:0.875rem;margin-top:var(--space-xs)">Mỗi bước có mục tiêu cụ thể và các chỉ số theo dõi.</p>
+          <h2 class="section-headline">Liều lượng và cách dùng</h2>
+          <p style="color:var(--on-surface-variant);font-size:0.875rem;margin-top:var(--space-xs)">Mỗi hoạt chất có liều tiêu chuẩn, liều nghiên cứu ung thư, cách dùng và lưu ý quan trọng.</p>
         </div>
       </div>
 
-      <div class="stepper-rail" role="tablist" aria-label="5 bước workflow">
-        <button class="step-tab is-active" role="tab" aria-selected="true" data-step="1">
-          <div class="step-tab-top">
-            <span class="step-num">Bước 1</span>
-            <span aria-hidden="true">▸</span>
-          </div>
-          <div class="step-title">Khám và đánh giá</div>
-          <div class="step-desc">Lịch sử bệnh, xét nghiệm máu, tủy xương</div>
-        </button>
-        <button class="step-tab" role="tab" aria-selected="false" data-step="2">
-          <div class="step-tab-top">
-            <span class="step-num">Bước 2</span>
-            <span aria-hidden="true">▸</span>
-          </div>
-          <div class="step-title">Chẩn đoán và phân tầng</div>
-          <div class="step-desc">AML subtype, rủi ro tái phát, điều kiện hosts</div>
-        </button>
-        <button class="step-tab" role="tab" aria-selected="false" data-step="3">
-          <div class="step-tab-top">
-            <span class="step-num">Bước 3</span>
-            <span aria-hidden="true">▸</span>
-          </div>
-          <div class="step-title">Chọn hoạt chất và liều</div>
-          <div class="step-desc">Ivermectin, Fenbendazole, Bicanorm, EGCG</div>
-        </button>
-        <button class="step-tab" role="tab" aria-selected="false" data-step="4">
-          <div class="step-tab-top">
-            <span class="step-num">Bước 4</span>
-            <span aria-hidden="true">▸</span>
-          </div>
-          <div class="step-title">Theo dõi phản ứng</div>
-          <div class="step-desc">CR, CRi, MRD, độc tính gan thận</div>
-        </button>
-        <button class="step-tab" role="tab" aria-selected="false" data-step="5">
-          <div class="step-tab-top">
-            <span class="step-num">Bước 5</span>
-            <span aria-hidden="true">▸</span>
-          </div>
-          <div class="step-title">Điều chỉnh và duy trì</div>
-          <div class="step-desc">Tăng giảm liều, ngắt thuốc, chăm sóc sau</div>
-        </button>
+      <div id="weight-notice" style="margin-bottom:var(--space-lg); padding:var(--space-md); background:var(--surface-container-low); border:var(--rule-stone); font-size:0.875rem; color:var(--on-surface-variant); display:none;">
+        <strong>Cân nặng hiện tại:</strong> <span id="calc-weight"></span> kg — các liều dưới đã được tính toán theo cân nặng này.
       </div>
 
-      <div class="step-panel is-active" id="panel-1">
-        <h3>Bước 1 — Khám và đánh giá bệnh nhân</h3>
-        <div class="step-grid">
-          <div class="card">
-            <h4>Mục tiêu</h4>
-            <p>Xác định trạng thái sức khỏe tổng thể, mức độ suy tủy, và các bệnh đồng phát ảnh hưởng đến việc chọn liệu pháp.</p>
+      <div class="pharma-grid">
+        <!-- Ivermectin -->
+        <div class="pharma-card">
+          <div class="pharma-header">
+            <h3>Ivermectin</h3>
+            <p class="subtitle">Thuốc tái sử dụng mở kênh Chloride & Ty thể</p>
           </div>
-          <div class="card">
-            <h4>Xét nghiệm chính</h4>
-            <p>Hàm máu CBC, sinh hóa gan-thận, điện giải, LDH, uric acid, xét nghiệm tủy xương (morphology, cytogenetics, FISH, NGS).</p>
-          </div>
-          <div class="card">
-            <h4>Chỉ số lưu ý</h4>
-            <p>Tuổi, ECOG performance status, comorbid (tiểu đường, thận, gan), chỉ số Sokal/European AML risk.</p>
+          <div class="pharma-detail">
+            <ul>
+              <li><strong>Liều tiêu chuẩn (kháng ký sinh trùng):</strong> 0,15 – 0,2 mg/kg/ngày. <span id="ivm-std"></span></li>
+              <li><strong>Liều nghiên cứu Ung thư & AML (phác đồ ngắt quãng 3 ngày dùng / 4 ngày nghỉ):</strong> 0,4 – 0,6 mg/kg/ngày. Với 66 kg: 26,4 – 39,6 mg/ngày. <span id="ivm-exp"></span></li>
+              <li><strong>Liều tấn công liều cao (thận trọng, cần theo dõi men gan):</strong> 0,5 – 1,0 mg/kg/ngày, tương đương 33 – 66 mg/ngày (với 66 kg). <span id="ivm-high"></span></li>
+              <li><strong>Cách dùng:</strong> Uống cùng bữa ăn có chất béo: nguồn mỡ/dầu trong thức ăn giúp tăng khả năng hấp thu (độ sinh khả dụng) của Ivermectin lên gấp khoảng 2,5 lần.</li>
+              <li><strong>Lưu ý quan trọng:</strong> Cần xét nghiệm men gan (ALT/AST) định kỳ và kiểm tra gen MDR1 để phòng ngừa nguy cơ thuốc vượt hàng rào máu não gây ngộ độc thần kinh.</li>
+            </ul>
           </div>
         </div>
-      </div>
 
-      <div class="step-panel" id="panel-2">
-        <h3>Bước 2 — Chẩn đoán và phân tầng rủi ro</h3>
-        <div class="step-grid">
-          <div class="card">
-            <h4>Phân loại AML</h4>
-            <p>Theo WHO 2022: AML với biến đổi gen (RUNX1, NPM1, CEBPA, FLT3, IDH1/2, KMT2A, PML::RARA...), AML liên quan đến điều trị trước, AML đa tủy.</p>
+        <!-- Fenbendazole -->
+        <div class="pharma-card">
+          <div class="pharma-header">
+            <h3>Fenbendazole</h3>
+            <p class="subtitle">Thuốc tái sử dụng gây bỏ đói & ngưng phân bào</p>
           </div>
-          <div class="card">
-            <h4>Phân tầng rủi ro</h4>
-            <p>Thấp / Trung bình / Cao dựa trên cytogenetics và phân tử. Rủi ro cao → cân nhắc ghép tủy allo-HCT sớm.</p>
-          </div>
-          <div class="card">
-            <h4>Hoạt chất liên quan</h4>
-            <div class="agent-list">
-              <span class="agent-chip">Ivermectin</span>
-              <span class="agent-chip">Fenbendazole</span>
-              <span class="agent-chip">Bicanorm</span>
-              <span class="agent-chip">EGCG</span>
-            </div>
+          <div class="pharma-detail">
+            <ul>
+              <li><strong>Liều thử nghiệm chuẩn (phác đồ cơ bản):</strong> 222 mg/ngày. Fenbendazole hấp thụ tốt ở mức liều cố định này cho người có thể trọng dưới 90 kg.</li>
+              <li><strong>Lịch dùng:</strong> Uống 3 ngày/tuần (3 ngày dùng / 4 ngày nghỉ) hoặc 6 ngày/tuần (uống từ Thứ 2 đến Thứ 7, nghỉ Chủ Nhật).</li>
+              <li><strong>Liều tấn công (nghiên cứu ung thư tiến triển):</strong> 444 mg – 888 mg/ngày (dùng 6 ngày/tuần).</li>
+              <li><strong>Cách dùng:</strong> Uống trong hoặc ngay sau bữa ăn có chất béo để tăng độ hòa tan.</li>
+              <li><strong>Lưu ý quan trọng:</strong> Nên phối hợp với thực phẩm bổ sung bảo vệ gan như Milk Thistle (250 mg x 2 lần/ngày) và xét nghiệm kiểm tra men gan ALT/AST định kỳ mỗi 2–4 tuần.</li>
+            </ul>
           </div>
         </div>
-      </div>
 
-      <div class="step-panel" id="panel-3">
-        <h3>Bước 3 — Chọn hoạt chất và liều lượng</h3>
-        <div class="step-grid">
-          <div class="card">
-            <h4>Nguyên tắc chọn</h4>
-            <p>Dựa trên phân tầng rủi ro, trạng thái tạng tạng, tương thích dược lực (xem trang Xung đột dược lực), và mục tiêu điều trị (điều trị chuẩn hóa vs duy trì).</p>
+        <!-- Bicanorm -->
+        <div class="pharma-card">
+          <div class="pharma-header">
+            <h3>Bicanorm (Sodium Bicarbonate)</h3>
+            <p class="subtitle">Liệu pháp kiềm hóa vi môi trường</p>
           </div>
-          <div class="card">
-            <h4>Liều lượng khởi điểm</h4>
-            <p>Theo bảng tham khảo trên trang Mô hình tác dụng phân tử. Bắt đầu liều thấp, tăng dần theo sự kháng nộp.</p>
-          </div>
-          <div class="card">
-            <h4>Lưu ý dược lý</h4>
-            <p>Tác dụng tương tác giữa các hoạt chất, thời gian dùng, và cách dùng trước/sau ăn để tối đa hóa hấp thu.</p>
+          <div class="pharma-detail">
+            <ul>
+              <li><strong>Liều phác đồ thử nghiệm lâm sàng (NCT04321161):</strong> 1.000 mg/lần (1 gram/viên bao tan trong ruột) x 3 lần/ngày (chia uống Sáng – Trưa – Tối: 1-1-1).</li>
+              <li><strong>Lịch dùng trong nghiên cứu:</strong> Uống liên tục trong 7 ngày phối hợp với các liệu pháp tế bào/truyền bạch cầu.</li>
+              <li><strong>Cách dùng:</strong> Bắt buộc dùng dạng viên bao tan trong ruột (Enteric-coated): không dùng bột baking soda thường uống trực tiếp vì axit dạ dày sẽ làm hỏng thuốc và gây đầy hơi nặng; viên Bicanorm giúp giải phóng HCO₃⁻ trực tiếp tại ruột và vi môi trường tủy xương.</li>
+              <li><strong>Lưu ý quan trọng:</strong> Cần theo dõi sát điện giải máu (Na⁺, K⁺, HCO₃⁻) và chức năng thận để tránh nguy cơ quá tải Natri, nhiễm kiềm chuyển hóa hoặc hạ Kali máu.</li>
+            </ul>
           </div>
         </div>
-      </div>
 
-      <div class="step-panel" id="panel-4">
-        <h3>Bước 4 — Theo dõi phản ứng điều trị</h3>
-        <div class="step-grid">
-          <div class="card">
-            <h4>Chỉ số lâm sàng</h4>
-            <p>CR (complete remission), CRi, MLFS, thời gian đạt CR, thời gian thoái bệnh.</p>
+        <!-- EGCG -->
+        <div class="pharma-card">
+          <div class="pharma-header">
+            <h3>Chiết xuất Trà xanh (EGCG)</h3>
+            <p class="subtitle">Epigallocatechin-3-gallate</p>
           </div>
-          <div class="card">
-            <h4>Xét nghiệm theo dõi</h4>
-            <p>CBDT định kỳ, MRD (minimal residual disease) bằng flow cytometry hoặc NGS, chụp hình nếu cần.</p>
-          </div>
-          <div class="card">
-            <h4>Độc tính cần theo dõi</h4>
-            <p>Gan (AST/ALT, bilirubin), thận (creatinine, urea), huyết thanh, điện giải, ECG nếu có rủi ro QT dài.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="step-panel" id="panel-5">
-        <h3>Bước 5 — Điều chỉnh và duy trì điều trị</h3>
-        <div class="step-grid">
-          <div class="card">
-            <h4>Điều chỉnh liều</h4>
-            <p>Tăng liều nếu không phản ứng và không độc tính; giảm liều hoặc ngắt thuốc nếu có tác dụng phụ cấpGrade ≥3.</p>
-          </div>
-          <div class="card">
-            <h4>Duy trì</h4>
-            <p>Sau đạt CR, chuyển sang liều duy trì dài hạn, theo dõi MRD định kỳ (3–6 tháng/lần).</p>
-          </div>
-          <div class="card">
-            <h4>Chăm sóc sau</h4>
-            <p>Tập thể dục, dinh dưỡng, hỗ trợ tâm lý, tiêm chủng theo lịch, khám tái định kỳ.</p>
+          <div class="pharma-detail">
+            <ul>
+              <li><strong>Liều thử nghiệm lâm sàng AML (bệnh nhân lớn tuổi):</strong> 1.000 mg chiết xuất trà xanh chuẩn hóa/ngày (chuẩn hóa chứa ~150 mg EGCG, 50% Polyphenols, 30% Catechins).</li>
+              <li><strong>Quy cách:</strong> Uống 2 viên (mỗi viên 500 mg) mỗi ngày, duy trì liên tục từ 1 đến 6 tháng.</li>
+              <li><strong>Cách dùng:</strong> Uống sau bữa ăn nhẹ: tránh uống lúc bụng đói để bảo vệ niêm mạc dạ dày.</li>
+              <li><strong>Lưu ý quan trọng:</strong> Không tự ý dùng liều EGCG tinh chất quá cao (như 4.000 mg/ngày) vì có thể gây tổn thương tế bào gan nặng. Không uống EGCG cùng thời điểm với Ivermectin, vì EGCG (chất chống oxy hóa) có thể triệt tiêu gốc tự do ROS mà Ivermectin cần tạo ra để tiêu diệt tế bào AML.</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -465,21 +371,38 @@
   </div>
 
   <script>
-    (function(){
-      var tabs = document.querySelectorAll('.step-tab');
-      var panels = document.querySelectorAll('.step-panel');
-      tabs.forEach(function(tab){
-        tab.addEventListener('click', function(){
-          var step = tab.dataset.step;
-          tabs.forEach(function(t){ t.classList.remove('is-active'); t.setAttribute('aria-selected','false'); });
-          panels.forEach(function(p){ p.classList.remove('is-active'); });
-          tab.classList.add('is-active');
-          tab.setAttribute('aria-selected','true');
-          var panel = document.getElementById('panel-'+step);
-          if(panel) panel.classList.add('is-active');
-        });
-      });
-    })();
+    function updateWeightDisplay() {
+      const weight = localStorage.getItem('patientWeight');
+      const display = document.getElementById('display-weight');
+      const notice = document.getElementById('weight-notice');
+      const calcWeight = document.getElementById('calc-weight');
+      if (weight) {
+        display.textContent = weight;
+        notice.style.display = 'block';
+        calcWeight.textContent = weight;
+        calculateDosages(parseFloat(weight));
+      } else {
+        display.textContent = 'Chưa nhập';
+        notice.style.display = 'none';
+      }
+    }
+
+    function calculateDosages(weight) {
+      // Ivermectin
+      const ivmStdLow = (0.15 * weight).toFixed(1);
+      const ivmStdHigh = (0.2 * weight).toFixed(1);
+      document.getElementById('ivm-std').textContent = '(Tính theo ' + weight + ' kg: ' + ivmStdLow + ' – ' + ivmStdHigh + ' mg/ngày)';
+
+      const ivmExpLow = (0.4 * weight).toFixed(1);
+      const ivmExpHigh = (0.6 * weight).toFixed(1);
+      document.getElementById('ivm-exp').textContent = '(Tính theo ' + weight + ' kg: ' + ivmExpLow + ' – ' + ivmExpHigh + ' mg/ngày)';
+
+      const ivmHighLow = (0.5 * weight).toFixed(1);
+      const ivmHighHigh = (1.0 * weight).toFixed(1);
+      document.getElementById('ivm-high').textContent = '(Tính theo ' + weight + ' kg: ' + ivmHighLow + ' – ' + ivmHighHigh + ' mg/ngày)';
+    }
+
+    document.addEventListener('DOMContentLoaded', updateWeightDisplay);
   </script>
 </body>
 </html>
