@@ -371,5 +371,41 @@
       <a href="references.html" class="label-caps" style="text-decoration:none; color:var(--secondary); margin-top:var(--space-xs); display:inline-block;">TÀI LIỆU THAM CHIẾU — Mở xem</a>
     </footer>
   </div>
+    <script>
+    function togglePatientInfo(event) {
+      event.preventDefault();
+      const section = document.getElementById('patient-info');
+      const link = event.currentTarget;
+      if (section.style.display === 'none') {
+        section.style.display = 'block';
+        link.textContent = 'Ẩn chi tiết';
+      } else {
+        section.style.display = 'none';
+        link.textContent = 'Xem chi tiết';
+      }
+    }
+
+    function savePatientInfo() {
+      const weight = document.getElementById('patient-weight').value;
+      const name = document.getElementById('patient-name').value;
+      const history = document.getElementById('patient-history').value;
+      if (weight) {
+        localStorage.setItem('patientWeight', weight);
+        localStorage.setItem('patientName', name);
+        localStorage.setItem('patientHistory', history);
+        document.getElementById('weight-status').textContent = 'Đã lưu cân nặng: ' + weight + ' kg. Liều lượng sẽ được tính toán chính xác trên trang Liều lượng và cách dùng.';
+      } else {
+        document.getElementById('weight-status').textContent = 'Vui lòng nhập cân nặng hiện tại.';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const savedWeight = localStorage.getItem('patientWeight');
+      if (savedWeight) {
+        document.getElementById('patient-weight').value = savedWeight;
+        document.getElementById('weight-status').textContent = 'Cân nặng đã lưu: ' + savedWeight + ' kg.';
+      }
+    });
+  </script>
 </body>
 </html>

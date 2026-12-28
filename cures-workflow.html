@@ -190,7 +190,7 @@
       flex-wrap: wrap;
       margin-bottom: var(--space-lg);
     }
-    /* Pharmacology cards */
+    /* Pharmacology cards - collapsible */
     .pharma-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -219,6 +219,25 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
     }
+    .pharma-card .pharma-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      cursor: pointer;
+      border: var(--rule-stone);
+      background: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .pharma-card .pharma-toggle:hover { background: var(--surface-container); }
+    .pharma-card .pharma-toggle .chevron {
+      transition: transform 0.2s;
+    }
+    .pharma-card.collapsed .pharma-toggle .chevron { transform: rotate(-90deg); }
+    .pharma-card.collapsed .pharma-detail { display: none; }
     .pharma-card ul {
       margin: 0;
       padding-left: 0;
@@ -284,11 +303,12 @@
 
     <a href="cures.html" class="btn">← Về trang chủ</a>
     <a href="references.html" class="btn">Tài liệu tham chiếu →</a>
+
     <section class="workflow-section">
       <div class="section-header-row">
         <div>
           <h2 class="section-headline">Liều lượng và cách dùng</h2>
-          <p style="color:var(--on-surface-variant);font-size:0.875rem;margin-top:var(--space-xs)">Mỗi hoạt chất có liều tiêu chuẩn, liều nghiên cứu ung thư, cách dùng và lưu ý quan trọng.</p>
+          <p style="color:var(--on-surface-variant);font-size:0.875rem;margin-top:var(--space-xs)">Bấm "Xem thêm" trên từng hoạt chất để xem chi tiết liều lượng, cách dùng và lưu ý.</p>
         </div>
       </div>
 
@@ -298,10 +318,11 @@
 
       <div class="pharma-grid">
         <!-- Ivermectin -->
-        <div class="pharma-card">
+        <div class="pharma-card collapsed" onclick="togglePharma(this)">
           <div class="pharma-header">
             <h3>Ivermectin</h3>
             <p class="subtitle">Thuốc tái sử dụng mở kênh Chloride & Ty thể</p>
+            <span class="pharma-toggle"><span class="chevron">▸</span> Xem thêm</span>
           </div>
           <div class="pharma-detail">
             <ul>
@@ -315,10 +336,11 @@
         </div>
 
         <!-- Fenbendazole -->
-        <div class="pharma-card">
+        <div class="pharma-card collapsed" onclick="togglePharma(this)">
           <div class="pharma-header">
             <h3>Fenbendazole</h3>
             <p class="subtitle">Thuốc tái sử dụng gây bỏ đói & ngưng phân bào</p>
+            <span class="pharma-toggle"><span class="chevron">▸</span> Xem thêm</span>
           </div>
           <div class="pharma-detail">
             <ul>
@@ -332,10 +354,11 @@
         </div>
 
         <!-- Bicanorm -->
-        <div class="pharma-card">
+        <div class="pharma-card collapsed" onclick="togglePharma(this)">
           <div class="pharma-header">
             <h3>Bicanorm (Sodium Bicarbonate)</h3>
             <p class="subtitle">Liệu pháp kiềm hóa vi môi trường</p>
+            <span class="pharma-toggle"><span class="chevron">▸</span> Xem thêm</span>
           </div>
           <div class="pharma-detail">
             <ul>
@@ -348,10 +371,11 @@
         </div>
 
         <!-- EGCG -->
-        <div class="pharma-card">
+        <div class="pharma-card collapsed" onclick="togglePharma(this)">
           <div class="pharma-header">
             <h3>Chiết xuất Trà xanh (EGCG)</h3>
             <p class="subtitle">Epigallocatechin-3-gallate</p>
+            <span class="pharma-toggle"><span class="chevron">▸</span> Xem thêm</span>
           </div>
           <div class="pharma-detail">
             <ul>
@@ -371,6 +395,14 @@
   </div>
 
   <script>
+    function togglePharma(card) {
+      card.classList.toggle('collapsed');
+      const chevron = card.querySelector('.chevron');
+      if (chevron) {
+        chevron.textContent = card.classList.contains('collapsed') ? '▸' : '▾';
+      }
+    }
+
     function updateWeightDisplay() {
       const weight = localStorage.getItem('patientWeight');
       const display = document.getElementById('display-weight');
