@@ -1025,6 +1025,41 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Meta summary section (moved to bottom) */
+    .meta-summary-section {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-xl);
+      border-top: var(--rule-ink);
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .meta-card {
+      border: var(--rule-stone);
+      padding: var(--space-lg);
+      background: var(--surface-pure);
+    }
+    .meta-card .meta-stat-label {
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .meta-card .meta-stat-value {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .meta-card .meta-stat-note {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
   </style>
 </head>
 <body>
@@ -1041,121 +1076,7 @@
           Quy trình đánh giá tương tác 5 bước từ xác minh giải phẫu bệnh tủy xương đến cơ chế phân tử của thuốc tái sử dụng, chiết xuất trà xanh EGCG, đối chiếu độc tính chéo và chăm sóc tâm lý.
         </p>
       </div>
-      <div class="masthead-meta">
-        <div class="ruled-top">
-          <span class="label-caps meta-stat-label">Mốc lâm sàng</span>
-          <div class="meta-stat-value mono-figure">2012 → 11/2026</div>
-          <div class="meta-stat-note">Allo-HCT (Singapore) · Sinh thiết mới</div>
-        </div>
-        <div class="ruled-top">
-          <span class="label-caps meta-stat-label">Kiến trúc đánh giá</span>
-          <div class="meta-stat-value mono-figure">05 Bước</div>
-          <div class="meta-stat-note">Workflow tuần tự · Ma trận tương khắc</div>
-        </div>
-      </div>
     </header>
-
-    <!-- COLLAPSIBLE DOSSIER DRAWERS (HIDDEN BY DEFAULT) -->
-    <section class="dossier-drawers" aria-label="Tài liệu nền và nguồn đối chiếu">
-      <!-- Drawer 1: Bối cảnh lâm sàng từ hồ sơ của Việt -->
-      <div class="drawer-item">
-        <button
-          type="button"
-          class="drawer-trigger"
-          id="btn-drawer-context"
-          aria-expanded="false"
-          aria-controls="panel-drawer-context"
-          onclick="toggleDrawer('context')">
-          <span class="drawer-trigger-left">
-            <span class="label-caps">Tài liệu tham chiếu 01 · Ẩn mặc định</span>
-            <span class="drawer-title">Bối cảnh lâm sàng từ hồ sơ của Việt</span>
-          </span>
-          <span class="drawer-state-badge" id="badge-drawer-context">+ Mở xem</span>
-        </button>
-        <div class="drawer-panel" id="panel-drawer-context">
-          <div class="drawer-grid">
-            <div class="drawer-block">
-              <h4>Tiền sử điều trị &amp; Theo dõi (2012–2026)</h4>
-              <ul class="drawer-list">
-                <li>Chẩn đoán <strong>Bạch cầu cấp dòng tủy (AML)</strong> năm 2012; điều trị và ghép tế bào gốc tạo máu đồng loài (allo-HCT) tại Singapore.</li>
-                <li>Duy trì theo dõi dài hạn và tiêm định kỳ 3 tháng/lần (~2.700 USD/mũi; chưa có tên hoạt chất cụ thể trong hồ sơ chia sẻ).</li>
-                <li>Ghi nhận biến chứng miễn dịch liên quan đến mắt (nghi ngờ GVHD) và một đợt ngất xỉu vào tháng 06/2026.</li>
-              </ul>
-            </div>
-            <div class="drawer-block">
-              <h4>Diễn biến mới (Tháng 10–11/2026)</h4>
-              <ul class="drawer-list">
-                <li>Bác sĩ thay đổi kế hoạch mũi tiêm định kỳ, yêu cầu <strong>chọc hút và sinh thiết tủy xương</strong> (hẹn đến viện từ 5 giờ sáng).</li>
-                <li>Phát hiện <strong>khối tổn thương xương bất thường</strong> trên hình ảnh học cần sinh thiết xác định mô bệnh học; ghi nhận kèm bất thường đông máu.</li>
-                <li>Việt hiện từ chối hóa trị hoặc ghép tủy lần 2 vì lo ngại biến chứng nặng, đồng thời có biểu hiện trầm cảm và bi quan sâu sắc.</li>
-              </ul>
-            </div>
-            <div class="drawer-block">
-              <h4>Khả năng hiến tế bào gốc &amp; Định hướng HLA</h4>
-              <ul class="drawer-list">
-                <li>Ghép tủy lần 2 không phải lựa chọn mặc định cho mọi trường hợp tái phát; quyết định phụ thuộc vào sinh học bệnh, thể trạng, chức năng cơ quan và phác đồ ít độc tính (thuốc đích FLT3/IDH, Venetoclax).</li>
-                <li>Nếu có chỉ định ghép, cần xét nghiệm tương hợp <strong>HLA</strong> (toàn phần, bán phần hoặc haploidentical từ con ruột, cha mẹ, anh chị em hoặc ngân hàng hiến không cùng huyết thống).</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Drawer 2: Thư mục nguồn sổ tay đã đối chiếu -->
-      <div class="drawer-item">
-        <button
-          type="button"
-          class="drawer-trigger"
-          id="btn-drawer-sources"
-          aria-expanded="false"
-          aria-controls="panel-drawer-sources"
-          onclick="toggleDrawer('sources')">
-          <span class="drawer-trigger-left">
-            <span class="label-caps">Tài liệu tham chiếu 02 · Ẩn mặc định</span>
-            <span class="drawer-title">Thư mục nguồn sổ tay đã đối chiếu</span>
-          </span>
-          <span class="drawer-state-badge" id="badge-drawer-sources">+ Mở xem</span>
-        </button>
-        <div class="drawer-panel" id="panel-drawer-sources">
-          <div class="source-ref-item">
-            <span class="source-ref-title">Make Your Cake and Eat It: Refueling of Immune Fitness in AML Post Allo-HCT Using Baking Soda</span>
-            <span class="source-ref-meta">PMC7116668 · Động lực học tế bào T sau ghép đồng loài &amp; Bicarbonate</span>
-          </div>
-          <div class="source-ref-item">
-            <span class="source-ref-title">Neutralization of tumor acidity improves anti-tumor responses to immunotherapies</span>
-            <span class="source-ref-meta">PMC4829106 · pH 6.6 vs 7.4 trên IFN-γ, ECAR và cảm biến H+ (TDAG8, OGR1, ASIC)</span>
-          </div>
-          <div class="source-ref-item">
-            <span class="source-ref-title">Back to basic: Trials and tribulations of alkalizing agents in cancer &amp; Bicarbonate inhibits metastases</span>
-            <span class="source-ref-meta">Frontiers in Oncology (2022) · PMC2834485 · Liều quy đổi 16.3 g/ngày &amp; dung nạp lâm sàng</span>
-          </div>
-          <div class="source-ref-item">
-            <span class="source-ref-title">Continuous high-dose ivermectin in AML &amp; Molecular mechanisms of ivermectin</span>
-            <span class="source-ref-meta">de Castro et al., Leukemia &amp; Lymphoma (2020) · Dove Medical Press (DDDT) · SanareLab Guide</span>
-          </div>
-          <div class="source-ref-item">
-            <span class="source-ref-title">Repurposing Drugs for Acute Myeloid Leukemia: A Worthy Cause or a Futile Pursuit?</span>
-            <span class="source-ref-meta">Cancers · PMC7072462 · Mebendazole/c-MYB, Niclosamide, Statin, Valproic acid</span>
-          </div>
-          <div class="source-ref-item">
-            <span class="source-ref-title">EGCG in AML: FLT3 inhibition, DAPK2/67LR apoptosis, PIN1/ROS &amp; Daunorubicin Nanocomplex</span>
-            <span class="source-ref-meta">PLOS ONE (2013) · Br J Haematol (2010) · PMC8079435 (2021) · PMC7995304 (2021) · IJMS (2022)</span>
-          </div>
-          <div class="source-ref-item">
-            <span class="source-ref-title">Complete and Durable Molecular Remission of CLL Following Treatment with EGCG (Glenn Sabin)</span>
-            <span class="source-ref-meta">Lemanne, Block, Kressel, Sukhatme, White · PMC4739749 (2015) · EGCG 1.200 mg/ngày</span>
-          </div>
-          <div class="source-ref-item">
-            <span class="source-ref-title">Tổng hợp Findings Nghiên cứu Y học &amp; Hồ sơ Lâm sàng Việt (06–11/2026)</span>
-            <span class="source-ref-meta">Ghi chú chuyên môn tổng hợp · Phác đồ Acyclovir, Fenbendazole &amp; Psycho-oncology</span>
-          </div>
-        </div>
-      </div>
-        </section>
-
-    
-
-    
 
   <!-- FOCUSED ANALYTICAL WORKBENCH: INCOMPATIBILITY MATRIX & ACYCLOVIR COMPARISON -->
     <section class="analysis-section" id="analysis-section">
@@ -1907,6 +1828,126 @@
         <button type="button" class="btn-atelier btn-atelier-primary" id="btn-next-step" onclick="changeStep(1)">Bước tiếp theo →</button>
       </div>
     </section>
+  
+    <!-- MỐC LÂM SÀNG & KIẾN TRÚC ĐÁNH GIÁ (moved to bottom) -->
+    <section class="meta-summary-section" id="meta-summary-section">
+      <div class="section-header-row">
+        <div>
+          <span class="label-caps kicker">Thông tin hồ sơ</span>
+          <h2 class="section-headline">Mốc lâm sàng &amp; Kiến trúc đánh giá</h2>
+        </div>
+      </div>
+      <div class="meta-grid">
+        <div class="meta-card">
+          <span class="label-caps meta-stat-label">Mốc lâm sàng</span>
+          <div class="meta-stat-value mono-figure">2012 → 11/2026</div>
+          <div class="meta-stat-note">Allo-HCT (Singapore) · Sinh thiết mới</div>
+        </div>
+        <div class="meta-card">
+          <span class="label-caps meta-stat-label">Kiến trúc đánh giá</span>
+          <div class="meta-stat-value mono-figure">05 Bước</div>
+          <div class="meta-stat-note">Workflow tuần tự · Ma trận tương khắc</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TÀI LIỆU THAM CHIẾU 01 -->
+    <section class="dossier-drawers" aria-label="Tài liệu nền và nguồn đối chiếu">
+      <div class="drawer-item">
+        <button
+          type="button"
+          class="drawer-trigger"
+          id="btn-drawer-context"
+          aria-expanded="false"
+          aria-controls="panel-drawer-context"
+          onclick="toggleDrawer('context')">
+          <span class="drawer-trigger-left">
+            <span class="label-caps">Tài liệu tham chiếu 01</span>
+            <span class="drawer-title">Bối cảnh lâm sàng từ hồ sơ của Việt</span>
+          </span>
+          <span class="drawer-state-badge" id="badge-drawer-context">+ Mở xem</span>
+        </button>
+        <div class="drawer-panel" id="panel-drawer-context">
+          <div class="drawer-grid">
+            <div class="drawer-block">
+              <h4>Tiền sử điều trị &amp; Theo dõi (2012–2026)</h4>
+              <ul class="drawer-list">
+                <li>Chẩn đoán <strong>Bạch cầu cấp dòng tủy (AML)</strong> năm 2012; điều trị và ghép tế bào gốc tạo máu đồng loài (allo-HCT) tại Singapore.</li>
+                <li>Duy trì theo dõi dài hạn và tiêm định kỳ 3 tháng/lần (~2.700 USD/mũi; chưa có tên hoạt chất cụ thể trong hồ sơ chia sẻ).</li>
+                <li>Ghi nhận biến chứng miễn dịch liên quan đến mắt (nghi ngờ GVHD) và một đợt ngất xỉu vào tháng 06/2026.</li>
+              </ul>
+            </div>
+            <div class="drawer-block">
+              <h4>Diễn biến mới (Tháng 10–11/2026)</h4>
+              <ul class="drawer-list">
+                <li>Bác sĩ thay đổi kế hoạch mũi tiêm định kỳ, yêu cầu <strong>chọc hút và sinh thiết tủy xương</strong> (hẹn đến viện từ 5 giờ sáng).</li>
+                <li>Phát hiện <strong>khối tổn thương xương bất thường</strong> trên hình ảnh học cần sinh thiết xác định mô bệnh học; ghi nhận kèm bất thường đông máu.</li>
+                <li>Việt hiện từ chối hóa trị hoặc ghép tủy lần 2 vì lo ngại biến chứng nặng, đồng thời có biểu hiện trầm cảm và bi quan sâu sắc.</li>
+              </ul>
+            </div>
+            <div class="drawer-block">
+              <h4>Khả năng hiến tế bào gốc &amp; Định hướng HLA</h4>
+              <ul class="drawer-list">
+                <li>Ghép tủy lần 2 không phải lựa chọn mặc định cho mọi trường hợp tái phát; quyết định phụ thuộc vào sinh học bệnh, thể trạng, chức năng cơ quan và phác đồ ít độc tính (thuốc đích FLT3/IDH, Venetoclax).</li>
+                <li>Nếu có chỉ định ghép, cần xét nghiệm tương hợp <strong>HLA</strong> (toàn phần, bán phần hoặc haploidentical từ con ruột, cha mẹ, anh chị em hoặc ngân hàng hiến không cùng huyết thống).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TÀI LIỆU THAM CHIẾU 02 -->
+      <div class="drawer-item">
+        <button
+          type="button"
+          class="drawer-trigger"
+          id="btn-drawer-sources"
+          aria-expanded="false"
+          aria-controls="panel-drawer-sources"
+          onclick="toggleDrawer('sources')">
+          <span class="drawer-trigger-left">
+            <span class="label-caps">Tài liệu tham chiếu 02</span>
+            <span class="drawer-title">Thư mục nguồn sổ tay đã đối chiếu</span>
+          </span>
+          <span class="drawer-state-badge" id="badge-drawer-sources">+ Mở xem</span>
+        </button>
+        <div class="drawer-panel" id="panel-drawer-sources">
+          <div class="source-ref-item">
+            <span class="source-ref-title">Make Your Cake and Eat It: Refueling of Immune Fitness in AML Post Allo-HCT Using Baking Soda</span>
+            <span class="source-ref-meta">PMC7116668 · Động lực học tế bào T sau ghép đồng loài &amp; Bicarbonate</span>
+          </div>
+          <div class="source-ref-item">
+            <span class="source-ref-title">Neutralization of tumor acidity improves anti-tumor responses to immunotherapies</span>
+            <span class="source-ref-meta">PMC4829106 · pH 6.6 vs 7.4 trên IFN-γ, ECAR và cảm biến H+ (TDAG8, OGR1, ASIC)</span>
+          </div>
+          <div class="source-ref-item">
+            <span class="source-ref-title">Back to basic: Trials and tribulations of alkalizing agents in cancer &amp; Bicarbonate inhibits metastases</span>
+            <span class="source-ref-meta">Frontiers in Oncology (2022) · PMC2834485 · Liều quy đổi 16.3 g/ngày &amp; dung nạp lâm sàng</span>
+          </div>
+          <div class="source-ref-item">
+            <span class="source-ref-title">Continuous high-dose ivermectin in AML &amp; Molecular mechanisms of ivermectin</span>
+            <span class="source-ref-meta">de Castro et al., Leukemia &amp; Lymphoma (2020) · Dove Medical Press (DDDT) · SanareLab Guide</span>
+          </div>
+          <div class="source-ref-item">
+            <span class="source-ref-title">Repurposing Drugs for Acute Myeloid Leukemia: A Worthy Cause or a Futile Pursuit?</span>
+            <span class="source-ref-meta">Cancers · PMC7072462 · Mebendazole/c-MYB, Niclosamide, Statin, Valproic acid</span>
+          </div>
+          <div class="source-ref-item">
+            <span class="source-ref-title">EGCG in AML: FLT3 inhibition, DAPK2/67LR apoptosis, PIN1/ROS &amp; Daunorubicin Nanocomplex</span>
+            <span class="source-ref-meta">PLOS ONE (2013) · Br J Haematol (2010) · PMC8079435 (2021) · PMC7999304 (2021) · IJMS (2022)</span>
+          </div>
+          <div class="source-ref-item">
+            <span class="source-ref-title">Complete and Durable Molecular Remission of CLL Following Treatment with EGCG (Glenn Sabin)</span>
+            <span class="source-ref-meta">Lemanne, Block, Kressel, Sukhatme, White · PMC4739749 (2015) · EGCG 1.200 mg/ngày</span>
+          </div>
+          <div class="source-ref-item">
+            <span class="source-ref-title">Tổng hợp Findings Nghiên cứu Y học &amp; Hồ sơ Lâm sàng Việt (06–11/2026)</span>
+            <span class="source-ref-meta">Ghi chú chuyên môn tổng hợp · Phác đồ Acyclovir, Fenbendazole &amp; Psycho-oncology</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </div>
 
 <api-shim></api-shim>
