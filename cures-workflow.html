@@ -155,6 +155,29 @@
     }
     .meta-stat-note { font-size: 0.8125rem; color: var(--secondary); margin-top: var(--space-xs); }
     .rule-ink { border-top: var(--rule-ink); margin: var(--space-xl) 0; }
+
+    /* Box button (Hộp thư) */
+    .boxbtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-pure);
+      color: var(--on-surface);
+      font: 500 11px "Plus Jakarta Sans", sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 0px;
+      cursor: pointer;
+      transition: all 0.35s;
+      text-decoration: none;
+    }
+    .boxbtn:hover {
+      border-color: var(--outline);
+      background: var(--surface-container-low);
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -281,6 +304,10 @@
 </head>
 <body>
   <div class="page-shell">
+    <!-- Top right button -->
+    <div style="display:flex; justify-content:flex-end; padding:var(--space-xs) var(--space-xl) 0 0;">
+      <a href="index.html" class="boxbtn" style="padding:0.5rem 1rem; font-size:0.85rem;">Hộp thư</a>
+    </div>
     <header class="masthead">
       <div>
         <span class="label-caps kicker">Liều lượng và cách dùng</span>
@@ -301,8 +328,10 @@
       </div>
     </header>
 
-    <a href="cures.html" class="btn">← Về trang chủ</a>
-    <a href="references.html" class="btn">Tài liệu tham chiếu →</a>
+    <div class="nav-buttons" style="display:flex; gap:var(--space-sm); margin-bottom:var(--space-xl); flex-wrap:wrap;">
+      <a href="cures.html" class="btn">← Về trang chủ</a>
+      <a href="references.html" class="btn">Tài liệu tham chiếu →</a>
+    </div>
 
     <section class="workflow-section">
       <div class="section-header-row">
