@@ -251,7 +251,7 @@ function unlock(){var eb=$("envBtn"),rm=matchMedia("(prefers-reduced-motion:redu
 document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&t.closest&&t.closest(".photo")){t.closest(".photo").innerHTML='<div class="nopic">Ảnh chưa tải được. Hãy tải lại trang nhé.</div>'}},true);
 var BGM={a:null,on:false,iv:null,tt:null};
 function bgmNote(m){var t=$("toast");if(!t)return;t.textContent=m;t.hidden=false;clearTimeout(BGM.tt);BGM.tt=setTimeout(function(){t.hidden=true},7000)}
-function bgmUi(){var b=$("musicBtn");if(!b)return;b.hidden=!BGM.a;b.classList.toggle("off",!BGM.on);b.setAttribute("aria-pressed",String(BGM.on))}
+function bgmUi(){var b=$("musicBtn");if(!b)return;b.hidden=!BGM.a;b.setAttribute("aria-pressed",String(BGM.on))}
 function bgmFade(to,sec){var a=BGM.a;if(!a)return;clearInterval(BGM.iv);var from=a.volume,n=0,steps=24;BGM.iv=setInterval(function(){n++;try{a.volume=Math.max(0,Math.min(1,from+(to-from)*n/steps))}catch(e){}if(n>=steps)clearInterval(BGM.iv)},sec*1000/steps)}
 var MUSIC=CFG.music===undefined?"music.mp3":CFG.music;
 function bgmStart(){if(!MUSIC)return;if(!BGM.a){var a=new Audio(MUSIC);a.loop=true;a.preload="auto";a.setAttribute("playsinline","");try{a.volume=0}catch(e){}a.addEventListener("error",function(){var c=a.error?a.error.code:0;BGM.a=null;BGM.on=false;bgmUi();bgmNote("Chưa tải được nhạc ("+(c===4?"không tìm thấy file hoặc sai định dạng":c===3?"file bị lỗi":c===2?"lỗi mạng":"mã "+c)+")")});BGM.a=a}
