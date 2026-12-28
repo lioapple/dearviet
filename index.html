@@ -213,7 +213,7 @@ var CH={little_things:"Little Things",places_to_go:"Places to Go",your_world_my_
 var SIGN={vi:"Anh luôn bên em,",en:"Always with you,",fr:"Toujours avec toi,",zh:"永远陪着你，",ja:"いつもそばにいるよ、"};
 var HINT={vi:"Em trả lời lúc nào cũng được, không trả lời cũng không sao.",en:"Reply whenever you like, or not at all.",fr:"Réponds quand tu veux, ou pas du tout.",zh:"想回的时候再回，不回也没关系。",ja:"返事はいつでも、しなくても大丈夫です。"};
 var FREE={vi:"Em muốn nhắn lại điều gì cho anh không?",en:"Anything you would like to write back?",fr:"Un mot à me répondre ?",zh:"想回我几句吗？",ja:"返事を書いてくれますか？"};
-var SEND={vi:"Gửi",en:"Send",fr:"Envoyer",zh:"发送",ja:"送る"},DONE={vi:"Anh đã nhận rồi. Em đổi ý lúc nào cũng được.",en:"Received. You can change your mind any time.",fr:"Bien reçu. Tu peux changer d’avis quand tu veux.",zh:"收到了，随时可以改。",ja:"受け取りました。いつでも変えて大丈夫です。"};
+var SEND={vi:"Gửi",en:"Send",fr:"Envoyer",zh:"发送",ja:"送る"},DONE={vi:"Anh đã nhận rồi. Em cập nhật lúc nào cũng được.",en:"Received. You can change your mind any time.",fr:"Bien reçu. Tu peux changer d’avis quand tu veux.",zh:"收到了，随时可以改。",ja:"受け取りました。いつでも変えて大丈夫です。"};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmt(d){try{return new Date(d).toLocaleDateString("vi-VN",{day:"numeric",month:"long",year:"numeric"})}catch(e){return""}}
 (function(){var h=location.hash,mk=h.match(/[#&]k=([^&]+)/),ml=h.match(/[#&]l=([^&]+)/),k=mk&&mk[1];WANT=ml&&ml[1];if(k){try{localStorage.setItem("dvk",k)}catch(e){}history.replaceState(null,"",location.pathname+location.search)}try{TOKEN=localStorage.getItem("dvk")}catch(e){}})();
