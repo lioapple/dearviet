@@ -981,6 +981,50 @@
       padding-top: var(--space-md);
     }
 
+  
+    /* Collapsible pharmacology cards */
+    .pharma-card {
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .pharma-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .pharma-card.collapsed .pharma-detail {
+      display: none;
+    }
+    .pharma-card .pharma-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .pharma-card .pharma-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+    .pharma-card .pharma-toggle .chevron {
+      transition: transform 0.2s;
+    }
+    .pharma-card.collapsed .pharma-toggle .chevron {
+      transform: rotate(-90deg);
+    }
+    .pharma-detail {
+      border-top: var(--rule-stone);
+      padding-top: var(--space-md);
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
   </style>
 </head>
 <body>
@@ -1255,55 +1299,80 @@
       </p>
       <div class="pharma-grid">
         <!-- Ivermectin -->
-        <div class="pharma-card">
-          <h3>Ivermectin</h3>
-          <p class="subtitle">Thuốc tái sử dụng diệt tế bào AML qua ion &amp; Ty thể</p>
-          <ul>
+        <div class="pharma-card collapsed" onclick="togglePharma(this)">
+  <div class="pharma-header">
+    <h3>Ivermectin</h3>
+    <p class="subtitle">Thuốc tái sử dụng diệt tế bào AML qua ion &amp; Ty thể</p>
+    <span class="pharma-toggle"><span class="chevron">▸</span> Xem chi tiết cơ chế</span>
+  </div>
+  <div class="pharma-detail">
+    <ul>
             <li><strong>Mở kênh ion Cl⁻ &amp; Tăng phân cực màng:</strong> Ivermectin gắn và kích hoạt mở các kênh ion Chloride trên màng tế bào bạch cầu cấp (AML), khiến dòng ion Cl⁻ tràn tích tụ vào nội bào và gây tăng phân cực màng tế bào.</li>
             <li><strong>Gây rối loạn Ty thể &amp; Bùng nổ gốc tự do (ROS):</strong> Sự biến đổi điện thế màng làm gián đoạn chuỗi hô hấp ty thể (ức chế Phức hợp I), dẫn đến hiện tượng rò rỉ và bùng nổ các gốc tự do oxy hóa (ROS) nội bào cực mạnh.</li>
             <li><strong>Ép tế bào ung thư tự sát (Apoptosis) qua Caspase:</strong> Nồng độ ROS tăng vọt làm sụp đổ màng ty thể, giải phóng Cytochrome c vào dịch tế bào, từ đó kích hoạt chuỗi enzyme Caspase-9 và Caspase-3 ép tế bào AML tự phân hủy hoàn toàn.</li>
             <li><strong>Ức chế con đường sinh tồn WNT/β-catenin &amp; Tế bào gốc ung thư:</strong> Thuốc làm giảm nồng độ protein β-catenin và Cyclin D1, ngắt tín hiệu nhân đôi gen và làm suy giảm khả năng tự làm mới của các tế bào gốc ung thư (CSCs).</li>
           </ul>
-        </div>
+  </div>
+</div>
         <!-- Fenbendazole -->
-        <div class="pharma-card">
-          <h3>Fenbendazole</h3>
-          <p class="subtitle">Thuốc tái sử dụng gây bỏ đói và ngưng phân bào</p>
-          <ul>
+        <div class="pharma-card collapsed" onclick="togglePharma(this)">
+  <div class="pharma-header">
+    <h3>Fenbendazole</h3>
+    <p class="subtitle">Thuốc tái sử dụng gây bỏ đói và ngưng phân bào</p>
+    <span class="pharma-toggle"><span class="chevron">▸</span> Xem chi tiết cơ chế</span>
+  </div>
+  <div class="pharma-detail">
+    <ul>
             <li><strong>Phá hủy bộ khung vi ống (β-tubulin) &amp; Chặn phân bào:</strong> Fenbendazole gắn đặc hiệu vào protein β-tubulin, ức chế quá trình trùng hợp vi ống (bộ khung giúp tế bào di chuyển và di phân), làm tế bào ung thư bị ngưng trệ ở pha phân bào G2/M và không thể nhân đôi.</li>
             <li><strong>Cắt đứt nguồn cấp đường Glucose (Hiệu ứng Warburg):</strong> Thuốc giảm số lượng kênh vận chuyển GLUT1 và ức chế enzyme Hexokinase 2 (HK2), trực tiếp bỏ đói nguồn năng lượng glucose mà tế bào ung thư tiêu thụ.</li>
             <li><strong>Tái hoạt gen đè nén khối u p53 &amp; Vượt bơm kháng thuốc P-gp:</strong> Fenbendazole thúc đẩy sự tái hoạt động của gen đè nén khối u p53. Đặc biệt, thuốc không bị đẩy ra ngoài bởi bơm P-glycoprotein (P-gp/MDR1), giúp giữ nguyên độc tính tiêu diệt trên các dòng tế bào đã kháng nhiều loại hóa chất.</li>
           </ul>
-        </div>
+  </div>
+</div>
         <!-- Bicanorm / Sodium Bicarbonate -->
-        <div class="pharma-card">
-          <h3>Bicanorm / Sodium Bicarbonate</h3>
-          <p class="subtitle">Liệu pháp kiềm hóa vi môi trường</p>
-          <ul>
+        <div class="pharma-card collapsed" onclick="togglePharma(this)">
+  <div class="pharma-header">
+    <h3>Bicanorm / Sodium Bicarbonate</h3>
+    <p class="subtitle">Liệu pháp kiềm hóa vi môi trường</p>
+    <span class="pharma-toggle"><span class="chevron">▸</span> Xem chi tiết cơ chế</span>
+  </div>
+  <div class="pharma-detail">
+    <ul>
             <li><strong>Trung hòa axit Lactic tại tủy xương:</strong> Tế bào AML tiết ra lượng lớn axit lactic làm môi trường tủy xương bị axit hóa trầm trọng (pH &lt; 6.5), vô hiệu hóa tế bào miễn dịch. Bicanorm (viên bao tan trong ruột) giải phóng ion HCO₃⁻ để trung hòa axit và đưa pH vi môi trường về mức sinh lý.</li>
             <li><strong>Khôi phục sức mạnh tế bào T CD8+ và tế bào NK (Grafted-versus-Leukemia):</strong> Khi môi trường hết axit, tế bào T và tế bào NK phục hồi các chỉ số chuyển hóa (ECAR/OCR), tiếp tục nhân đôi và khôi phục khả năng săn tìm, tiêu diệt các tế bào bạch cầu ác tính.</li>
             <li><strong>Vô hiệu hóa enzyme tiêu đạm &amp; Ngăn di căn u đặc:</strong> Việc kiềm hóa giúp ức chế các enzyme proteolytic (như Cathepsin B, MMPs), ngăn cản khối u phá hủy màng nền tế bào để xâm lấn mô xung quanh.</li>
           </ul>
-        </div>
+  </div>
+</div>
         <!-- EGCG -->
-        <div class="pharma-card">
-          <h3>Chiết xuất Trà xanh (EGCG)</h3>
-          <p class="subtitle">Epigallocatechin-3-gallate</p>
-          <ul>
+        <div class="pharma-card collapsed" onclick="togglePharma(this)">
+  <div class="pharma-header">
+    <h3>Chiết xuất Trà xanh (EGCG)</h3>
+    <p class="subtitle">Epigallocatechin-3-gallate</p>
+    <span class="pharma-toggle"><span class="chevron">▸</span> Xem chi tiết cơ chế</span>
+  </div>
+  <div class="pharma-detail">
+    <ul>
             <li><strong>Khóa gen đột biến nguy cơ cao FLT3-ITD:</strong> EGCG can thiệp vào protein Hsp90, làm phá vỡ sự liên kết giữa Hsp90 với protein đột biến FLT3-ITD, dẫn đến phân hủy thụ thể đột biến FLT3 và dắt tắt hoàn toàn các con đường tín hiệu sinh tồn hạ nguồn (MAPK, AKT, STAT5) trong tế bào AML.</li>
             <li><strong>Kích hoạt Apoptosis qua thụ thể 67LR &amp; Enzyme DAPK2:</strong> EGCG gắn trực tiếp vào thụ thể 67 kDa laminin (67LR) trên bề mặt tế bào blast AML, kích hoạt enzyme DAPK2 (Death-Associated Protein Kinase 2) để phát tín hiệu ép tế bào bệnh lý đi vào chu trình tự sát.</li>
             <li><strong>Biệt hóa tế bào non &amp; Đảo ngược tính kháng hóa trị:</strong> EGCG nhắm đích enzyme PIN1 để phân hủy các oncoprotein bệnh lý (PML-RARα, c-MYC, NF-κB), thúc đẩy tế bào blast non trưởng thành thành bạch cầu trung tính lành tính; đồng thời khi kết hợp nano với Daunorubicin giúp đảo ngược tính kháng đa thuốc (chemoresistance).</li>
           </ul>
-        </div>
+  </div>
+</div>
         <!-- Acyclovir -->
-        <div class="pharma-card">
-          <h3>Acyclovir</h3>
-          <p class="subtitle">Tham chiếu Dược lý Kháng Virus Tiêu chuẩn</p>
-          <ul>
+        <div class="pharma-card collapsed" onclick="togglePharma(this)">
+  <div class="pharma-header">
+    <h3>Acyclovir</h3>
+    <p class="subtitle">Tham chiếu Dược lý Kháng Virus Tiêu chuẩn</p>
+    <span class="pharma-toggle"><span class="chevron">▸</span> Xem chi tiết cơ chế</span>
+  </div>
+  <div class="pharma-detail">
+    <ul>
             <li><strong>Kích hoạt chọn lọc qua Enzyme Virus:</strong> Acyclovir là tiền chất (prodrug), chỉ được kích hoạt thành dạng có hoạt tính (Acyclovir Triphosphate) nhờ enzyme Thymidine Kinase (TK) riêng biệt của virus.</li>
             <li><strong>Ức chế DNA Polymerase &amp; Kết thúc chuỗi:</strong> Acyclovir Triphosphate cạnh tranh với dGTP để gắn vào enzyme DNA Polymerase của virus, trực tiếp chèn vào chuỗi DNA đang tổng hợp và gây kết thúc chuỗi DNA đảo ngược không thể phục hồi, làm sụp đổ hoàn toàn quá trình nhân bản virus mà ít gây độc cho tế bào lành.</li>
           </ul>
-        </div>
+  </div>
+</div>
       </div>
       <p class="pharma-note">
         <strong>Lưu ý:</strong> Các cơ chế trên được tổng hợp từ các nguồn nghiên cứu đã thu thập trong hồ sơ. Đây là thông tin tham khảo về dược lý phân tử, không phải khuyên dùng thuốc hay thay thế liệu trình điều trị chuẩn của bác sĩ ung thư.
@@ -2198,6 +2267,15 @@
     }
 
     document.addEventListener('DOMContentLoaded', initApp);
+  
+function togglePharma(card) {
+  card.classList.toggle('collapsed');
+  const chevron = card.querySelector('.chevron');
+  if (chevron) {
+    chevron.textContent = card.classList.contains('collapsed') ? '▸' : '▾';
+  }
+}
+
   </script>
 </body>
 </html>
