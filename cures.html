@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="atelier">
+  <title>Trạm Nghiên Cứu Hoạt Chất Hỗ Trợ AML — Hồ Sơ Việt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #fafaf8;
+      --surface-pure: #ffffff;
+      --surface-container-low: #ece8e1;
+      --surface-container: #e5e0d8;
+      --surface-container-high: #ddd7cd;
+
+      /* Ink */
+      --on-surface: #111111;
+      --on-surface-variant: #5b5752;
+
+      /* Rules */
+      --outline: #111111;
+      --outline-variant: #d8d3cb;
+
+      /* Accents */
+      --primary: #111111;
+      --on-primary: #fafaf8;
+      --primary-container: #ece8e1;
+      --on-primary-container: #111111;
+      --secondary: #7a5c48;
+      --tertiary: #a89c8c;
+      --error: #9a2b22;
+      --on-error: #fafaf8;
+      --positive: #2d5a3c;
+      --warning: #875516;
+      --focus: #111111;
+
+      /* Data series */
+      --data-1: #111111;
+      --data-2: #7a5c48;
+      --data-3: #948a7d;
+      --data-4: #55657a;
+      --data-context: #cfc9bf;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape - Atelier sharp architectural geometry */
+      --rounded: 0px;
+      --rounded-lg: 0px;
+      --rounded-full: 0px;
+
+      /* Style effects */
+      --rule-ink: 1px solid var(--outline);
+      --rule-ink-heavy: 2px solid var(--outline);
+      --rule-stone: 1px solid var(--outline-variant);
+      --label-tracking: 0.11em;
+
+      /* Type scale (Tool / Clinical Workbench with Didone step-up) */
+      --display-size: clamp(2.15rem, 1.5rem + 2vw, 3.1rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 0.9vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.35vw, 1.35rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.14vw, 1.02rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 400;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-xl) var(--space-3xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Typography roles */
+    .label-caps {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .mono-figure {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display-title em {
+      font-style: italic;
+      font-weight: 500;
+    }
+    .section-headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-headline em {
+      font-style: italic;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .lede {
+      font-weight: 300;
+      font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.18rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      margin: var(--space-md) 0 0;
+    }
+    .kicker {
+      color: var(--secondary);
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+
+    /* Header Masthead */
+    .masthead {
+      border-top: var(--rule-ink-heavy);
+      border-bottom: var(--rule-stone);
+      padding: var(--space-lg) 0 var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .masthead-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+    }
+    .meta-stat-label {
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .meta-stat-value {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .meta-stat-note {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Collapsible Dossier Drawers (Hidden by default per request) */
+    .dossier-drawers {
+      margin-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .drawer-item {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-stone);
+      background: transparent;
+    }
+    .drawer-trigger {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    .drawer-trigger:hover {
+      color: var(--secondary);
+    }
+    .drawer-trigger-left {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .drawer-title {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+    .drawer-state-badge {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      border: var(--rule-stone);
+      padding: 0.25rem 0.6rem;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .drawer-trigger[aria-expanded="true"] .drawer-state-badge {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .drawer-panel {
+      display: none;
+      padding: var(--space-md) 0 var(--space-lg);
+      border-top: var(--rule-stone);
+      animation: fadeDrift var(--dur-short) var(--ease-out);
+    }
+    .drawer-panel.is-open {
+      display: block;
+    }
+    .drawer-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .drawer-block {
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-left: 2px solid var(--secondary);
+    }
+    .drawer-block h4 {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .drawer-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .drawer-list li + li { margin-top: var(--space-xs); }
+    .source-ref-item {
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule-stone);
+      font-size: 0.85rem;
+    }
+    .source-ref-item:last-child { border-bottom: none; }
+    .source-ref-title {
+      font-weight: 500;
+      color: var(--on-surface);
+      display: block;
+    }
+    .source-ref-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+
+    /* Section Separator */
+    .workflow-section,
+    .analysis-section {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-xl);
+      border-top: var(--rule-ink);
+    }
+
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-lg);
+    }
+    .progress-readout {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-track {
+      width: 140px;
+      height: 3px;
+      background-color: var(--outline-variant);
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      width: 20%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* 5-Step Pipeline Stepper Bar */
+    .stepper-rail {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      background: var(--background);
+    }
+    .step-tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      min-height: 88px;
+      background: transparent;
+      border: none;
+      border-right: var(--rule-stone);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .step-tab:last-child { border-right: none; }
+    .step-tab:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .step-tab.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .step-tab-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+    }
+    .step-tab.is-active .step-num {
+      color: var(--surface-container-low);
+    }
+    .step-check-mark {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--positive);
+    }
+    .step-tab.is-active .step-check-mark {
+      color: var(--on-primary);
+    }
+    .step-tab-title {
+      font-family: var(--font-headline);
+      font-size: 1.08rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: inherit;
+    }
+    .step-tab-sub {
+      font-size: 0.75rem;
+      line-height: 1.3;
+      opacity: 0.85;
+    }
+
+    /* Active Step Workspace Stage */
+    .workflow-stage {
+      padding: var(--space-xl) 0 var(--space-lg);
+      border-bottom: var(--rule-stone);
+    }
+    .step-pane {
+      display: none;
+      animation: fadeDrift var(--dur-short) var(--ease-out);
+    }
+    .step-pane.is-active {
+      display: block;
+    }
+
+    .step-layout-2col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .step-layout-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Ruled Atelier Content Blocks */
+    .ruled-panel {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+    }
+    .ruled-panel + .ruled-panel {
+      margin-top: var(--space-lg);
+    }
+    .stone-plate {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+    .key-figure-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+    .key-figure {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+    }
+    .key-figure-val {
+      font-family: var(--font-headline);
+      font-size: 1.85rem;
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .key-figure-note {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      line-height: 1.45;
+    }
+
+    /* Editorial Tables */
+    .atelier-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+    table.atelier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+    table.atelier-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      vertical-align: bottom;
+    }
+    table.atelier-table tbody td {
+      padding: 0.75rem var(--space-sm) 0.75rem 0;
+      border-bottom: var(--rule-stone);
+      vertical-align: top;
+      color: var(--on-surface-variant);
+    }
+    table.atelier-table tbody td:first-child {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    /* Sub-switchers inside Step 3 & Analysis section */
+    .segmented-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-stone);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: 0.55rem 1.15rem;
+      background: transparent;
+      border: var(--rule-stone);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover {
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .seg-btn.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .sub-panel {
+      display: none;
+      animation: fadeDrift var(--dur-short) var(--ease-out);
+    }
+    .sub-panel.is-active {
+      display: block;
+    }
+
+    /* Checklist in Step 1 */
+    .checklist-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: var(--space-sm);
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: 0.7rem 0;
+      border-bottom: var(--rule-stone);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-row-text {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .check-row-text small {
+      display: block;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+    .check-row input:checked + .check-row-text {
+      color: var(--on-surface-variant);
+      text-decoration: line-through;
+    }
+
+    /* SVG Charts & Diagrams */
+    .figure-plate {
+      margin: 0;
+    }
+    .figure-plate svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .figure-caption {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .figure-caption .label-caps {
+      display: block;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Mechanism Flow Chain */
+    .pathway-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      margin: var(--space-md) 0;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+    }
+    .pathway-node {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 0.3rem 0.55rem;
+      background-color: var(--background);
+      border: var(--rule-stone);
+      color: var(--on-surface);
+    }
+    .pathway-arrow {
+      font-family: var(--font-mono);
+      color: var(--secondary);
+      font-size: 0.85rem;
+    }
+
+    /* Step Footer Navigation */
+    .workflow-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-lg);
+      flex-wrap: wrap;
+    }
+    .btn-atelier {
+      min-height: 44px;
+      padding: 0.65rem 1.35rem;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      border: var(--rule-ink);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-atelier:hover:not(:disabled) {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-atelier:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .btn-atelier-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-atelier-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Interactive Incompatibility & Toxicity Matrix Simulator */
+    .matrix-simulator {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .agent-toggles {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .agent-toggle-btn {
+      width: 100%;
+      min-height: 56px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--rule-stone);
+      background: var(--background);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .agent-toggle-btn:hover {
+      border-color: var(--outline);
+      background-color: var(--surface-container-low);
+    }
+    .agent-toggle-btn.is-selected {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+      border-left: 4px solid var(--primary);
+    }
+    .agent-toggle-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: block;
+    }
+    .agent-toggle-pathway {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+    .agent-status-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      border: var(--rule-stone);
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+    .agent-toggle-btn.is-selected .agent-status-tag {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .preset-link {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      background: transparent;
+      border: var(--rule-stone);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+    .preset-link:hover {
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+
+    /* Alert & Verdict Cards in Matrix */
+    .matrix-verdict-box {
+      border-top: var(--rule-ink-heavy);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .conflict-card {
+      background: var(--background);
+      border-left: 3px solid var(--error);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .conflict-card[data-severity="warn"] {
+      border-left-color: var(--warning);
+    }
+    .conflict-card[data-severity="ok"] {
+      border-left-color: var(--positive);
+    }
+    .conflict-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .conflict-desc {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .organ-meters {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--rule-stone);
+    }
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      margin-bottom: var(--space-xs);
+    }
+    .meter-bar {
+      width: 100%;
+      height: 6px;
+      background-color: var(--outline-variant);
+    }
+    .meter-fill {
+      height: 100%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .meter-fill[data-level="high"] { background-color: var(--error); }
+    .meter-fill[data-level="med"] { background-color: var(--warning); }
+    .meter-fill[data-level="low"] { background-color: var(--positive); }
+
+    /* Tag styling (square Atelier) */
+    .atelier-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      border-bottom: 1px solid var(--secondary);
+      margin-right: var(--space-sm);
+    }
+
+    /* Editorial prose list */
+    .clean-list {
+      margin: var(--space-sm) 0 0;
+      padding-left: 1.15rem;
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+    .clean-list li + li { margin-top: 0.45rem; }
+    .clean-list strong { color: var(--on-surface); font-weight: 600; }
+
+    @keyframes fadeDrift {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 960px) {
+      .masthead,
+      .dossier-drawers,
+      .step-layout-2col,
+      .step-layout-equal,
+      .matrix-simulator {
+        grid-template-columns: 1fr;
+      }
+      .stepper-rail {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .step-tab { border-bottom: var(--rule-stone); }
+      .key-figure-row,
+      .organ-meters {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+      }
+      .stepper-rail {
+        grid-template-columns: 1fr;
+      }
+      .step-tab {
+        border-right: none;
+        min-height: 72px;
+      }
+      .masthead-meta {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div>
+        <span class="label-caps kicker">Hồ Sơ Nghiên Cứu Lâm Sàng · AML Sau Ghép Tủy Allo-HCT</span>
+        <h1 class="display-title">Trạm Nghiên Cứu Hoạt Chất Hỗ Trợ <em>AML</em> — Hồ Sơ Việt</h1>
+        <p class="lede">
+          Quy trình đánh giá tương tác 5 bước từ xác minh giải phẫu bệnh tủy xương đến cơ chế phân tử của thuốc tái sử dụng, chiết xuất trà xanh EGCG, đối chiếu độc tính chéo và chăm sóc tâm lý.
+        </p>
+      </div>
+      <div class="masthead-meta">
+        <div class="ruled-top">
+          <span class="label-caps meta-stat-label">Mốc lâm sàng</span>
+          <div class="meta-stat-value mono-figure">2012 → 11/2026</div>
+          <div class="meta-stat-note">Allo-HCT (Singapore) · Sinh thiết mới</div>
+        </div>
+        <div class="ruled-top">
+          <span class="label-caps meta-stat-label">Kiến trúc đánh giá</span>
+          <div class="meta-stat-value mono-figure">05 Bước</div>
+          <div class="meta-stat-note">Workflow tuần tự · Ma trận tương khắc</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- COLLAPSIBLE DOSSIER DRAWERS (HIDDEN BY DEFAULT) -->
+    <section class="dossier-drawers" aria-label="Tài liệu nền và nguồn đối chiếu">
+      <!-- Drawer 1: Bối cảnh lâm sàng từ hồ sơ của Việt -->
+      <div class="drawer-item">
+        <button
+          type="button"
+          class="drawer-trigger"
+          id="btn-drawer-context"
+          aria-expanded="false"
+          aria-controls="panel-drawer-context"
+          onclick="toggleDrawer('context')">
+          <span class="drawer-trigger-left">
+            <span class="label-caps">Tài liệu tham chiếu 01 · Ẩn mặc định</span>
+            <span class="drawer-title">Bối cảnh lâm sàng từ hồ sơ của Việt</span>
+          </span>
+          <span class="drawer-state-badge" id="badge-drawer-context">+ Mở xem</span>
+        </button>
+        <div class="drawer-panel" id="panel-drawer-context">
+          <div class="drawer-grid">
+            <div class="drawer-block">
+              <h4>Tiền sử điều trị &amp; Theo dõi (2012–2026)</h4>
+              <ul class="drawer-list">
+                <li>Chẩn đoán <strong>Bạch cầu cấp dòng tủy (AML)</strong> năm 2012; điều trị và ghép tế bào gốc tạo máu đồng loài (allo-HCT) tại Singapore.</li>
+                <li>Duy trì theo dõi dài hạn và tiêm định kỳ 3 tháng/lần (~2.700 USD/mũi; chưa có tên hoạt chất cụ thể trong hồ sơ chia sẻ).</li>
+                <li>Ghi nhận biến chứng miễn dịch liên quan đến mắt (nghi ngờ GVHD) và một đợt ngất xỉu vào tháng 06/2026.</li>
+              </ul>
+            </div>
+            <div class="drawer-block">
+              <h4>Diễn biến mới (Tháng 10–11/2026)</h4>
+              <ul class="drawer-list">
+                <li>Bác sĩ thay đổi kế hoạch mũi tiêm định kỳ, yêu cầu <strong>chọc hút và sinh thiết tủy xương</strong> (hẹn đến viện từ 5 giờ sáng).</li>
+                <li>Phát hiện <strong>khối tổn thương xương bất thường</strong> trên hình ảnh học cần sinh thiết xác định mô bệnh học; ghi nhận kèm bất thường đông máu.</li>
+                <li>Việt hiện từ chối hóa trị hoặc ghép tủy lần 2 vì lo ngại biến chứng nặng, đồng thời có biểu hiện trầm cảm và bi quan sâu sắc.</li>
+              </ul>
+            </div>
+            <div class="drawer-block">
+              <h4>Khả năng hiến tế bào gốc &amp; Định hướng HLA</h4>
+              <ul class="drawer-list">
+                <li>Ghép tủy lần 2 không phải lựa chọn mặc định cho mọi trường hợp tái phát; quyết định phụ thuộc vào sinh học bệnh, thể trạng, chức năng cơ quan và phác đồ ít độc tính (thuốc đích FLT3/IDH, Venetoclax).</li>
+                <li>Nếu có chỉ định ghép, cần xét nghiệm tương hợp <strong>HLA</strong> (toàn phần, bán phần hoặc haploidentical từ con ruột, cha mẹ, anh chị em hoặc ngân hàng hiến không cùng huyết thống).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer 2: Thư mục nguồn sổ tay đã đối chiếu -->
+      <div class="drawer-item">
+        <button
+          type="button"
+          class="drawer-trigger"
+          id="btn-drawer-sources"
+          aria-expanded="false"
+          aria-controls="panel-drawer-sources"
+          onclick="toggleDrawer('sources')">
+          <span class="drawer-trigger-left">
+            <span class="label-caps">Tài liệu tham chiếu 02 · Ẩn mặc định</span>
+            <span class="drawer-title">Thư mục nguồn sổ tay đã đối chiếu</span>
+          </span>
+          <span class="drawer-state-badge" id="badge-drawer-sources">+ Mở xem</span>
+        </button>
+        <div class="drawer-panel" id="panel-drawer-sources">
+          <div class="source-ref-item">
+            <span class="source-ref-title">Make Your Cake and Eat It: Refueling of Immune Fitness in AML Post Allo-HCT Using Baking Soda</span>
+            <span class="source-ref-meta">PMC7116668 · Động lực học tế bào T sau ghép đồng loài &amp; Bicarbonate</span>
+          </div>
+          <div class="source-ref-item">
+            <span class="source-ref-title">Neutralization of tumor acidity improves anti-tumor responses to immunotherapies</span>
+            <span class="source-ref-meta">PMC4829106 · pH 6.6 vs 7.4 trên IFN-γ, ECAR và cảm biến H+ (TDAG8, OGR1, ASIC)</span>
+          </div>
+          <div class="source-ref-item">
+            <span class="source-ref-title">Back to basic: Trials and tribulations of alkalizing agents in cancer &amp; Bicarbonate inhibits metastases</span>
+            <span class="source-ref-meta">Frontiers in Oncology (2022) · PMC2834485 · Liều quy đổi 16.3 g/ngày &amp; dung nạp lâm sàng</span>
+          </div>
+          <div class="source-ref-item">
+            <span class="source-ref-title">Continuous high-dose ivermectin in AML &amp; Molecular mechanisms of ivermectin</span>
+            <span class="source-ref-meta">de Castro et al., Leukemia &amp; Lymphoma (2020) · Dove Medical Press (DDDT) · SanareLab Guide</span>
+          </div>
+          <div class="source-ref-item">
+            <span class="source-ref-title">Repurposing Drugs for Acute Myeloid Leukemia: A Worthy Cause or a Futile Pursuit?</span>
+            <span class="source-ref-meta">Cancers · PMC7072462 · Mebendazole/c-MYB, Niclosamide, Statin, Valproic acid</span>
+          </div>
+          <div class="source-ref-item">
+            <span class="source-ref-title">EGCG in AML: FLT3 inhibition, DAPK2/67LR apoptosis, PIN1/ROS &amp; Daunorubicin Nanocomplex</span>
+            <span class="source-ref-meta">PLOS ONE (2013) · Br J Haematol (2010) · PMC8079435 (2021) · PMC7995304 (2021) · IJMS (2022)</span>
+          </div>
+          <div class="source-ref-item">
+            <span class="source-ref-title">Complete and Durable Molecular Remission of CLL Following Treatment with EGCG (Glenn Sabin)</span>
+            <span class="source-ref-meta">Lemanne, Block, Kressel, Sukhatme, White · PMC4739749 (2015) · EGCG 1.200 mg/ngày</span>
+          </div>
+          <div class="source-ref-item">
+            <span class="source-ref-title">Tổng hợp Findings Nghiên cứu Y học &amp; Hồ sơ Lâm sàng Việt (06–11/2026)</span>
+            <span class="source-ref-meta">Ghi chú chuyên môn tổng hợp · Phác đồ Acyclovir, Fenbendazole &amp; Psycho-oncology</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-STEP INTERACTIVE GUIDED WORKFLOW -->
+    <section class="workflow-section" id="workflow-section">
+      <div class="section-header-row">
+        <div>
+          <span class="label-caps kicker">Quy trình đánh giá từng bước</span>
+          <h2 class="section-headline">Workflow Y Khoa &amp; Dược Lý <em>5 Bước</em></h2>
+        </div>
+        <div class="progress-readout">
+          <span class="label-caps">Tiến độ rà soát</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="workflow-progress-fill"></div>
+          </div>
+          <span class="mono-figure" id="workflow-progress-text">01 / 05</span>
+        </div>
+      </div>
+
+      <!-- Stepper Navigation Rail -->
+      <div class="stepper-rail" role="tablist" aria-label="Quy trình đánh giá 5 bước">
+        <button type="button" class="step-tab is-active" role="tab" id="tab-step-1" aria-selected="true" aria-controls="pane-step-1" onclick="goToStep(1)">
+          <span class="step-tab-top">
+            <span class="step-num">BƯỚC 01</span>
+            <span class="step-check-mark" id="check-step-1"></span>
+          </span>
+          <span class="step-tab-title">Chẩn đoán &amp; Tủy xương</span>
+          <span class="step-tab-sub">Medullary, Sarcoma, MRD, Gen</span>
+        </button>
+
+        <button type="button" class="step-tab" role="tab" id="tab-step-2" aria-selected="false" aria-controls="pane-step-2" onclick="goToStep(2)">
+          <span class="step-tab-top">
+            <span class="step-num">BƯỚC 02</span>
+            <span class="step-check-mark" id="check-step-2"></span>
+          </span>
+          <span class="step-tab-title">Bicanorm &amp; T-cell</span>
+          <span class="step-tab-sub">pH ngoại bào &amp; Post-Allo-HCT</span>
+        </button>
+
+        <button type="button" class="step-tab" role="tab" id="tab-step-3" aria-selected="false" aria-controls="pane-step-3" onclick="goToStep(3)">
+          <span class="step-tab-top">
+            <span class="step-num">BƯỚC 03</span>
+            <span class="step-check-mark" id="check-step-3"></span>
+          </span>
+          <span class="step-tab-title">Ivermectin &amp; Fenbendazole</span>
+          <span class="step-tab-sub">Cơ chế, Liều &amp; Đối chiếu Acyclovir</span>
+        </button>
+
+        <button type="button" class="step-tab" role="tab" id="tab-step-4" aria-selected="false" aria-controls="pane-step-4" onclick="goToStep(4)">
+          <span class="step-tab-top">
+            <span class="step-num">BƯỚC 04</span>
+            <span class="step-check-mark" id="check-step-4"></span>
+          </span>
+          <span class="step-tab-title">Trà xanh EGCG</span>
+          <span class="step-tab-sub">FLT3-ITD, DAPK2 &amp; Ca Glenn Sabin</span>
+        </button>
+
+        <button type="button" class="step-tab" role="tab" id="tab-step-5" aria-selected="false" aria-controls="pane-step-5" onclick="goToStep(5)">
+          <span class="step-tab-top">
+            <span class="step-num">BƯỚC 05</span>
+            <span class="step-check-mark" id="check-step-5"></span>
+          </span>
+          <span class="step-tab-title">Chăm sóc Tâm lý</span>
+          <span class="step-tab-sub">Trầm cảm, Giấc ngủ &amp; Canada</span>
+        </button>
+      </div>
+
+      <!-- Workflow Active Stage -->
+      <div class="workflow-stage">
+        <!-- STEP 1 -->
+        <div class="step-pane is-active" id="pane-step-1" role="tabpanel" aria-labelledby="tab-step-1">
+          <div class="step-layout-2col">
+            <div>
+              <span class="label-caps kicker">Bước 01 · Ưu tiên xác minh trước mọi can thiệp</span>
+              <h3 class="subhead">Phân định Tái phát Tủy xương, U ngoài tủy &amp; Hồ sơ Gen học</h3>
+              <p>
+                Từ các chỉ định đột xuất tháng 10–11/2026 (dừng mũi tiêm định kỳ 3 tháng, sinh thiết tủy xương, sinh thiết khối tổn thương xương và bất thường đông máu), mục tiêu cấp thiết nhất là trích xuất nguyên văn báo cáo giải phẫu bệnh thay vì suy diễn tiên lượng.
+              </p>
+
+              <div class="atelier-table-wrap">
+                <table class="atelier-table">
+                  <thead>
+                    <tr>
+                      <th>Giả thuyết chẩn đoán</th>
+                      <th>Đặc điểm cần xác minh</th>
+                      <th>Xét nghiệm quyết định</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1. Tái phát AML nội tủy (Medullary Relapse)</td>
+                      <td>Tỷ lệ tế bào non (blasts) tái xuất hiện trong tủy xương sau allo-HCT 2012.</td>
+                      <td>Tủy đồ, sinh thiết tủy xương, dòng chảy tế bào <strong>MRD</strong>.</td>
+                    </tr>
+                    <tr>
+                      <td>2. U tủy ngoài tủy (Myeloid Sarcoma / Chloroma)</td>
+                      <td>Khối tổn thương xương thực chất là ổ tích tụ tế bào tủy AML ngoài tủy.</td>
+                      <td>Giải phẫu bệnh mô xương &amp; hóa mô miễn dịch (CD33, MPO, CD117).</td>
+                    </tr>
+                    <tr>
+                      <td>3. Khối u xương thứ phát hoặc lành tính</td>
+                      <td>Tân sinh xương độc lập hoặc tổn thương xương thứ phát sau điều trị cũ.</td>
+                      <td>Mô bệnh học tổn thương xương, chẩn đoán hình ảnh đối chiếu.</td>
+                    </tr>
+                    <tr>
+                      <td>4. Biến chứng vi môi trường / GVHD</td>
+                      <td>Rối loạn đông máu và phản ứng miễn dịch mạn tính (tiền sử biến chứng mắt).</td>
+                      <td>Đông máu toàn bộ, CBC, tiểu cầu, đánh giá GVHD mạn.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="ruled-panel">
+                <span class="label-caps">Bảng đột biến gen định hướng điều trị đích (không mặc định ghép tủy lần 2)</span>
+                <div class="key-figure-row">
+                  <div class="key-figure">
+                    <span class="label-caps">FLT3 (ITD / TKD)</span>
+                    <div class="key-figure-val">Nguy cơ cao</div>
+                    <div class="key-figure-note">Đáp ứng chất ức chế FLT3 (Midostaurin) và là đích ức chế phiên mã của EGCG.</div>
+                  </div>
+                  <div class="key-figure">
+                    <span class="label-caps">IDH1 / IDH2</span>
+                    <div class="key-figure-val">Liệu pháp đích</div>
+                    <div class="key-figure-note">Có thuốc uống đặc hiệu (như Enasidenib cho IDH2) hoặc phối hợp Venetoclax.</div>
+                  </div>
+                  <div class="key-figure">
+                    <span class="label-caps">NPM1 · TP53 · KMT2A</span>
+                    <div class="key-figure-val">Phân tầng MRD</div>
+                    <div class="key-figure-note">Quyết định cường độ hóa trị, phác đồ ít độc tính hoặc miễn dịch học.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="stone-plate">
+              <span class="label-caps kicker">Công cụ chuẩn bị hồ sơ</span>
+              <h4 class="subhead">Danh mục tài liệu cần yêu cầu Bác sĩ Huyết học</h4>
+              <p style="font-size: 0.85rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+                Đánh dấu các hồ sơ đã thu thập được (trạng thái tự động lưu trong phiên làm việc):
+              </p>
+              <div class="checklist-group" id="step1-checklist">
+                <label class="check-row">
+                  <input type="checkbox" id="doc-bm" onchange="toggleChecklist('doc-bm')">
+                  <span class="check-row-text">
+                    Văn bản Tủy đồ, Sinh thiết tủy xương &amp; Flow Cytometry (MRD)
+                    <small>Xác định tỷ lệ blast và tồn dư tối thiểu</small>
+                  </span>
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" id="doc-bone" onchange="toggleChecklist('doc-bone')">
+                  <span class="check-row-text">
+                    Giải phẫu bệnh (Histopathology) khối tổn thương xương
+                    <small>Phân biệt Myeloid Sarcoma với u xương nguyên phát</small>
+                  </span>
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" id="doc-genes" onchange="toggleChecklist('doc-genes')">
+                  <span class="check-row-text">
+                    Bảng giải trình tự gen AML: FLT3, IDH1/2, NPM1, TP53, KMT2A
+                    <small>Tìm cơ hội dùng thuốc đích uống thay vì ghép lần 2</small>
+                  </span>
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" id="doc-coag" onchange="toggleChecklist('doc-coag')">
+                  <span class="check-row-text">
+                    Xét nghiệm CBC, Tiểu cầu &amp; Chức năng Đông máu
+                    <small>Giải thích nguyên nhân bất thường đông máu mới ghi nhận</small>
+                  </span>
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" id="doc-2012" onchange="toggleChecklist('doc-2012')">
+                  <span class="check-row-text">
+                    Hồ sơ ghép tủy 2012 (người cho, HLA) &amp; Tên mũi tiêm 3 tháng/lần
+                    <small>Làm rõ phác đồ duy trì và tiền sử GVHD vùng mắt</small>
+                  </span>
+                </label>
+              </div>
+              <div style="margin-top: var(--space-md); font-family: var(--font-mono); font-size: 0.8rem; color: var(--secondary);" id="checklist-summary">
+                Đã thu thập: 0 / 5 hạng mục
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-pane" id="pane-step-2" role="tabpanel" aria-labelledby="tab-step-2">
+          <div class="step-layout-2col">
+            <div>
+              <span class="label-caps kicker">Bước 02 · Vi môi trường tủy xương &amp; Miễn dịch hậu ghép</span>
+              <h3 class="subhead">Bicanorm (Sodium Bicarbonate) &amp; Phục hồi Tế bào T Post-Allo-HCT</h3>
+              <p>
+                Tế bào ung thư duy trì đường phân hiếu khí (hiệu ứng Warburg), bơm proton H⁺ ra khoảng kẽ khiến pH ngoại bào hạ xuống <strong>6.6–6.7</strong>. Acid hóa vi môi trường giúp khối u kích hoạt enzyme <strong>cathepsin B</strong> phá hủy chất nền ngoại bào để xâm lấn, đồng thời làm "tê liệt" chuyển hóa của tế bào T CD8+.
+              </p>
+
+              <div class="pathway-chain" aria-label="Chuỗi cơ chế Bicanorm">
+                <span class="pathway-node">Warburg Effect (Acid H⁺)</span>
+                <span class="pathway-arrow">→</span>
+                <span class="pathway-node">pH ngoại bào 6.6</span>
+                <span class="pathway-arrow">→</span>
+                <span class="pathway-node">Cảm biến TDAG8 / OGR1 / ASIC</span>
+                <span class="pathway-arrow">→</span>
+                <span class="pathway-node">Bicanorm (NaHCO₃) đệm về pH 7.4</span>
+                <span class="pathway-arrow">→</span>
+                <span class="pathway-node">Tái nạp IFN-γ &amp; Đường phân T-cell</span>
+              </div>
+
+              <div class="key-figure-row">
+                <div class="key-figure">
+                  <span class="label-caps">Liều quy đổi người 70 kg</span>
+                  <div class="key-figure-val">~16.3 g/ngày</div>
+                  <div class="key-figure-note">Quy đổi từ mô hình chuột (2.8 g/kg/ngày) trong thử nghiệm pha I/IIa.</div>
+                </div>
+                <div class="key-figure">
+                  <span class="label-caps">Giới hạn tuân thủ</span>
+                  <div class="key-figure-val">Tiêu hóa</div>
+                  <div class="key-figure-note">Vị khó uống và kích ứng dạ dày là nguyên nhân chính khiến bệnh nhân bỏ liều.</div>
+                </div>
+                <div class="key-figure">
+                  <span class="label-caps">Cảnh báo điện giải</span>
+                  <div class="key-figure-val">Hạ Kali máu</div>
+                  <div class="key-figure-note">Quá tải Natri, kiềm chuyển hóa, tăng Na⁺ máu nếu không giám sát BMP.</div>
+                </div>
+              </div>
+
+              <div class="atelier-table-wrap">
+                <table class="atelier-table">
+                  <thead>
+                    <tr>
+                      <th>Thụ thể cảm biến H⁺ trên T-cell</th>
+                      <th>Mức biểu hiện (qRT-PCR)</th>
+                      <th>Chất truyền tin thứ hai</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>ASIC-3 &amp; OGR1</td>
+                      <td class="mono-figure">++++ (Rất cao)</td>
+                      <td>Na⁺ (ASIC-3) · PI3K (OGR1)</td>
+                    </tr>
+                    <tr>
+                      <td>ASIC-4 &amp; TDAG8</td>
+                      <td class="mono-figure">+++ (Cao)</td>
+                      <td>Na⁺ (ASIC-4) · cAMP (TDAG8)</td>
+                    </tr>
+                    <tr>
+                      <td>ASIC-1</td>
+                      <td class="mono-figure">+ (Thấp)</td>
+                      <td>[Ca²⁺]</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <figure class="figure-plate">
+                <svg viewBox="0 0 460 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ minh họa phục hồi hoạt tính tế bào T từ pH 6.6 lên pH 7.4">
+                  <!-- Baseline and horizontal gridlines -->
+                  <line x1="48" y1="40" x2="430" y2="40" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <line x1="48" y1="100" x2="430" y2="100" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <line x1="48" y1="160" x2="430" y2="160" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <line x1="48" y1="220" x2="430" y2="220" stroke="var(--outline)" stroke-width="1.2"/>
+
+                  <!-- Y-axis labels -->
+                  <text x="40" y="44" text-anchor="end" font-family="var(--font-mono)" font-size="10" fill="var(--on-surface-variant)">100%</text>
+                  <text x="40" y="104" text-anchor="end" font-family="var(--font-mono)" font-size="10" fill="var(--on-surface-variant)">67%</text>
+                  <text x="40" y="164" text-anchor="end" font-family="var(--font-mono)" font-size="10" fill="var(--on-surface-variant)">33%</text>
+                  <text x="40" y="224" text-anchor="end" font-family="var(--font-mono)" font-size="10" fill="var(--on-surface-variant)">0%</text>
+
+                  <!-- Group 1: Đường phân T-cell (ECAR) -->
+                  <rect x="85" y="176" width="44" height="44" fill="var(--data-context)"/>
+                  <rect x="135" y="64" width="44" height="156" fill="var(--data-1)"/>
+                  <text x="107" y="168" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--on-surface-variant)">pH 6.6</text>
+                  <text x="157" y="56" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--on-surface)">pH 7.4</text>
+                  <text x="132" y="244" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-surface)">Đường phân (ECAR)</text>
+
+                  <!-- Group 2: Tiết IFN-gamma -->
+                  <rect x="260" y="188" width="44" height="32" fill="var(--data-context)"/>
+                  <rect x="310" y="52" width="44" height="168" fill="var(--data-2)"/>
+                  <text x="282" y="180" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--on-surface-variant)">pH 6.6</text>
+                  <text x="332" y="44" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--secondary)">pH 7.4</text>
+                  <text x="307" y="244" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-surface)">Tiết IFN-γ (CD8+ T)</text>
+
+                  <!-- Legend -->
+                  <rect x="85" y="266" width="10" height="10" fill="var(--data-context)"/>
+                  <text x="101" y="275" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)">Môi trường acid u (pH 6.6–6.7)</text>
+                  <rect x="255" y="266" width="10" height="10" fill="var(--data-1)"/>
+                  <text x="271" y="275" font-family="var(--font-body)" font-size="10" fill="var(--on-surface)">Sau đệm kiềm về pH 7.4</text>
+                </svg>
+                <figcaption class="figure-caption">
+                  <span class="label-caps">Hình 02 · Động lực phục hồi tế bào T (PMC4829106 &amp; PMC7116668)</span>
+                  Sự ức chế đường phân và giảm tiết IFN-γ ở pH acid 6.6 mang tính thuận nghịch: khi trung hòa pH về 7.4, tế bào T CD8+ phục hồi năng lực tiêu diệt tế bào AML sau ghép đồng loài (allo-HCT).
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step-pane" id="pane-step-3" role="tabpanel" aria-labelledby="tab-step-3">
+          <span class="label-caps kicker">Bước 03 · Dược lý thuốc tái sử dụng (Chọn từng hoạt chất để xem chi tiết)</span>
+          <h3 class="subhead">Ivermectin, Fenbendazole &amp; Đối chiếu Acyclovir</h3>
+
+          <div class="segmented-bar" role="tablist" aria-label="Chọn hoạt chất trong Bước 3" style="margin-top: var(--space-md);">
+            <button type="button" class="seg-btn is-active" id="seg-ivm" onclick="selectStep3Drug('ivermectin')">A. Ivermectin (Kênh Cl⁻ / Ty thể)</button>
+            <button type="button" class="seg-btn" id="seg-fbz" onclick="selectStep3Drug('fenbendazole')">B. Fenbendazole (Vi ống / p53)</button>
+            <button type="button" class="seg-btn" id="seg-acy" onclick="selectStep3Drug('acyclovir')">C. Acyclovir (Kháng virus &amp; Thận/Thần kinh)</button>
+          </div>
+
+          <!-- Sub-panel A: Ivermectin -->
+          <div class="sub-panel is-active" id="sub-ivermectin">
+            <div class="step-layout-2col">
+              <div>
+                <h4 class="subhead">Cơ chế Kênh Cl⁻, Rò rỉ Ty thể &amp; Liều Thử Nghiệm AML</h4>
+                <div class="pathway-chain">
+                  <span class="pathway-node">Mở kênh Cl⁻ màng</span>
+                  <span class="pathway-arrow">→</span>
+                  <span class="pathway-node">Cl⁻ tràn nội bào</span>
+                  <span class="pathway-arrow">→</span>
+                  <span class="pathway-node">Tăng phân cực màng</span>
+                  <span class="pathway-arrow">→</span>
+                  <span class="pathway-node">Rò rỉ Phức hợp I</span>
+                  <span class="pathway-arrow">→</span>
+                  <span class="pathway-node">Bùng nổ ROS</span>
+                  <span class="pathway-arrow">→</span>
+                  <span class="pathway-node">Cytochrome c · Caspase-9/3</span>
+                </div>
+                <ul class="clean-list">
+                  <li><strong>Tính chọn lọc trên AML:</strong> Gây độc tế bào blast AML nguyên phát ở nồng độ micromolar thấp (<strong>IC₅₀ ~5 µM</strong>; ở 6 µM giảm &gt;40% khả năng tạo cụm tế bào AML trong khi chỉ giảm 15% trên tế bào tạo máu bình thường).</li>
+                  <li><strong>Liều thử nghiệm vs. Liều chuẩn:</strong> Liều chuẩn FDA trị ký sinh trùng là <strong>0.15–0.2 mg/kg</strong>. Chuỗi ca lâm sàng AML kháng trị (de Castro et al., 2020) ghi nhận liều liên tục <strong>1.0 mg/kg/ngày</strong>; các phác đồ nghiên cứu ngắt quãng dùng <strong>0.4–1.0 mg/kg</strong> (3 ngày dùng / 4 ngày nghỉ).</li>
+                  <li><strong>Yếu tố sinh khả dụng:</strong> Uống cùng bữa ăn nhiều chất béo làm tăng hấp thu toàn thân <strong>~2.5 lần</strong>; thời gian bán thải mô mỡ vượt 72 giờ dẫn tới tích lũy sau 5–7 ngày.</li>
+                </ul>
+              </div>
+              <div class="stone-plate">
+                <span class="label-caps kicker">Ranh giới an toàn &amp; Theo dõi bắt buộc</span>
+                <h4 class="subhead">Chuyển hóa Gan (CYP3A4) &amp; Hàng rào Máu Não (MDR1)</h4>
+                <ul class="clean-list">
+                  <li><strong>Độc tính thần kinh trung ương (CNS):</strong> Bơm P-glycoprotein (do gen <strong>MDR1/ABCB1</strong> mã hóa) giúp giữ nồng độ Ivermectin trong não ở mức ~1/100 huyết tương. Cần <strong>xét nghiệm gen MDR1</strong> trước khi dùng liều cao; ngừng ngay nếu xuất hiện loạng choạng (ataxia), lú lẫn, nhìn mờ, run hoặc co giật.</li>
+                  <li><strong>Độc tính gan &amp; Tương tác thuốc:</strong> Chuyển hóa qua <strong>CYP3A4</strong>. Tránh tuyệt đối thuốc ức chế mạnh CYP3A4/P-gp (ketoconazole, clarithromycin, verapamil, cyclosporine, nước bưởi chùm). Lưu ý taxane, vinca alkaloid và các TKI (imatinib, erlotinib) cũng dùng chung hệ chuyển hóa này.</li>
+                  <li><strong>Ngưỡng xét nghiệm hành động:</strong> ALT/AST &gt;3× ULN: giảm liều; &gt;5× ULN: tạm ngừng; ANC &lt;1.500/µL: tạm dừng.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-panel B: Fenbendazole -->
+          <div class="sub-panel" id="sub-fenbendazole">
+            <div class="step-layout-2col">
+              <div>
+                <h4 class="subhead">Phá vỡ Vi ống (Microtubule) &amp; Phối hợp Đa thuốc</h4>
+                <ul class="clean-list">
+                  <li><strong>Cơ chế tác động:</strong> Thuộc nhóm benzimidazole, liên kết với tubulin làm gián đoạn hình thành vi ống, ức chế chu kỳ phân bào, hoạt hóa gen ức chế u <strong>p53</strong> và giảm cytokine viêm trên mô hình tiền lâm sàng.</li>
+                  <li><strong>Đối chiếu với Mebendazole trong AML:</strong> Nghiên cứu <em>PMC7072462</em> cho thấy Mebendazole (cùng nhóm) phá vỡ hệ chaperone HSP70, dẫn đến phân hủy yếu tố phiên mã gây ung thư <strong>c-MYB</strong> trên dòng AML có tái sắp xếp MLL và kéo dài thời gian sống trên chuột ghép MLL-AF9.</li>
+                  <li><strong>Liều tham khảo trong tài liệu quan sát:</strong> Thường trích dẫn <strong>222 mg/ngày</strong> (chuẩn cho cân nặng ~84 kg), lịch trình <strong>6 ngày dùng / 1 ngày nghỉ</strong>, uống kèm bữa ăn có chất béo. Nếu phối hợp hóa trị, thường khuyến cáo ngừng <strong>2 ngày trước, trong và 2 ngày sau</strong> đợt truyền hóa chất.</li>
+                </ul>
+              </div>
+              <div class="stone-plate">
+                <span class="label-caps kicker">Nguy cơ độc tính &amp; Chuyển hóa gan</span>
+                <h4 class="subhead">Gánh nặng Gan CYP1A / CYP2C &amp; Hỗ trợ theo dõi</h4>
+                <ul class="clean-list">
+                  <li><strong>Chuyển hóa gan kép:</strong> Fenbendazole chuyển hóa qua <strong>CYP1A và CYP2C</strong> (khác nhánh CYP3A4 của Ivermectin nhưng cùng tạo gánh nặng trực tiếp lên tế bào gan khi phối hợp).</li>
+                  <li><strong>Ngưỡng men gan AST/ALT:</strong> Theo dõi định kỳ bộ xét nghiệm chức năng gan; cần tạm ngừng hoặc đánh giá tổn thương gan do thuốc (DILI) nếu AST/ALT tăng vượt ngưỡng <strong>3× giới hạn bình thường trên</strong>.</li>
+                  <li><strong>Tiêu chuẩn dược phẩm:</strong> Tuyệt đối không dùng chế phẩm thú y (horse paste / Panacur C) do tạp chất tá dược và sai số định lượng.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-panel C: Acyclovir -->
+          <div class="sub-panel" id="sub-acyclovir">
+            <div class="step-layout-2col">
+              <div>
+                <h4 class="subhead">Vai trò Dự phòng Virus &amp; Độc tính Thận (AKI)</h4>
+                <ul class="clean-list">
+                  <li><strong>Bản chất dược lý:</strong> Acyclovir là chất tương tự nucleoside ức chế DNA polymerase của virus (HSV, VZV), thường dùng dự phòng tái hoạt virus ở bệnh nhân suy giảm miễn dịch hoặc sau ghép tế bào gốc allo-HCT.</li>
+                  <li><strong>Cơ chế Tổn thương Thận cấp (AKI):</strong> Acyclovir có độ tan rất kém trong nước tiểu, dễ <strong>kết tủa thành tinh thể hình kim (needle-shaped crystals)</strong> gây tắc nghẽn cơ học tại ống thận xa.</li>
+                  <li><strong>Yếu tố nguy cơ &amp; Phòng ngừa:</strong> Nguy cơ tăng vọt khi tiêm truyền tĩnh mạch (IV) tốc độ nhanh hoặc cơ thể đang <strong>mất nước</strong>. Biện pháp phòng ngừa bắt buộc là truyền dịch đầy đủ hoặc uống nhiều nước để duy trì lưu lượng nước tiểu.</li>
+                </ul>
+              </div>
+              <div class="stone-plate">
+                <span class="label-caps kicker">Cảnh báo Thần kinh &amp; Đường thải trừ</span>
+                <h4 class="subhead">Tích tụ CMMG &amp; Phân biệt Độc tính Thần kinh</h4>
+                <ul class="clean-list">
+                  <li><strong>Độc tính Thần kinh (Neurotoxicity):</strong> Khi chức năng lọc cầu thận suy giảm, chất chuyển hóa <strong>CMMG</strong> (9-carboxymethoxymethylguanine) tích tụ, vượt qua hàng rào máu não gây <strong>lú lẫn, ảo giác, mất thăng bằng (ataxia), co giật và hôn mê</strong>.</li>
+                  <li><strong>Chẩn đoán phân biệt quan trọng:</strong> Triệu chứng thần kinh do Acyclovir tích tụ khi suy thận rất dễ nhầm lẫn với độc tính thần kinh trung ương của Ivermectin liều cao nếu không kiểm tra Creatinine/eGFR song song.</li>
+                  <li><strong>Tác dụng phụ thường gặp:</strong> Buồn nôn, tiêu chảy, đau đầu, phát ban, viêm tĩnh mạch tại vị trí tiêm truyền IV.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="step-pane" id="pane-step-4" role="tabpanel" aria-labelledby="tab-step-4">
+          <div class="step-layout-2col">
+            <div>
+              <span class="label-caps kicker">Bước 04 · Y học tích hợp &amp; Nhắm đích phân tử AML</span>
+              <h3 class="subhead">Chiết xuất Trà xanh EGCG: FLT3-ITD, DAPK2, PIN1 &amp; Ca bệnh Glenn Sabin</h3>
+              <p>
+                EGCG ((–)-Epigallocatechin-3-gallate) chiếm ≥50% tổng lượng catechin trong trà xanh. Các nghiên cứu độc lập trên dòng tế bào AML, mô hình chuột APL và thử nghiệm lâm sàng pilot ở bệnh nhân AML cao tuổi ghi nhận 4 cơ chế tác động chính:
+              </p>
+
+              <div class="atelier-table-wrap">
+                <table class="atelier-table">
+                  <thead>
+                    <tr>
+                      <th>Đích phân tử / Nghiên cứu</th>
+                      <th>Cơ chế sinh học trong Bệnh bạch cầu</th>
+                      <th>Ý nghĩa lâm sàng</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Đột biến FLT3 (FLT3-ITD)<br><span class="mono-figure" style="font-size:0.72rem;color:var(--secondary);">PLOS ONE, 2013</span></td>
+                      <td>Ức chế trực tiếp sự biểu hiện gen đột biến <em>FLT3</em>; tắt các đường truyền tín hiệu sinh tồn <strong>MAPK, AKT và STAT5</strong>.</td>
+                      <td>Nhắm vào đột biến tiên lượng xấu và dễ tái phát hàng đầu trong AML.</td>
+                    </tr>
+                    <tr>
+                      <td>Thụ thể 67LR &amp; DAPK2<br><span class="mono-figure" style="font-size:0.72rem;color:var(--secondary);">Br J Haematol, 2010</span></td>
+                      <td>Gắn thụ thể laminin <strong>67 kDa (67LR)</strong> trên blast AML để kích hoạt <strong>DAPK2</strong> gây tự sát tế bào và hỗ trợ ATRA biệt hóa bạch cầu.</td>
+                      <td>Phối hợp đồng thời cùng ATRA tăng hiệu quả biệt hóa; tránh tiền xử lý ATRA trước vì làm giảm 67LR.</td>
+                    </tr>
+                    <tr>
+                      <td>Enzyme PIN1 &amp; Oncoprotein<br><span class="mono-figure" style="font-size:0.72rem;color:var(--secondary);">PMC8079435, 2021</span></td>
+                      <td>Nhắm đích prolyl isomerase <strong>PIN1</strong>, làm suy giảm <strong>c-MYC, NF-κB p65, Cyclin D1</strong> và phân hủy protein bệnh lý <strong>PML-RARα</strong>.</td>
+                      <td>Thúc đẩy apoptosis và biệt hóa tế bào tủy trên mô hình bạch cầu cấp tiền tủy bào.</td>
+                    </tr>
+                    <tr>
+                      <td>Nano-phức hợp Daunorubicin<br><span class="mono-figure" style="font-size:0.72rem;color:var(--secondary);">IJMS, 2022</span></td>
+                      <td>Phức hợp tự lắp ráp Daunorubicin / EGCG giúp tăng tích tụ nội bào và vượt qua bơm kháng đa thuốc.</td>
+                      <td>Đảo ngược tình trạng kháng hóa trị (chemoresistance) trên tế bào leukemia.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <div class="stone-plate">
+                <span class="label-caps kicker">Dữ liệu lâm sàng AML cao tuổi (PMC7995304)</span>
+                <h4 class="subhead">Phác đồ 1.000 mg Chiết xuất Trà xanh / Ngày</h4>
+                <div class="key-figure-row" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin: var(--space-md) 0;">
+                  <div class="key-figure">
+                    <span class="label-caps">Liều chuẩn hóa</span>
+                    <div class="key-figure-val">1.000 mg/ngày</div>
+                    <div class="key-figure-note">~150 mg EGCG, 50% polyphenols, 30% catechins trên 10 bệnh nhân AML-MRC.</div>
+                  </div>
+                  <div class="key-figure">
+                    <span class="label-caps">Sống thêm trung bình</span>
+                    <div class="key-figure-val">266 ngày</div>
+                    <div class="key-figure-note">Kích hoạt CD8+ T (granzyme B/perforin+), tế bào NK; giảm Treg, NRF2/HIF-1α.</div>
+                  </div>
+                </div>
+                <p style="font-size:0.85rem; color:var(--on-surface-variant); margin:0;">
+                  An toàn, không ghi nhận độc tính gan trong 6 tháng theo dõi khi dùng đơn trị hoặc phối hợp Cytarabine liều thấp.
+                </p>
+              </div>
+
+              <div class="ruled-panel">
+                <span class="label-caps kicker">Phân tích ca bệnh thực tế · PMC4739749 (2015)</span>
+                <h4 class="subhead">Ca bệnh Glenn Sabin (CLL Lui bệnh Phân tử Hoàn toàn)</h4>
+                <ul class="clean-list">
+                  <li><strong>Bối cảnh:</strong> Nam giới chẩn đoán CLL năm 28 tuổi; đến năm thứ 20 (48 tuổi), bạch cầu ngoại vi tăng vọt lên <strong>55.000/µL</strong> nhưng từ chối hóa trị chuẩn.</li>
+                  <li><strong>Can thiệp:</strong> Sử dụng phác đồ bổ sung EGCG liều cao (<strong>1.200 mg/ngày</strong>) kết hợp điều chỉnh lối sống.</li>
+                  <li><strong>Kết quả &amp; Giới hạn đối chiếu:</strong> Sinh thiết tủy xương và flow cytometry ghi nhận <strong>lui bệnh phân tử hoàn toàn</strong> kéo dài trên 3 năm (đến tuổi 52). Tuy nhiên, đây là ca đơn lẻ (n-of-1) trên thể CLL tiến triển mạn tính, không thể ngoại suy trực tiếp thành phác đồ thay thế cho AML tái phát cấp tính.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="step-pane" id="pane-step-5" role="tabpanel" aria-labelledby="tab-step-5">
+          <div class="step-layout-2col">
+            <div>
+              <span class="label-caps kicker">Bước 05 · Tâm lý Ung bướu &amp; Đồng hành Điều trị</span>
+              <h3 class="subhead">Giải tỏa Trầm cảm Ung thư, Giấc ngủ &amp; Điểm neo Kế hoạch Canada</h3>
+              <p>
+                Nỗi sợ biến chứng từ ca ghép tủy 2012 khiến Việt nhìn nhận điều trị mới nguy hiểm hơn tiến triển tự nhiên của bệnh, dẫn tới suy sụp động lực, mất ngủ và ý nghĩ buông xuôi — trong khi các kết quả giải phẫu bệnh và đột biến gen quyết định vẫn chưa được làm rõ.
+              </p>
+
+              <div class="atelier-table-wrap">
+                <table class="atelier-table">
+                  <thead>
+                    <tr>
+                      <th>Trạng thái / Niềm tin hiện tại</th>
+                      <th>Thực tế y khoa cần đối chiếu</th>
+                      <th>Hành động hỗ trợ ưu tiên</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Sợ ghép tủy lần 2 gây tử vong sớm trong bệnh viện</td>
+                      <td>Ghép lần 2 <strong>không phải chỉ định bắt buộc</strong>; có nhiều phác đồ uống/cường độ thấp (Venetoclax, thuốc đích FLT3/IDH).</td>
+                      <td>Yêu cầu bác sĩ huyết học lập bảng so sánh rủi ro giữa điều trị tích cực, cường độ thấp và chăm sóc nâng đỡ.</td>
+                    </tr>
+                    <tr>
+                      <td>Tin rằng "kết cục đã an bài, điều trị là vô ích"</td>
+                      <td>Chưa có mô bệnh học khối xương và bảng gen; không điều trị AML cũng gây suy tủy, nhiễm trùng và xuất huyết nặng.</td>
+                      <td>Tách biệt bước <em>lấy thông tin chẩn đoán</em> khỏi bước <em>ra quyết định điều trị</em> để giảm áp lực tâm lý.</td>
+                    </tr>
+                    <tr>
+                      <td>Trầm cảm, mất ngủ, mất động lực sống</td>
+                      <td>Phản ứng tâm lý – sinh học cấp tính trước sang chấn tái phát có thể điều trị cải thiện rõ rệt.</td>
+                      <td>Kết nối sớm bác sĩ <strong>Tâm lý Ung bướu (Psycho-oncology)</strong> hoặc tâm thần đánh giá giấc ngủ và hỗ trợ cảm xúc.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <aside class="stone-plate">
+              <span class="label-caps kicker">Chiến lược giao tiếp &amp; Nâng đỡ</span>
+              <h4 class="subhead">Kết nối Hiện tại với Kế hoạch Tương lai (Canada)</h4>
+              <ul class="clean-list">
+                <li><strong>Không ép buộc quyết định lớn khi đang khủng hoảng:</strong> Tránh tranh luận trực diện về ghép tủy khi Việt chưa nhận được báo cáo tủy đồ và mô học xương.</li>
+                <li><strong>Bảo vệ nhịp sinh học &amp; giấc ngủ:</strong> Ổn định giấc ngủ đêm và kiểm soát lo âu là nền tảng sinh lý giúp hệ miễn dịch và khả năng chịu đựng triệu chứng tốt hơn.</li>
+                <li><strong>Điểm neo kế hoạch Canada:</strong> Đặt các mốc hành động ngắn hạn, cụ thể (nhận kết quả gen → gặp chuyên gia AML → lên kế hoạch sống chất lượng cho chặng đường tại Canada cùng người thân) để khôi phục cảm giác chủ động thay vì bất lực.</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workflow Prev/Next & Mark Complete Controls -->
+      <div class="workflow-footer">
+        <button type="button" class="btn-atelier" id="btn-prev-step" onclick="changeStep(-1)" disabled>← Bước trước</button>
+        <button type="button" class="btn-atelier" id="btn-toggle-complete" onclick="toggleCurrentStepComplete()">Đánh dấu đã rà soát bước này</button>
+        <button type="button" class="btn-atelier btn-atelier-primary" id="btn-next-step" onclick="changeStep(1)">Bước tiếp theo →</button>
+      </div>
+    </section>
+
+    <!-- FOCUSED ANALYTICAL WORKBENCH: INCOMPATIBILITY MATRIX & ACYCLOVIR COMPARISON -->
+    <section class="analysis-section" id="analysis-section">
+      <div class="section-header-row">
+        <div>
+          <span class="label-caps kicker">Tổng hợp tương tác chéo &amp; Dược lý so sánh</span>
+          <h2 class="section-headline">Ma Trận <em>Độc Tính</em> &amp; Đối Chiếu Acyclovir</h2>
+        </div>
+      </div>
+
+      <div class="segmented-bar" role="tablist" aria-label="Công cụ phân tích an toàn">
+        <button type="button" class="seg-btn is-active" id="tab-analysis-matrix" onclick="selectAnalysisTab('matrix')">1. Ma trận Cảnh báo Độc tính &amp; Tương khắc 4 Chất</button>
+        <button type="button" class="seg-btn" id="tab-analysis-acyclovir" onclick="selectAnalysisTab('acyclovir')">2. So sánh Acyclovir vs. Ivermectin &amp; Độc tính Thận / Thần kinh</button>
+      </div>
+
+      <!-- Panel 1: Toxicity & Incompatibility Matrix Simulator -->
+      <div class="sub-panel is-active" id="panel-analysis-matrix">
+        <div class="matrix-simulator">
+          <div>
+            <span class="label-caps">Chọn các hoạt chất phối hợp đồng thời</span>
+            <p style="font-size:0.85rem; color:var(--on-surface-variant); margin: var(--space-xs) 0 var(--space-md);">
+              Bấm chọn hoặc bỏ chọn từng hoạt chất để kiểm tra xung đột cơ chế và gánh nặng chuyển hóa gan/thận/điện giải:
+            </p>
+            <div class="preset-row">
+              <button type="button" class="preset-link" onclick="applyMatrixPreset('all4')">Phối hợp 4 chất (Xung đột tối đa)</button>
+              <button type="button" class="preset-link" onclick="applyMatrixPreset('egcg_ivm')">EGCG + Ivermectin</button>
+              <button type="button" class="preset-link" onclick="applyMatrixPreset('egcg_only')">Đơn độc EGCG chuẩn</button>
+            </div>
+            <div class="agent-toggles">
+              <button type="button" class="agent-toggle-btn is-selected" id="toggle-ivermectin" onclick="toggleMatrixAgent('ivermectin')">
+                <span>
+                  <span class="agent-toggle-name">Ivermectin (0.4–1.0 mg/kg)</span>
+                  <span class="agent-toggle-pathway">Tăng ROS ty thể · Gan CYP3A4 · Bơm P-gp/MDR1</span>
+                </span>
+                <span class="agent-status-tag" id="tag-ivermectin">ĐANG CHỌN</span>
+              </button>
+
+              <button type="button" class="agent-toggle-btn is-selected" id="toggle-fenbendazole" onclick="toggleMatrixAgent('fenbendazole')">
+                <span>
+                  <span class="agent-toggle-name">Fenbendazole (222 mg/ngày)</span>
+                  <span class="agent-toggle-pathway">Ức chế vi ống · Gan CYP1A / CYP2C</span>
+                </span>
+                <span class="agent-status-tag" id="tag-fenbendazole">ĐANG CHỌN</span>
+              </button>
+
+              <button type="button" class="agent-toggle-btn is-selected" id="toggle-egcg" onclick="toggleMatrixAgent('egcg')">
+                <span>
+                  <span class="agent-toggle-name">Chiết xuất Trà xanh (EGCG)</span>
+                  <span class="agent-toggle-pathway">Chống oxy hóa triệt ROS · Giảm NRF2 · FLT3/DAPK2</span>
+                </span>
+                <span class="agent-status-tag" id="tag-egcg">ĐANG CHỌN</span>
+              </button>
+
+              <button type="button" class="agent-toggle-btn is-selected" id="toggle-bicanorm" onclick="toggleMatrixAgent('bicanorm')">
+                <span>
+                  <span class="agent-toggle-name">Bicanorm (Sodium Bicarbonate)</span>
+                  <span class="agent-toggle-pathway">Đệm pH 7.4 · Tải lượng Natri · Thải trừ thận</span>
+                </span>
+                <span class="agent-status-tag" id="tag-bicanorm">ĐANG CHỌN</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="matrix-verdict-box" id="matrix-verdict-output">
+            <!-- Dynamically updated by renderMatrix() -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Acyclovir vs Ivermectin Comparison -->
+      <div class="sub-panel" id="panel-analysis-acyclovir">
+        <div class="step-layout-2col">
+          <div>
+            <span class="label-caps kicker">Bảng đối chiếu dược lý</span>
+            <h3 class="subhead">Acyclovir vs. Ivermectin trong Bối cảnh Hậu Ghép Tủy AML</h3>
+            <div class="atelier-table-wrap">
+              <table class="atelier-table">
+                <thead>
+                  <tr>
+                    <th>Tiêu chí đối chiếu</th>
+                    <th>Acyclovir (Kháng virus chuẩn)</th>
+                    <th>Ivermectin (Tái sử dụng AML)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Nhóm &amp; Chỉ định chính</td>
+                    <td>Tương tự nucleoside kháng virus (HSV/VZV); dự phòng chuẩn sau ghép allo-HCT.</td>
+                    <td>Thuốc trị ký sinh trùng nhóm avermectin; đang ở mức tiền lâm sàng / ca đơn lẻ với AML.</td>
+                  </tr>
+                  <tr>
+                    <td>Cơ chế phân tử</td>
+                    <td>Ức chế chọn lọc enzyme DNA polymerase của virus sau khi được phosphoryl hóa.</td>
+                    <td>Mở kênh Cl⁻ màng → tăng phân cực → rò rỉ Phức hợp I ty thể → bùng nổ ROS → caspase-9/3.</td>
+                  </tr>
+                  <tr>
+                    <td>Đường chuyển hóa &amp; Thải trừ</td>
+                    <td>Thải trừ chủ yếu nguyên dạng qua <strong>thận</strong> (lọc cầu thận và bài tiết ống thận).</td>
+                    <td>Chuyển hóa chủ yếu tại <strong>gan (CYP3A4)</strong>; đào thải qua phân dưới kiểm soát P-gp.</td>
+                  </tr>
+                  <tr>
+                    <td>Độc tính cơ quan trọng yếu</td>
+                    <td><strong>Thận (AKI kết tinh ống thận)</strong> &amp; <strong>Thần kinh (tích tụ CMMG)</strong> khi suy thận.</td>
+                    <td><strong>Thần kinh trung ương</strong> (vượt BBB nếu khiếm khuyết MDR1) &amp; <strong>Gan</strong> (tăng ALT/AST).</td>
+                  </tr>
+                  <tr>
+                    <td>Yêu cầu phòng ngừa</td>
+                    <td>Bù dịch/uống nhiều nước, truyền IV chậm, chỉnh liều theo eGFR/Creatinine.</td>
+                    <td>Xét nghiệm gen MDR1/ABCB1, theo dõi ALT/AST, tránh thuốc ức chế CYP3A4/P-gp.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="stone-plate">
+            <span class="label-caps kicker">Phân tích chuyên sâu độc tính Acyclovir</span>
+            <h4 class="subhead">Cơ chế Tổn thương Thận (AKI) &amp; Thần kinh (CMMG)</h4>
+            <ul class="clean-list">
+              <li><strong>Tắc nghẽn ống thận do tinh thể hình kim:</strong> Acyclovir ít tan trong nước tiểu; khi nồng độ ống thận vượt ngưỡng hòa tan (tiêm tĩnh mạch nhanh, liều cao, mất nước), thuốc kết tủa thành <strong>tinh thể hình kim</strong> gây tắc ống thận và suy thận cấp (AKI).</li>
+              <li><strong>Hội chứng Thần kinh do chất chuyển hóa CMMG:</strong> Khi chức năng thận suy giảm, chất chuyển hóa chính <strong>CMMG</strong> (9-carboxymethoxymethylguanine) không được đào thải kịp sẽ tích tụ trong huyết tương và dịch não tủy, gây lú lẫn, ảo giác, mất thăng bằng (ataxia), rung giật cơ, co giật hoặc hôn mê.</li>
+              <li><strong>Tác dụng phụ thường gặp:</strong> Buồn nôn, tiêu chảy, đau đầu, nổi phát ban, và viêm tĩnh mạch tại vị trí tiêm truyền IV.</li>
+              <li><strong>Điểm lưu ý lâm sàng:</strong> Nếu bệnh nhân dùng đồng thời nhiều thuốc có nguy cơ thần kinh hoặc mất nước, cần tách bạch nguyên nhân bằng chỉ số Creatinine/BUN và nồng độ điện giải ngay lập tức.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const appState = {
+      activeStep: 1,
+      completedSteps: [],
+      step3Drug: 'ivermectin',
+      analysisTab: 'matrix',
+      selectedAgents: ['ivermectin', 'fenbendazole', 'egcg', 'bicanorm'],
+      checkedDocs: []
+    };
+
+    const TOTAL_STEPS = 5;
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState({
+          activeStep: appState.activeStep,
+          completedSteps: appState.completedSteps,
+          step3Drug: appState.step3Drug,
+          analysisTab: appState.analysisTab,
+          selectedAgents: appState.selectedAgents,
+          checkedDocs: appState.checkedDocs
+        });
+      }
+    }
+
+    function toggleDrawer(key) {
+      const btn = document.getElementById(`btn-drawer-${key}`);
+      const panel = document.getElementById(`panel-drawer-${key}`);
+      const badge = document.getElementById(`badge-drawer-${key}`);
+      if (!btn || !panel || !badge) return;
+
+      const isOpen = panel.classList.contains('is-open');
+      if (isOpen) {
+        panel.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+        badge.textContent = `+ Mở xem`;
+      } else {
+        panel.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+        badge.textContent = `− Thu gọn`;
+      }
+    }
+
+    function goToStep(stepNum) {
+      if (stepNum < 1 || stepNum > TOTAL_STEPS) return;
+      appState.activeStep = stepNum;
+      renderWorkflow();
+      persistState();
+    }
+
+    function changeStep(delta) {
+      goToStep(appState.activeStep + delta);
+    }
+
+    function toggleCurrentStepComplete() {
+      const current = appState.activeStep;
+      const idx = appState.completedSteps.indexOf(current);
+      if (idx === -1) {
+        appState.completedSteps.push(current);
+      } else {
+        appState.completedSteps.splice(idx, 1);
+      }
+      renderWorkflow();
+      persistState();
+    }
+
+    function renderWorkflow() {
+      for (let i = 1; i <= TOTAL_STEPS; i++) {
+        const tab = document.getElementById(`tab-step-${i}`);
+        const pane = document.getElementById(`pane-step-${i}`);
+        const checkMark = document.getElementById(`check-step-${i}`);
+        const isCurrent = i === appState.activeStep;
+        const isDone = appState.completedSteps.indexOf(i) !== -1;
+
+        if (tab) {
+          tab.classList.toggle('is-active', isCurrent);
+          tab.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+        }
+        if (pane) {
+          pane.classList.toggle('is-active', isCurrent);
+        }
+        if (checkMark) {
+          checkMark.textContent = isDone ? `✓ XONG` : ``;
+        }
+      }
+
+      const prevBtn = document.getElementById('btn-prev-step');
+      const nextBtn = document.getElementById('btn-next-step');
+      const completeBtn = document.getElementById('btn-toggle-complete');
+      const progressFill = document.getElementById('workflow-progress-fill');
+      const progressText = document.getElementById('workflow-progress-text');
+
+      if (prevBtn) prevBtn.disabled = appState.activeStep <= 1;
+      if (nextBtn) nextBtn.disabled = appState.activeStep >= TOTAL_STEPS;
+
+      const isCurrentDone = appState.completedSteps.indexOf(appState.activeStep) !== -1;
+      if (completeBtn) {
+        completeBtn.textContent = isCurrentDone ? `✓ Đã rà soát bước 0${appState.activeStep}` : `Đánh dấu đã rà soát bước này`;
+      }
+      if (progressFill) {
+        const pct = (appState.activeStep / TOTAL_STEPS) * 100;
+        progressFill.style.width = `${pct}%`;
+      }
+      if (progressText) {
+        progressText.textContent = `0${appState.activeStep} / 0${TOTAL_STEPS}`;
+      }
+    }
+
+    function selectStep3Drug(drugKey) {
+      appState.step3Drug = drugKey;
+      renderStep3Drug();
+      persistState();
+    }
+
+    function renderStep3Drug() {
+      const mapping = [
+        { key: 'ivermectin', btnId: 'seg-ivm', panelId: 'sub-ivermectin' },
+        { key: 'fenbendazole', btnId: 'seg-fbz', panelId: 'sub-fenbendazole' },
+        { key: 'acyclovir', btnId: 'seg-acy', panelId: 'sub-acyclovir' }
+      ];
+      for (let i = 0; i < mapping.length; i++) {
+        const item = mapping[i];
+        const btn = document.getElementById(item.btnId);
+        const panel = document.getElementById(item.panelId);
+        const active = item.key === appState.step3Drug;
+        if (btn) btn.classList.toggle('is-active', active);
+        if (panel) panel.classList.toggle('is-active', active);
+      }
+    }
+
+    function toggleChecklist(docId) {
+      const checkbox = document.getElementById(docId);
+      if (!checkbox) return;
+      const idx = appState.checkedDocs.indexOf(docId);
+      if (checkbox.checked && idx === -1) {
+        appState.checkedDocs.push(docId);
+      } else if (!checkbox.checked && idx !== -1) {
+        appState.checkedDocs.splice(idx, 1);
+      }
+      renderChecklistSummary();
+      persistState();
+    }
+
+    function renderChecklistSummary() {
+      const allIds = ['doc-bm', 'doc-bone', 'doc-genes', 'doc-coag', 'doc-2012'];
+      for (let i = 0; i < allIds.length; i++) {
+        const cb = document.getElementById(allIds[i]);
+        if (cb) cb.checked = appState.checkedDocs.indexOf(allIds[i]) !== -1;
+      }
+      const summary = document.getElementById('checklist-summary');
+      if (summary) {
+        summary.textContent = `Đã thu thập: ${appState.checkedDocs.length} / ${allIds.length} hạng mục`;
+      }
+    }
+
+    function selectAnalysisTab(tabKey) {
+      appState.analysisTab = tabKey;
+      renderAnalysisTab();
+      persistState();
+    }
+
+    function renderAnalysisTab() {
+      const tabMatrix = document.getElementById('tab-analysis-matrix');
+      const tabAcy = document.getElementById('tab-analysis-acyclovir');
+      const panelMatrix = document.getElementById('panel-analysis-matrix');
+      const panelAcy = document.getElementById('panel-analysis-acyclovir');
+
+      const isMatrix = appState.analysisTab === 'matrix';
+      if (tabMatrix) tabMatrix.classList.toggle('is-active', isMatrix);
+      if (tabAcy) tabAcy.classList.toggle('is-active', !isMatrix);
+      if (panelMatrix) panelMatrix.classList.toggle('is-active', isMatrix);
+      if (panelAcy) panelAcy.classList.toggle('is-active', !isMatrix);
+    }
+
+    function toggleMatrixAgent(agentKey) {
+      const idx = appState.selectedAgents.indexOf(agentKey);
+      if (idx === -1) {
+        appState.selectedAgents.push(agentKey);
+      } else {
+        appState.selectedAgents.splice(idx, 1);
+      }
+      renderMatrix();
+      persistState();
+    }
+
+    function applyMatrixPreset(presetKey) {
+      if (presetKey === 'all4') {
+        appState.selectedAgents = ['ivermectin', 'fenbendazole', 'egcg', 'bicanorm'];
+      } else if (presetKey === 'egcg_ivm') {
+        appState.selectedAgents = ['ivermectin', 'egcg'];
+      } else if (presetKey === 'egcg_only') {
+        appState.selectedAgents = ['egcg'];
+      }
+      renderMatrix();
+      persistState();
+    }
+
+    function renderMatrix() {
+      const agents = ['ivermectin', 'fenbendazole', 'egcg', 'bicanorm'];
+      const hasIvm = appState.selectedAgents.indexOf('ivermectin') !== -1;
+      const hasFbz = appState.selectedAgents.indexOf('fenbendazole') !== -1;
+      const hasEgcg = appState.selectedAgents.indexOf('egcg') !== -1;
+      const hasBic = appState.selectedAgents.indexOf('bicanorm') !== -1;
+
+      for (let i = 0; i < agents.length; i++) {
+        const key = agents[i];
+        const btn = document.getElementById(`toggle-${key}`);
+        const tag = document.getElementById(`tag-${key}`);
+        const selected = appState.selectedAgents.indexOf(key) !== -1;
+        if (btn) btn.classList.toggle('is-selected', selected);
+        if (tag) tag.textContent = selected ? `ĐANG CHỌN` : `CHƯA CHỌN`;
+      }
+
+      const output = document.getElementById('matrix-verdict-output');
+      if (!output) return;
+
+      if (appState.selectedAgents.length === 0) {
+        output.innerHTML = `
+          <span class="label-caps kicker">Chưa chọn hoạt chất</span>
+          <h4 class="subhead">Vui lòng chọn ít nhất một hoạt chất ở cột bên trái</h4>
+          <p style="font-size:0.875rem;color:var(--on-surface-variant);margin-top:var(--space-sm);">
+            Hệ thống sẽ tính toán xung đột cơ chế phân tử (ROS vs. Chống oxy hóa), gánh nặng chuyển hóa gan CYP450, áp lực thận/điện giải và ngưỡng theo dõi xét nghiệm.
+          </p>
+        `;
+        return;
+      }
+
+      const conflicts = [];
+      if (hasIvm && hasEgcg) {
+        conflicts.push({
+          severity: 'high',
+          title: `Xung đột cơ chế trực tiếp: EGCG triệt tiêu gốc tự do ROS của Ivermectin`,
+          desc: `Ivermectin tiêu diệt tế bào blast AML bằng cách gây rò rỉ Phức hợp I ty thể để tạo bùng nổ gốc tự do ROS và kích hoạt caspase-9/3. Ngược lại, Trà xanh (EGCG) là chất chống oxy hóa mạnh (giảm ROS, điều hòa NRF2), trực tiếp đối kháng và làm vô hiệu hóa cơ chế apoptosis dựa trên ROS của Ivermectin.`
+        });
+      }
+      if (hasIvm && hasFbz) {
+        conflicts.push({
+          severity: hasEgcg ? 'high' : 'warn',
+          title: `Độc tính gan cộng dồn: Quá tải hệ chuyển hóa CYP3A4 + CYP1A/2C`,
+          desc: `Dùng đồng thời Ivermectin (CYP3A4) và Fenbendazole (CYP1A/2C)${hasEgcg ? ' kèm EGCG liều cao' : ''} tạo áp lực chuyển hóa dồn nén lên tế bào gan, làm tăng nguy cơ tăng men gan ALT/AST nghiêm trọng hoặc hoại tử gan (DILI).`
+        });
+      } else if (hasEgcg && hasFbz) {
+        conflicts.push({
+          severity: 'warn',
+          title: `Áp lực chuyển hóa gan kép: Fenbendazole + EGCG liều cao`,
+          desc: `Polyphenol trà xanh liều cao có thể gây stress tế bào gan khi phối hợp cùng benzimidazole (Fenbendazole). Cần theo dõi ALT/AST định kỳ.`
+        });
+      }
+      if (hasBic) {
+        conflicts.push({
+          severity: 'warn',
+          title: `Quá tải Natri & Nguy cơ hạ Kali máu từ Bicanorm (Sodium Bicarbonate)`,
+          desc: `Liều đệm kiềm mô phỏng (~16.3 g/ngày) đưa vào lượng Natri lớn, gây nguy cơ kiềm chuyển hóa, hạ Kali máu (hypokalemia), tăng Natri máu, giữ nước/tăng huyết áp và kích ứng đường tiêu hóa.`
+        });
+      }
+      if (conflicts.length === 0) {
+        conflicts.push({
+          severity: 'ok',
+          title: `Không phát hiện xung đột cơ chế đa chất trong lựa chọn đơn lẻ`,
+          desc: `Khi đánh giá riêng lẻ, hoạt chất vẫn cần tuân thủ bảng theo dõi định kỳ đặc thù (men gan ALT/AST, điện giải BMP, công thức máu CBC hoặc xét nghiệm gen MDR1 đối với Ivermectin).`
+        });
+      }
+
+      let liverScore = (hasIvm ? 35 : 0) + (hasFbz ? 35 : 0) + (hasEgcg ? 25 : 0);
+      if (liverScore > 100) liverScore = 100;
+      const liverLevel = liverScore >= 70 ? 'high' : (liverScore >= 35 ? 'med' : 'low');
+
+      const neuroScore = (hasIvm ? 65 : 0) + (hasIvm && hasFbz ? 20 : 0);
+      const neuroLevel = neuroScore >= 65 ? 'high' : (neuroScore >= 30 ? 'med' : 'low');
+
+      const elecScore = hasBic ? 80 : 10;
+      const elecLevel = elecScore >= 70 ? 'high' : 'low';
+
+      let headlineText = `Đánh giá an toàn phối hợp (${appState.selectedAgents.length} hoạt chất)`;
+      if (hasIvm && hasFbz && hasEgcg && hasBic) {
+        headlineText = `Cảnh báo cao: Xung đột cơ chế & Quá tải đa cơ quan khi dùng đồng thời 4 chất`;
+      } else if (hasIvm && hasEgcg) {
+        headlineText = `Xung đột dược lực: Trà xanh EGCG làm mất tác dụng ROS của Ivermectin`;
+      }
+
+      let cardsHtml = ``;
+      for (let i = 0; i < conflicts.length; i++) {
+        const c = conflicts[i];
+        cardsHtml += `
+          <div class="conflict-card" data-severity="${c.severity}">
+            <div class="conflict-title">${c.title}</div>
+            <p class="conflict-desc">${c.desc}</p>
+          </div>
+        `;
+      }
+
+      output.innerHTML = `
+        <span class="label-caps kicker">Kết quả phân tích tương khắc</span>
+        <h4 class="subhead">${headlineText}</h4>
+        ${cardsHtml}
+        <div class="organ-meters">
+          <div>
+            <div class="meter-label"><span>Gánh nặng Gan (CYP450)</span><span class="mono-figure">${liverScore}%</span></div>
+            <div class="meter-bar"><div class="meter-fill" data-level="${liverLevel}" style="width:${liverScore}%"></div></div>
+          </div>
+          <div>
+            <div class="meter-label"><span>Nguy cơ Thần kinh (BBB/MDR1)</span><span class="mono-figure">${neuroScore}%</span></div>
+            <div class="meter-bar"><div class="meter-fill" data-level="${neuroLevel}" style="width:${neuroScore}%"></div></div>
+          </div>
+          <div>
+            <div class="meter-label"><span>Áp lực Natri &amp; Hạ Kali</span><span class="mono-figure">${elecScore}%</span></div>
+            <div class="meter-bar"><div class="meter-fill" data-level="${elecLevel}" style="width:${elecScore}%"></div></div>
+          </div>
+        </div>
+        <div style="margin-top:var(--space-md); font-size:0.8125rem; color:var(--on-surface-variant);">
+          <strong>Ngưỡng xét nghiệm theo dõi:</strong> ALT/AST &gt;3× ULN (giảm liều), &gt;5× ULN (ngừng thuốc) · ANC &lt;1.500/µL (tạm dừng) · Creatinine &gt;1.5× nền (đánh giá lại) · Xét nghiệm gen MDR1/ABCB1 trước khi dùng Ivermectin liều cao.
+        </div>
+      `;
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.activeStep === 'number' && saved.activeStep >= 1 && saved.activeStep <= TOTAL_STEPS) {
+              appState.activeStep = saved.activeStep;
+            }
+            if (Array.isArray(saved.completedSteps)) {
+              appState.completedSteps = saved.completedSteps;
+            }
+            if (typeof saved.step3Drug === 'string') {
+              appState.step3Drug = saved.step3Drug;
+            }
+            if (typeof saved.analysisTab === 'string') {
+              appState.analysisTab = saved.analysisTab;
+            }
+            if (Array.isArray(saved.selectedAgents)) {
+              appState.selectedAgents = saved.selectedAgents;
+            }
+            if (Array.isArray(saved.checkedDocs)) {
+              appState.checkedDocs = saved.checkedDocs;
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback silently to default state
+      }
+
+      renderWorkflow();
+      renderStep3Drug();
+      renderChecklistSummary();
+      renderAnalysisTab();
+      renderMatrix();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
