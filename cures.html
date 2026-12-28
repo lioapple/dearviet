@@ -893,12 +893,37 @@
   
 
 
+    .boxbtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-pure);
+      color: var(--on-surface);
+      font: 500 11px "Plus Jakarta Sans", sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 0px;
+      cursor: pointer;
+      transition: all 0.35s;
+      text-decoration: none;
+    }
+    .boxbtn:hover {
+      border-color: var(--outline);
+      background: var(--surface-container-low);
+    }
+
   </style>
 </head>
 <body>
   <div class="page-shell">
     <!-- MASTHEAD -->
     <header class="masthead">
+      <div class="masthead-nav" style="margin-bottom:var(--space-md); display:flex; gap:var(--space-sm);">
+        <a href="index.html" class="boxbtn" style="padding:0.5rem 1rem; font-size:0.85rem;">Hộp thư</a>
+        <a href="index.html" class="boxbtn" style="padding:0.5rem 1rem; font-size:0.85rem; opacity:0.6;">Trang chủ</a>
+      </div>
       <div>
         <span class="label-caps kicker">Hồ Sơ Nghiên Cứu Lâm Sàng · AML Sau Ghép Tủy Allo-HCT</span>
         <h1 class="display-title">Trạm Nghiên Cứu Hoạt Chất Hỗ Trợ <em>AML</em> — Hồ Sơ Việt</h1>
