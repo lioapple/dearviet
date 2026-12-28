@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xung đột dược lực · Hồ sơ Việt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #fafaf8;
+      --surface-pure: #ffffff;
+      --surface-container-low: #ece8e1;
+      --surface-container: #e5e0d8;
+      --surface-container-high: #ddd7cd;
+      --on-surface: #111111;
+      --on-surface-variant: #5b5752;
+      --outline: #111111;
+      --outline-variant: #d8d3cb;
+      --primary: #111111;
+      --on-primary: #fafaf8;
+      --primary-container: #ece8e1;
+      --on-primary-container: #111111;
+      --secondary: #7a5c48;
+      --tertiary: #a89c8c;
+      --error: #9a2b22;
+      --on-error: #fafaf8;
+      --positive: #2d5a3c;
+      --warning: #875516;
+      --focus: #111111;
+      --data-1: #111111;
+      --data-2: #7a5c48;
+      --data-3: #948a7d;
+      --data-4: #55657a;
+      --data-context: #cfc9bf;
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --rounded: 0px;
+      --rounded-lg: 0px;
+      --rounded-full: 0px;
+      --rule-ink: 1px solid var(--outline);
+      --rule-ink-heavy: 2px solid var(--outline);
+      --rule-stone: 1px solid var(--outline-variant);
+      --label-tracking: 0.11em;
+      --display-size: clamp(2.15rem, 1.5rem + 2vw, 3.1rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 0.9vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.35vw, 1.35rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.14vw, 1.02rem);
+      --label-size: 0.75rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 400;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-xl) var(--space-3xl);
+    }
+    .page-shell * { min-width: 0; }
+    .label-caps {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .mono-figure {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .lede {
+      font-weight: 300;
+      font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.18rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      margin: var(--space-md) 0 0;
+    }
+    .kicker {
+      color: var(--secondary);
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+    .masthead {
+      border-bottom: var(--rule-stone);
+      padding: var(--space-lg) 0 var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .masthead-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+    }
+    .meta-stat-label {
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .meta-stat-value {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .meta-stat-note {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-lg);
+    }
+    .boxbtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-pure);
+      color: var(--on-surface);
+      font: 500 11px "Plus Jakarta Sans", sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 0px;
+      cursor: pointer;
+      transition: all 0.35s;
+      text-decoration: none;
+    }
+    .boxbtn:hover {
+      border-color: var(--outline);
+      background: var(--surface-container-low);
+    }
+    /* Segmented bar */
+    .segmented-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-stone);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: 0.55rem 1.15rem;
+      background: transparent;
+      border: var(--rule-stone);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover {
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .seg-btn.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .sub-panel {
+      display: none;
+      animation: fadeDrift var(--dur-short) var(--ease-out);
+    }
+    .sub-panel.is-active {
+      display: block;
+    }
+    /* Matrix simulator */
+    .matrix-simulator {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .agent-toggles {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .agent-toggle-btn {
+      width: 100%;
+      min-height: 56px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--rule-stone);
+      background: var(--background);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .agent-toggle-btn:hover {
+      border-color: var(--outline);
+      background-color: var(--surface-container-low);
+    }
+    .agent-toggle-btn.is-selected {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+      border-left: 4px solid var(--primary);
+    }
+    .agent-toggle-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: block;
+    }
+    .agent-toggle-pathway {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+    .agent-status-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      border: var(--rule-stone);
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+    .agent-toggle-btn.is-selected .agent-status-tag {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .preset-link {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      background: transparent;
+      border: var(--rule-stone);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+    .preset-link:hover {
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .matrix-verdict-box {
+      border-top: var(--rule-ink-heavy);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .conflict-card {
+      background: var(--background);
+      border-left: 3px solid var(--error);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .conflict-card[data-severity="warn"] {
+      border-left-color: var(--warning);
+    }
+    .conflict-card[data-severity="ok"] {
+      border-left-color: var(--positive);
+    }
+    .conflict-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .conflict-desc {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .organ-meters {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      margin-bottom: var(--space-xs);
+    }
+    .meter-bar {
+      width: 100%;
+      height: 6px;
+      background-color: var(--outline-variant);
+    }
+    .meter-fill {
+      height: 100%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .meter-fill[data-level="high"] { background-color: var(--error); }
+    .meter-fill[data-level="med"] { background-color: var(--warning); }
+    .meter-fill[data-level="low"] { background-color: var(--positive); }
+    .atelier-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+    table.atelier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+    table.atelier-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      vertical-align: bottom;
+    }
+    table.atelier-table tbody td {
+      padding: 0.75rem var(--space-sm) 0.75rem 0;
+      border-bottom: var(--rule-stone);
+      vertical-align: top;
+      color: var(--on-surface-variant);
+    }
+    table.atelier-table tbody td:first-child {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+    .stone-plate {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+    .clean-list {
+      margin: var(--space-sm) 0 0;
+      padding-left: 1.15rem;
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+    .clean-list li + li { margin-top: 0.45rem; }
+    .clean-list strong { color: var(--on-surface); font-weight: 600; }
+    @keyframes fadeDrift {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 960px) {
+      .masthead, .matrix-simulator { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-shell { padding: var(--space-md) var(--space-md) var(--space-2xl); }
+      .masthead-meta { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    .footline {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-xl);
+      border-top: var(--rule-stone);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* Sub-page navigation */
+    .sub-nav {
+      display: flex;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+      flex-wrap: wrap;
+      border-bottom: var(--rule-stone);
+      padding-bottom: var(--space-md);
+    }
+    .sub-nav a {
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--outline-variant);
+      transition: all 0.3s;
+    }
+    .sub-nav a:hover {
+      border-color: var(--outline);
+      background: var(--surface-container-low);
+    }
+    .sub-nav a.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top right button -->
+    <div style="display:flex; justify-content:flex-end; padding:var(--space-xs) var(--space-xl) 0 0;">
+      <a href="index.html" class="boxbtn" style="padding:0.5rem 1rem; font-size:0.85rem;">Hộp thư</a>
+    </div>
+    <header class="masthead">
+      <div>
+        <span class="label-caps kicker">Hồ Sơ Nghiên Cứu Lâm Sàng · AML Sau Ghép Tủy Allo-HCT</span>
+        <h1 class="display-title">Hồ sơ Việt</h1>
+      </div>
+    </header>
+
+    <!-- Sub-page navigation -->
+    <nav class="sub-nav">
+      <a href="cures.html">Trang chủ Hồ sơ</a>
+      <a href="cures-conflict.html" class="is-active">Xung đột dược lực</a>
+      <a href="cures-pharma.html">Mô hình tác dụng phân tử 5 Hoạt chất</a>
+      <a href="cures-workflow.html">Workflow Y Khoa & Dược Lý 5 Bước</a>
+    </nav>
+
+    <!-- CONTENT: Xung đột dược lực -->
+    <section class="analysis-section" id="analysis-section">
+      <div class="section-header-row">
+        <div>
+          <span class="label-caps kicker">Xung đột dược lực</span>
+          <h2 class="section-headline">Ma Trận <em>Độc Tính</em> &amp; Đối Chiếu Acyclovir</h2>
+        </div>
+      </div>
+
+      <div class="segmented-bar" role="tablist" aria-label="Công cụ phân tích an toàn">
+        <button type="button" class="seg-btn is-active" id="tab-analysis-matrix" onclick="selectAnalysisTab('matrix')">1. Ma trận Cảnh báo Độc tính &amp; Tương khắc 4 Chất</button>
+        <button type="button" class="seg-btn" id="tab-analysis-acyclovir" onclick="selectAnalysisTab('acyclovir')">2. So sánh Acyclovir vs. Ivermectin &amp; Độc tính Thận / Thần kinh</button>
+      </div>
+
+      <!-- Panel 1: Toxicity & Incompatibility Matrix Simulator -->
+      <div class="sub-panel is-active" id="panel-analysis-matrix">
+        <div class="matrix-simulator">
+          <div>
+            <span class="label-caps">Chọn các hoạt chất phối hợp đồng thời</span>
+            <p style="font-size:0.85rem; color:var(--on-surface-variant); margin: var(--space-xs) 0 var(--space-md);">
+              Bấm chọn hoặc bỏ chọn từng hoạt chất để kiểm tra xung đột cơ chế và gánh nặng chuyển hóa gan/thận/điện giải:
+            </p>
+            <div class="preset-row">
+              <button type="button" class="preset-link" onclick="applyMatrixPreset('all4')">Phối hợp 4 chất (Xung đột tối đa)</button>
+              <button type="button" class="preset-link" onclick="applyMatrixPreset('egcg_ivm')">EGCG + Ivermectin</button>
+              <button type="button" class="preset-link" onclick="applyMatrixPreset('egcg_only')">Đơn độc EGCG chuẩn</button>
+            </div>
+            <div class="agent-toggles">
+              <button type="button" class="agent-toggle-btn is-selected" id="toggle-ivermectin" onclick="toggleMatrixAgent('ivermectin')">
+                <span>
+                  <span class="agent-toggle-name">Ivermectin (0.4–1.0 mg/kg)</span>
+                  <span class="agent-toggle-pathway">Tăng ROS ty thể · Gan CYP3A4 · Bơm P-gp/MDR1</span>
+                </span>
+                <span class="agent-status-tag" id="tag-ivermectin">ĐANG CHỌN</span>
+              </button>
+              <button type="button" class="agent-toggle-btn is-selected" id="toggle-fenbendazole" onclick="toggleMatrixAgent('fenbendazole')">
+                <span>
+                  <span class="agent-toggle-name">Fenbendazole (222 mg/ngày)</span>
+                  <span class="agent-toggle-pathway">Ức chế vi ống · Gan CYP1A / CYP2C</span>
+                </span>
+                <span class="agent-status-tag" id="tag-fenbendazole">ĐANG CHỌN</span>
+              </button>
+              <button type="button" class="agent-toggle-btn is-selected" id="toggle-egcg" onclick="toggleMatrixAgent('egcg')">
+                <span>
+                  <span class="agent-toggle-name">Chiết xuất Trà xanh (EGCG)</span>
+                  <span class="agent-toggle-pathway">Chống oxy hóa triệt ROS · Giảm NRF2 · FLT3/DAPK2</span>
+                </span>
+                <span class="agent-status-tag" id="tag-egcg">ĐANG CHỌN</span>
+              </button>
+              <button type="button" class="agent-toggle-btn is-selected" id="toggle-bicanorm" onclick="toggleMatrixAgent('bicanorm')">
+                <span>
+                  <span class="agent-toggle-name">Bicanorm (Sodium Bicarbonate)</span>
+                  <span class="agent-toggle-pathway">Đệm pH 7.4 · Tải lượng Natri · Thải trừ thận</span>
+                </span>
+                <span class="agent-status-tag" id="tag-bicanorm">ĐANG CHỌN</span>
+              </button>
+            </div>
+          </div>
+          <div class="matrix-verdict-box" id="matrix-verdict-output">
+            <!-- Dynamically updated by renderMatrix() -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Acyclovir vs Ivermectin Comparison -->
+      <div class="sub-panel" id="panel-analysis-acyclovir">
+        <div class="step-layout-2col">
+          <div>
+            <span class="label-caps kicker">Bảng đối chiếu dược lý</span>
+            <h3 class="subhead">Acyclovir vs. Ivermectin trong Bối cảnh Hậu Ghép Tủy AML</h3>
+            <div class="atelier-table-wrap">
+              <table class="atelier-table">
+                <thead>
+                  <tr>
+                    <th>Tiêu chí đối chiếu</th>
+                    <th>Acyclovir (Kháng virus chuẩn)</th>
+                    <th>Ivermectin (Tái sử dụng AML)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Nhóm &amp; Chỉ định chính</td>
+                    <td>Tương tự nucleoside kháng virus (HSV/VZV); dự phòng chuẩn sau ghép allo-HCT.</td>
+                    <td>Thuốc trị ký sinh trùng nhóm avermectin; đang ở mức tiền lâm sàng / ca đơn lẻ với AML.</td>
+                  </tr>
+                  <tr>
+                    <td>Cơ chế phân tử</td>
+                    <td>Ức chế chọn lọc enzyme DNA polymerase của virus sau khi được phosphoryl hóa.</td>
+                    <td>Mở kênh Cl⁻ màng → tăng phân cực → rò rỉ Phức hợp I ty thể → bùng nổ ROS → caspase-9/3.</td>
+                  </tr>
+                  <tr>
+                    <td>Đường chuyển hóa &amp; Thải trừ</td>
+                    <td>Thải trừ chủ yếu nguyên dạng qua <strong>thận</strong> (lọc cầu thận và bài tiết ống thận).</td>
+                    <td>Chuyển hóa chủ yếu tại <strong>gan (CYP3A4)</strong>; đào thải qua phân dưới kiểm soát P-gp.</td>
+                  </tr>
+                  <tr>
+                    <td>Độc tính cơ quan trọng yếu</td>
+                    <td><strong>Thận (AKI kết tinh ống thận)</strong> &amp; <strong>Thần kinh (tích tụ CMMG)</strong> khi suy thận.</td>
+                    <td><strong>Thần kinh trung ương</strong> (vượt BBB nếu khiếm khuyết MDR1) &amp; <strong>Gan</strong> (tăng ALT/AST).</td>
+                  </tr>
+                  <tr>
+                    <td>Yêu cầu phòng ngừa</td>
+                    <td>Bù dịch/uống nhiều nước, truyền IV chậm, chỉnh liều theo eGFR/Creatinine.</td>
+                    <td>Xét nghiệm gen MDR1/ABCB1, theo dõi ALT/AST, tránh thuốc ức chế CYP3A4/P-gp.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="stone-plate">
+            <span class="label-caps kicker">Phân tích chuyên sâu độc tính Acyclovir</span>
+            <h4 class="subhead">Cơ chế Tổn thương Thận (AKI) &amp; Thần kinh (CMMG)</h4>
+            <ul class="clean-list">
+              <li><strong>Tắc nghẽn ống thận do tinh thể hình kim:</strong> Acyclovir ít tan trong nước tiểu; khi nồng độ ống thận vượt ngưỡng hòa tan (tiêm tĩnh mạch nhanh, liều cao, mất nước), thuốc kết tủa thành <strong>tinh thể hình kim</strong> gây tắc ống thận và suy thận cấp (AKI).</li>
+              <li><strong>Hội chứng Thần kinh do chất chuyển hóa CMMG:</strong> Khi chức năng thận suy giảm, chất chuyển hóa chính <strong>CMMG</strong> (9-carboxymethoxymethylguanine) không được đào thải kịp sẽ tích tụ trong huyết tương và dịch não tủy, gây lú lẫn, ảo giác, mất thăng bằng (ataxia), rung giật cơ, co giật hoặc hôn mê.</li>
+              <li><strong>Tác dụng phụ thường gặp:</strong> Buồn nôn, tiêu chảy, đau đầu, nổi phát ban, và viêm tĩnh mạch tại vị trí tiêm truyền IV.</li>
+              <li><strong>Điểm lưu ý lâm sàng:</strong> Nếu bệnh nhân dùng đồng thời nhiều thuốc có nguy cơ thần kinh hoặc mất nước, cần tách bạch nguyên nhân bằng chỉ số Creatinine/BUN và nồng độ điện giải ngay lập tức.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footline">
+      Quy trình đánh giá tương tác 5 bước từ xác minh giải phẫu bệnh tủy xương đến cơ chế phân tử của thuốc tái sử dụng, chiết xuất trà xanh EGCG, đối chiếu độc tính chéo và chăm sóc tâm lý.
+    </div>
+  </div>
+
+<api-shim></api-shim>
+  <script>
+    const appState = {
+      activeStep: 1,
+      completedSteps: [],
+      step3Drug: 'ivermectin',
+      analysisTab: 'matrix',
+      selectedAgents: ['ivermectin', 'egcg'],
+      checkedDocs: []
+    };
+
+    const TOTAL_STEPS = 5;
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState({
+          activeStep: appState.activeStep,
+          completedSteps: appState.completedSteps,
+          step3Drug: appState.step3Drug,
+          analysisTab: appState.analysisTab,
+          selectedAgents: appState.selectedAgents,
+          checkedDocs: appState.checkedDocs
+        });
+      }
+    }
+
+    function selectAnalysisTab(tabKey) {
+      appState.analysisTab = tabKey;
+      renderAnalysisTab();
+      persistState();
+    }
+
+    function renderAnalysisTab() {
+      const tabMatrix = document.getElementById('tab-analysis-matrix');
+      const tabAcy = document.getElementById('tab-analysis-acyclovir');
+      const panelMatrix = document.getElementById('panel-analysis-matrix');
+      const panelAcy = document.getElementById('panel-analysis-acyclovir');
+
+      const isMatrix = appState.analysisTab === 'matrix';
+      if (tabMatrix) tabMatrix.classList.toggle('is-active', isMatrix);
+      if (tabAcy) tabAcy.classList.toggle('is-active', !isMatrix);
+      if (panelMatrix) panelMatrix.classList.toggle('is-active', isMatrix);
+      if (panelAcy) panelAcy.classList.toggle('is-active', !isMatrix);
+    }
+
+    function toggleMatrixAgent(agentKey) {
+      const idx = appState.selectedAgents.indexOf(agentKey);
+      if (idx === -1) {
+        appState.selectedAgents.push(agentKey);
+      } else {
+        appState.selectedAgents.splice(idx, 1);
+      }
+      renderMatrix();
+      persistState();
+    }
+
+    function applyMatrixPreset(presetKey) {
+      if (presetKey === 'all4') {
+        appState.selectedAgents = ['ivermectin', 'fenbendazole', 'egcg', 'bicanorm'];
+      } else if (presetKey === 'egcg_ivm') {
+        appState.selectedAgents = ['ivermectin', 'egcg'];
+      } else if (presetKey === 'egcg_only') {
+        appState.selectedAgents = ['egcg'];
+      }
+      renderMatrix();
+      persistState();
+    }
+
+    function renderMatrix() {
+      const agents = ['ivermectin', 'fenbendazole', 'egcg', 'bicanorm'];
+      const hasIvm = appState.selectedAgents.indexOf('ivermectin') !== -1;
+      const hasFbz = appState.selectedAgents.indexOf('fenbendazole') !== -1;
+      const hasEgcg = appState.selectedAgents.indexOf('egcg') !== -1;
+      const hasBic = appState.selectedAgents.indexOf('bicanorm') !== -1;
+
+      for (let i = 0; i < agents.length; i++) {
+        const key = agents[i];
+        const btn = document.getElementById(`toggle-${key}`);
+        const tag = document.getElementById(`tag-${key}`);
+        const selected = appState.selectedAgents.indexOf(key) !== -1;
+        if (btn) btn.classList.toggle('is-selected', selected);
+        if (tag) tag.textContent = selected ? `ĐANG CHỌN` : `CHƯA CHỌN`;
+      }
+
+      const output = document.getElementById('matrix-verdict-output');
+      if (!output) return;
+
+      if (appState.selectedAgents.length === 0) {
+        output.innerHTML = `
+          <span class="label-caps kicker">Chưa chọn hoạt chất</span>
+          <h4 class="subhead">Vui lòng chọn ít nhất một hoạt chất ở cột bên trái</h4>
+          <p style="font-size:0.875rem;color:var(--on-surface-variant);margin-top:var(--space-sm);">
+            Hệ thống sẽ tính toán xung đột cơ chế phân tử (ROS vs. Chống oxy hóa), gánh nặng chuyển hóa gan CYP450, áp lực thận/điện giải và ngưỡng theo dõi xét nghiệm.
+          </p>
+        `;
+        return;
+      }
+
+      const conflicts = [];
+      if (hasIvm && hasEgcg) {
+        conflicts.push({
+          severity: 'high',
+          title: `Xung đột cơ chế trực tiếp: EGCG triệt tiêu gốc tự do ROS của Ivermectin`,
+          desc: `Ivermectin tiêu diệt tế bào blast AML bằng cách gây rò rỉ Phức hợp I ty thể để tạo bùng nổ gốc tự do ROS và kích hoạt caspase-9/3. Ngược lại, Trà xanh (EGCG) là chất chống oxy hóa mạnh (giảm ROS, điều hòa NRF2), trực tiếp đối kháng và làm vô hiệu hóa cơ chế apoptosis dựa trên ROS của Ivermectin.`
+        });
+      }
+      if (hasIvm && hasFbz) {
+        conflicts.push({
+          severity: hasEgcg ? 'high' : 'warn',
+          title: `Độc tính gan cộng dồn: Quá tải hệ chuyển hóa CYP3A4 + CYP1A/2C`,
+          desc: `Dùng đồng thời Ivermectin (CYP3A4) và Fenbendazole (CYP1A/2C)${hasEgcg ? ' kèm EGCG liều cao' : ''} tạo áp lực chuyển hóa dồn nén lên tế bào gan, làm tăng nguy cơ tăng men gan ALT/AST nghiêm trọng hoặc hoại tử gan (DILI).`
+        });
+      } else if (hasEgcg && hasFbz) {
+        conflicts.push({
+          severity: 'warn',
+          title: `Áp lực chuyển hóa gan kép: Fenbendazole + EGCG liều cao`,
+          desc: `Polyphenol trà xanh liều cao có thể gây stress tế bào gan khi phối hợp cùng benzimidazole (Fenbendazole). Cần theo dõi ALT/AST định kỳ.`
+        });
+      }
+      if (hasBic) {
+        conflicts.push({
+          severity: 'warn',
+          title: `Quá tải Natri & Nguy cơ hạ Kali máu từ Bicanorm (Sodium Bicarbonate)`,
+          desc: `Liều đệm kiềm mô phỏng (~16.3 g/ngày) đưa vào lượng Natri lớn, gây nguy cơ kiềm chuyển hóa, hạ Kali máu (hypokalemia), tăng Natri máu, giữ nước/tăng huyết áp và kích ứng đường tiêu hóa.`
+        });
+      }
+      if (conflicts.length === 0) {
+        conflicts.push({
+          severity: 'ok',
+          title: `Không phát hiện xung đột cơ chế đa chất trong lựa chọn đơn lẻ`,
+          desc: `Khi đánh giá riêng lẻ, hoạt chất vẫn cần tuân thủ bảng theo dõi định kỳ đặc thù (men gan ALT/AST, điện giải BMP, công thức máu CBC hoặc xét nghiệm gen MDR1 đối với Ivermectin).`
+        });
+      }
+
+      let liverScore = (hasIvm ? 35 : 0) + (hasFbz ? 35 : 0) + (hasEgcg ? 25 : 0);
+      if (liverScore > 100) liverScore = 100;
+      const liverLevel = liverScore >= 70 ? 'high' : (liverScore >= 35 ? 'med' : 'low');
+
+      const neuroScore = (hasIvm ? 65 : 0) + (hasIvm && hasFbz ? 20 : 0);
+      const neuroLevel = neuroScore >= 65 ? 'high' : (neuroScore >= 30 ? 'med' : 'low');
+
+      const elecScore = hasBic ? 80 : 10;
+      const elecLevel = elecScore >= 70 ? 'high' : 'low';
+
+      let headlineText = `Đánh giá an toàn phối hợp (${appState.selectedAgents.length} hoạt chất)`;
+      if (hasIvm && hasFbz && hasEgcg && hasBic) {
+        headlineText = `Cảnh báo cao: Xung đột cơ chế & Quá tải đa cơ quan khi dùng đồng thời 4 chất`;
+      } else if (hasIvm && hasEgcg) {
+        headlineText = `Xung đột dược lực: Trà xanh EGCG làm mất tác dụng ROS của Ivermectin`;
+      }
+
+      let cardsHtml = ``;
+      for (let i = 0; i < conflicts.length; i++) {
+        const c = conflicts[i];
+        cardsHtml += `
+          <div class="conflict-card" data-severity="${c.severity}">
+            <div class="conflict-title">${c.title}</div>
+            <p class="conflict-desc">${c.desc}</p>
+          </div>
+        `;
+      }
+
+      output.innerHTML = `
+        <span class="label-caps kicker">Kết quả phân tích tương khắc</span>
+        <h4 class="subhead">${headlineText}</h4>
+        ${cardsHtml}
+        <div class="organ-meters">
+          <div>
+            <div class="meter-label"><span>Gánh nặng Gan (CYP450)</span><span class="mono-figure">${liverScore}%</span></div>
+            <div class="meter-bar"><div class="meter-fill" data-level="${liverLevel}" style="width:${liverScore}%"></div></div>
+          </div>
+          <div>
+            <div class="meter-label"><span>Nguy cơ Thần kinh (BBB/MDR1)</span><span class="mono-figure">${neuroScore}%</span></div>
+            <div class="meter-bar"><div class="meter-fill" data-level="${neuroLevel}" style="width:${neuroScore}%"></div></div>
+          </div>
+          <div>
+            <div class="meter-label"><span>Áp lực Natri &amp; Hạ Kali</span><span class="mono-figure">${elecScore}%</span></div>
+            <div class="meter-bar"><div class="meter-fill" data-level="${elecLevel}" style="width:${elecScore}%"></div></div>
+          </div>
+        </div>
+        <div style="margin-top:var(--space-md); font-size:0.8125rem; color:var(--on-surface-variant);">
+          <strong>Ngưỡng xét nghiệm theo dõi:</strong> ALT/AST &gt;3× ULN (giảm liều), &gt;5× ULN (ngừng thuốc) · ANC &lt;1.500/µL (tạm dừng) · Creatinine &gt;1.5× nền (đánh giá lại) · Xét nghiệm gen MDR1/ABCB1 trước khi dùng Ivermectin liều cao.
+        </div>
+      `;
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.activeStep === 'number' && saved.activeStep >= 1 && saved.activeStep <= TOTAL_STEPS) {
+              appState.activeStep = saved.activeStep;
+            }
+            if (Array.isArray(saved.completedSteps)) {
+              appState.completedSteps = saved.completedSteps;
+            }
+            if (typeof saved.step3Drug === 'string') {
+              appState.step3Drug = saved.step3Drug;
+            }
+            if (typeof saved.analysisTab === 'string') {
+              appState.analysisTab = saved.analysisTab;
+            }
+            if (Array.isArray(saved.selectedAgents)) {
+              appState.selectedAgents = saved.selectedAgents;
+            }
+            if (Array.isArray(saved.checkedDocs)) {
+              appState.checkedDocs = saved.checkedDocs;
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback silently to default state
+      }
+
+      renderAnalysisTab();
+      renderMatrix();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

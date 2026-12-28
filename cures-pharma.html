@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mô hình tác dụng phân tử 5 Hoạt chất · Hồ sơ Việt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #fafaf8;
+      --surface-pure: #ffffff;
+      --surface-container-low: #ece8e1;
+      --surface-container: #e5e0d8;
+      --surface-container-high: #ddd7cd;
+      --on-surface: #111111;
+      --on-surface-variant: #5b5752;
+      --outline: #111111;
+      --outline-variant: #d8d3cb;
+      --primary: #111111;
+      --on-primary: #fafaf8;
+      --primary-container: #ece8e1;
+      --on-primary-container: #111111;
+      --secondary: #7a5c48;
+      --tertiary: #a89c8c;
+      --error: #9a2b22;
+      --on-error: #fafaf8;
+      --positive: #2d5a3c;
+      --warning: #875516;
+      --focus: #111111;
+      --data-1: #111111;
+      --data-2: #7a5c48;
+      --data-3: #948a7d;
+      --data-4: #55657a;
+      --data-context: #cfc9bf;
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --rounded: 0px;
+      --rounded-lg: 0px;
+      --rounded-full: 0px;
+      --rule-ink: 1px solid var(--outline);
+      --rule-ink-heavy: 2px solid var(--outline);
+      --rule-stone: 1px solid var(--outline-variant);
+      --label-tracking: 0.11em;
+      --display-size: clamp(2.15rem, 1.5rem + 2vw, 3.1rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 0.9vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.35vw, 1.35rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.14vw, 1.02rem);
+      --label-size: 0.75rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 400;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-xl) var(--space-3xl);
+    }
+    .page-shell * { min-width: 0; }
+    .label-caps {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .mono-figure {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .lede {
+      font-weight: 300;
+      font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.18rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      margin: var(--space-md) 0 0;
+    }
+    .kicker {
+      color: var(--secondary);
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+    .masthead {
+      border-bottom: var(--rule-stone);
+      padding: var(--space-lg) 0 var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .masthead-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+    }
+    .meta-stat-label {
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .meta-stat-value {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .meta-stat-note {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-lg);
+    }
+    .boxbtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-pure);
+      color: var(--on-surface);
+      font: 500 11px "Plus Jakarta Sans", sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 0px;
+      cursor: pointer;
+      transition: all 0.35s;
+      text-decoration: none;
+    }
+    .boxbtn:hover {
+      border-color: var(--outline);
+      background: var(--surface-container-low);
+    }
+    /* Pharmacology section */
+    .pharmacology-section {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-xl);
+      border-top: var(--rule-ink);
+    }
+    .pharma-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .pharma-card {
+      border: var(--rule-stone);
+      padding: var(--space-lg);
+      background: var(--surface-pure);
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .pharma-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .pharma-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-sm);
+    }
+    .pharma-card .subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      margin: 0 0 var(--space-md) 0;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .pharma-card ul {
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+    }
+    .pharma-card li {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-stone);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+    .pharma-card li:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .pharma-card li strong {
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+    .pharma-note {
+      margin-top: var(--space-lg);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      border-top: var(--rule-stone);
+      padding-top: var(--space-md);
+    }
+    /* Collapsible pharmacology cards */
+    .pharma-card.collapsed .pharma-detail {
+      display: none;
+    }
+    .pharma-card .pharma-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .pharma-card .pharma-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+    .pharma-card .pharma-toggle .chevron {
+      transition: transform 0.2s;
+    }
+    .pharma-card.collapsed .pharma-toggle .chevron {
+      transform: rotate(-90deg);
+    }
+    .pharma-detail {
+      border-top: var(--rule-stone);
+      padding-top: var(--space-md);
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Sub-page navigation */
+    .sub-nav {
+      display: flex;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+      flex-wrap: wrap;
+      border-bottom: var(--rule-stone);
+      padding-bottom: var(--space-md);
+    }
+    .sub-nav a {
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--outline-variant);
+      transition: all 0.3s;
+    }
+    .sub-nav a:hover {
+      border-color: var(--outline);
+      background: var(--surface-container-low);
+    }
+    .sub-nav a.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .footline {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-xl);
+      border-top: var(--rule-stone);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    @media (max-width: 960px) {
+      .masthead, .pharma-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-shell { padding: var(--space-md) var(--space-md) var(--space-2xl); }
+      .masthead-meta { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top right button -->
+    <div style="display:flex; justify-content:flex-end; padding:var(--space-xs) var(--space-xl) 0 0;">
+      <a href="index.html" class="boxbtn" style="padding:0.5rem 1rem; font-size:0.85rem;">Hộp thư</a>
+    </div>
+    <header class="masthead">
+      <div>
+        <span class="label-caps kicker">Hồ Sơ Nghiên Cứu Lâm Sàng · AML Sau Ghép Tủy Allo-HCT</span>
+        <h1 class="display-title">Hồ sơ Việt</h1>
+      </div>
+    </header>
+
+    <!-- Sub-page navigation -->
+    <nav class="sub-nav">
+      <a href="cures.html">Trang chủ Hồ sơ</a>
+      <a href="cures-conflict.html">Xung đột dược lực</a>
+      <a href="cures-pharma.html" class="is-active">Mô hình tác dụng phân tử 5 Hoạt chất</a>
+      <a href="cures-workflow.html">Workflow Y Khoa & Dược Lý 5 Bước</a>
+    </nav>
+
+    <!-- CONTENT: Mô hình tác dụng phân tử 5 Hoạt chất -->
+    <section class="pharmacology-section" id="pharmacology-section">
+      <div class="section-header-row">
+        <div>
+          <span class="label-caps kicker">Cơ chế dược lý tiêu diệt tế bào ung thư &amp; Bảo vệ cơ thể</span>
+          <h2 class="section-headline">Mô hình tác dụng phân tử <em>5 Hoạt chất</em></h2>
+        </div>
+      </div>
+      <p style="font-size:0.85rem; color:var(--on-surface-variant); max-width:60ch; margin-bottom:var(--space-lg);">
+        Các cơ chế phân tử cơ bản của từng hoạt chất dựa trên tài liệu nghiên cứu đã thu thập. Thông tin này dùng để hỗ trợ thảo luận với bác sĩ ung thư, không phải chỉ định điều trị.
+      </p>
+      <div class="pharma-grid">
+        <!-- Ivermectin -->
+        <div class="pharma-card collapsed" onclick="togglePharma(this)">
+  <div class="pharma-header">
+    <h3>Ivermectin</h3>
+    <p class="subtitle">Thuốc tái sử dụng diệt tế bào AML qua ion &amp; Ty thể</p>
+    <span class="pharma-toggle"><span class="chevron">▸</span> Xem chi tiết cơ chế</span>
+  </div>
+  <div class="pharma-detail">
+    <ul>
+            <li><strong>Mở kênh ion Cl⁻ &amp; Tăng phân cực màng:</strong> Ivermectin gắn và kích hoạt mở các kênh ion Chloride trên màng tế bào bạch cầu cấp (AML), khiến dòng ion Cl⁻ tràn tích tụ vào nội bào và gây tăng phân cực màng tế bào.</li>
+            <li><strong>Gây rối loạn Ty thể &amp; Bùng nổ gốc tự do (ROS):</strong> Sự biến đổi điện thế màng làm gián đoạn chuỗi hô hấp ty thể (ức chế Phức hợp I), dẫn đến hiện tượng rò rỉ và bùng nổ các gốc tự do oxy hóa (ROS) nội bào cực mạnh.</li>
+            <li><strong>Ép tế bào ung thư tự sát (Apoptosis) qua Caspase:</strong> Nồng độ ROS tăng vọt làm sụp đổ màng ty thể, giải phóng Cytochrome c vào dịch tế bào, từ đó kích hoạt chuỗi enzyme Caspase-9 và Caspase-3 ép tế bào AML tự phân hủy hoàn toàn.</li>
+            <li><strong>Ức chế con đường sinh tồn WNT/β-catenin &amp; Tế bào gốc ung thư:</strong> Thuốc làm giảm nồng độ protein β-catenin và Cyclin D1, ngắt tín hiệu nhân đôi gen và làm suy giảm khả năng tự làm mới của các tế bào gốc ung thư (CSCs).</li>
+          </ul>
+  </div>
+</div>
+        <!-- Fenbendazole -->
+        <div class="pharma-card collapsed" onclick="togglePharma(this)">
+  <div class="pharma-header">
+    <h3>Fenbendazole</h3>
+    <p class="subtitle">Thuốc tái sử dụng gây bỏ đói và ngưng phân bào</p>
+    <span class="pharma-toggle"><span class="chevron">▸</span> Xem chi tiết cơ chế</span>
+  </div>
+  <div class="pharma-detail">
+    <ul>
+            <li><strong>Phá hủy bộ khung vi ống (β-tubulin) &amp; Chặn phân bào:</strong> Fenbendazole gắn đặc hiệu vào protein β-tubulin, ức chế quá trình trùng hợp vi ống (bộ khung giúp tế bào di chuyển và di phân), làm tế bào ung thư bị ngưng trệ ở pha phân bào G2/M và không thể nhân đôi.</li>
+            <li><strong>Cắt đứt nguồn cấp đường Glucose (Hiệu ứng Warburg):</strong> Thuốc giảm số lượng kênh vận chuyển GLUT1 và ức chế enzyme Hexokinase 2 (HK2), trực tiếp bỏ đói nguồn năng lượng glucose mà tế bào ung thư tiêu thụ.</li>
+            <li><strong>Tái hoạt gen đè nén khối u p53 &amp; Vượt bơm kháng thuốc P-gp:</strong> Fenbendazole thúc đẩy sự tái hoạt động của gen đè nén khối u p53. Đặc biệt, thuốc không bị đẩy ra ngoài bởi bơm P-glycoprotein (P-gp/MDR1), giúp giữ nguyên độc tính tiêu diệt trên các dòng tế bào đã kháng nhiều loại hóa chất.</li>
+          </ul>
+  </div>
+</div>
+        <!-- Bicanorm / Sodium Bicarbonate -->
+        <div class="pharma-card collapsed" onclick="togglePharma(this)">
+  <div class="pharma-header">
+    <h3>Bicanorm / Sodium Bicarbonate</h3>
+    <p class="subtitle">Liệu pháp kiềm hóa vi môi trường</p>
+    <span class="pharma-toggle"><span class="chevron">▸</span> Xem chi tiết cơ chế</span>
+  </div>
+  <div class="pharma-detail">
+    <ul>
+            <li><strong>Trung hòa axit Lactic tại tủy xương:</strong> Tế bào AML tiết ra lượng lớn axit lactic làm môi trường tủy xương bị axit hóa trầm trọng (pH &lt; 6.5), vô hiệu hóa tế bào miễn dịch. Bicanorm (viên bao tan trong ruột) giải phóng ion HCO₃⁻ để trung hòa axit và đưa pH vi môi trường về mức sinh lý.</li>
+            <li><strong>Khôi phục sức mạnh tế bào T CD8+ và tế bào NK (Grafted-versus-Leukemia):</strong> Khi môi trường hết axit, tế bào T và tế bào NK phục hồi các chỉ số chuyển hóa (ECAR/OCR), tiếp tục nhân đôi và khôi phục khả năng săn tìm, tiêu diệt các tế bào bạch cầu ác tính.</li>
+            <li><strong>Vô hiệu hóa enzyme tiêu đạm &amp; Ngăn di căn u đặc:</strong> Việc kiềm hóa giúp ức chế các enzyme proteolytic (như Cathepsin B, MMPs), ngăn cản khối u phá hủy màng nền tế bào để xâm lấn mô xung quanh.</li>
+          </ul>
+  </div>
+</div>
+        <!-- EGCG -->
+        <div class="pharma-card collapsed" onclick="togglePharma(this)">
+  <div class="pharma-header">
+    <h3>Chiết xuất Trà xanh (EGCG)</h3>
+    <p class="subtitle">Epigallocatechin-3-gallate</p>
+    <span class="pharma-toggle"><span class="chevron">▸</span> Xem chi tiết cơ chế</span>
+  </div>
+  <div class="pharma-detail">
+    <ul>
+            <li><strong>Khóa gen đột biến nguy cơ cao FLT3-ITD:</strong> EGCG can thiệp vào protein Hsp90, làm phá vỡ sự liên kết giữa Hsp90 với protein đột biến FLT3-ITD, dẫn đến phân hủy thụ thể đột biến FLT3 và dắt tắt hoàn toàn các con đường tín hiệu sinh tồn hạ nguồn (MAPK, AKT, STAT5) trong tế bào AML.</li>
+            <li><strong>Kích hoạt Apoptosis qua thụ thể 67LR &amp; Enzyme DAPK2:</strong> EGCG gắn trực tiếp vào thụ thể 67 kDa laminin (67LR) trên bề mặt tế bào blast AML, kích hoạt enzyme DAPK2 (Death-Associated Protein Kinase 2) để phát tín hiệu ép tế bào bệnh lý đi vào chu trình tự sát.</li>
+            <li><strong>Biệt hóa tế bào non &amp; Đảo ngược tính kháng hóa trị:</strong> EGCG nhắm đích enzyme PIN1 để phân hủy các oncoprotein bệnh lý (PML-RARα, c-MYC, NF-κB), thúc đẩy tế bào blast non trưởng thành thành bạch cầu trung tính lành tính; đồng thời khi kết hợp nano với Daunorubicin giúp đảo ngược tính kháng đa thuốc (chemoresistance).</li>
+          </ul>
+  </div>
+</div>
+        <!-- Acyclovir -->
+        <div class="pharma-card collapsed" onclick="togglePharma(this)">
+  <div class="pharma-header">
+    <h3>Acyclovir</h3>
+    <p class="subtitle">Tham chiếu Dược lý Kháng Virus Tiêu chuẩn</p>
+    <span class="pharma-toggle"><span class="chevron">▸</span> Xem chi tiết cơ chế</span>
+  </div>
+  <div class="pharma-detail">
+    <ul>
+            <li><strong>Kích hoạt chọn lọc qua Enzyme Virus:</strong> Acyclovir là tiền chất (prodrug), chỉ được kích hoạt thành dạng có hoạt tính (Acyclovir Triphosphate) nhờ enzyme Thymidine Kinase (TK) riêng biệt của virus.</li>
+            <li><strong>Ức chế DNA Polymerase &amp; Kết thúc chuỗi:</strong> Acyclovir Triphosphate cạnh tranh với dGTP để gắn vào enzyme DNA Polymerase của virus, trực tiếp chèn vào chuỗi DNA đang tổng hợp và gây kết thúc chuỗi DNA đảo ngược không thể phục hồi, làm sụp đổ hoàn toàn quá trình nhân bản virus mà ít gây độc cho tế bào lành.</li>
+          </ul>
+  </div>
+</div>
+      </div>
+      <p class="pharma-note">
+        <strong>Lưu ý:</strong> Các cơ chế trên được tổng hợp từ các nguồn nghiên cứu đã thu thập trong hồ sơ. Đây là thông tin tham khảo về dược lý phân tử, không phải khuyên dùng thuốc hay thay thế liệu trình điều trị chuẩn của bác sĩ ung thư.
+      </p>
+    </section>
+
+    <div class="footline">
+      Quy trình đánh giá tương tác 5 bước từ xác minh giải phẫu bệnh tủy xương đến cơ chế phân tử của thuốc tái sử dụng, chiết xuất trà xanh EGCG, đối chiếu độc tính chéo và chăm sóc tâm lý.
+    </div>
+  </div>
+
+<api-shim></api-shim>
+  <script>
+    function togglePharma(card) {
+      card.classList.toggle('collapsed');
+      const chevron = card.querySelector('.chevron');
+      if (chevron) {
+        chevron.textContent = card.classList.contains('collapsed') ? '▸' : '▾';
+      }
+    }
+  </script>
+</body>
+</html>
