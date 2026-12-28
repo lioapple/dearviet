@@ -306,8 +306,6 @@ function playSong(url,title){bgmStop();var yt=ytEmbed(url);if(yt){$("currentPlay
 function deleteSong(id){if(!confirm('Xoá bài này khỏi album?'))return;SBP.from('songs').delete().eq('id',id).then(function(r){if(r.error){alert(r.error.message);return}loadSongs()})}
 function addSong(){var url=$("songUrl").value.trim(),title=$("songTitle").value.trim();if(!url||!title){$("songMsg").textContent='Nhập đủ link và tên bài hát';return}SBP.from('songs').insert({url:url,title:title,added_by:'viet'}).then(function(r){if(r.error){$("songMsg").textContent=r.error.message;return}$("songUrl").value='';$("songTitle").value='';$("songMsg").textContent='Đã thêm bài';loadSongs()})}
 
-});
-
 </script>
 
 <footer style="padding:24px clamp(14px,4vw,40px);border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:13px;letter-spacing:.04em;">
