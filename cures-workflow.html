@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workflow Y Khoa & Dược Lý 5 Bước · Trạm Nghiên Cứu Hoạt Chất Hỗ Trợ AML</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #fafaf8;
+      --surface-pure: #ffffff;
+      --surface-container-low: #ece8e1;
+      --surface-container: #e5e0d8;
+      --surface-container-high: #ddd7cd;
+      --on-surface: #111111;
+      --on-surface-variant: #5b5752;
+      --outline: #111111;
+      --outline-variant: #d8d3cb;
+      --primary: #111111;
+      --on-primary: #fafaf8;
+      --primary-container: #ece8e1;
+      --on-primary-container: #111111;
+      --secondary: #7a5c48;
+      --tertiary: #a89c8c;
+      --error: #9a2b22;
+      --on-error: #fafaf8;
+      --positive: #2d5a3c;
+      --warning: #875516;
+      --focus: #111111;
+      --data-1: #111111;
+      --data-2: #7a5c48;
+      --data-3: #948a7d;
+      --data-4: #55657a;
+      --data-context: #cfc9bf;
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --rounded: 0px;
+      --rounded-lg: 0px;
+      --rounded-full: 0px;
+      --rule-ink: 1px solid var(--outline);
+      --rule-ink-heavy: 2px solid var(--outline);
+      --rule-stone: 1px solid var(--outline-variant);
+      --label-tracking: 0.11em;
+      --display-size: clamp(2.15rem, 1.5rem + 2vw, 3.1rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 0.9vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.35vw, 1.35rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.14vw, 1.02rem);
+      --label-size: 0.75rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 400;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .page-shell { max-width: 1180px; margin: 0 auto; padding: var(--space-xl) var(--space-xl) var(--space-3xl); }
+    .page-shell * { min-width: 0; }
+    .label-caps {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .mono-figure {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .lede {
+      font-weight: 300;
+      font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.18rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      margin: var(--space-md) 0 0;
+    }
+    .kicker { color: var(--secondary); margin-bottom: var(--space-sm); display: block; }
+    .masthead {
+      border-bottom: var(--rule-stone);
+      padding: var(--space-lg) 0 var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .masthead-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+    }
+    .meta-stat-label { display: block; margin-bottom: var(--space-xs); }
+    .meta-stat-value {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .meta-stat-note { font-size: 0.8125rem; color: var(--secondary); margin-top: var(--space-xs); }
+    .rule-ink { border-top: var(--rule-ink); margin: var(--space-xl) 0; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border: var(--rule-ink);
+      background: transparent;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background-color: var(--surface-container-low); }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background-color: var(--on-surface-variant); }
+    .workflow-section {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-xl);
+      border-top: var(--rule-ink);
+    }
+    .stepper-rail {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      background: var(--background);
+    }
+    .step-tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      min-height: 88px;
+      background: transparent;
+      border: none;
+      border-right: var(--rule-stone);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .step-tab:last-child { border-right: none; }
+    .step-tab:hover { background-color: var(--surface-container-low); color: var(--on-surface); }
+    .step-tab.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .step-tab-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+    }
+    .step-title {
+      font-family: var(--font-headline);
+      font-size: 1.1rem;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+    .step-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+    .step-panel {
+      display: none;
+      padding: var(--space-lg) 0;
+      border-top: var(--rule-stone);
+      animation: fadeDrift var(--dur-short) var(--ease-out);
+    }
+    .step-panel.is-active { display: block; }
+    .step-panel h3 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    @media (max-width: 760px) {
+      .step-grid { grid-template-columns: 1fr; }
+      .masthead { grid-template-columns: 1fr; }
+    }
+    .card {
+      border: var(--rule-stone);
+      background: var(--surface-pure);
+      padding: var(--space-lg);
+    }
+    .card h4 {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+    .agent-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .agent-chip {
+      border: var(--rule-stone);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <div>
+        <span class="label-caps kicker">Workflow Y Khoa &amp; Dược Lý</span>
+        <h1 class="display-title">5 Bước Điều Trị Hỗ Trợ AML</h1>
+        <p class="lede">Quy trình lâm sàng từ đánh giá bệnh nhân, chọn hoạt chất, theo dõi phản ứng đến điều chỉnh liều lượng — áp dụng cho nhóm 5 hoạt chất: Ivermectin, Fenbendazole, Bicanorm, EGCG, Acyclovir.</p>
+      </div>
+      <div class="masthead-meta">
+        <div>
+          <span class="meta-stat-label">Số bước</span>
+          <span class="meta-stat-value">5</span>
+          <span class="meta-stat-note">Từ khám đến duy trì</span>
+        </div>
+        <div>
+          <span class="meta-stat-label">Hoạt chất</span>
+          <span class="meta-stat-value">5</span>
+          <span class="meta-stat-note">Iver · Fend · Bica · EGCG · Acyclo</span>
+        </div>
+      </div>
+    </header>
+
+    <a href="cures.html" class="btn">← Về trang chủ</a>
+
+    <section class="workflow-section">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-headline">Trình tự 5 bước</h2>
+          <p style="color:var(--on-surface-variant);font-size:0.875rem;margin-top:var(--space-xs)">Mỗi bước có mục tiêu cụ thể và các chỉ số theo dõi.</p>
+        </div>
+      </div>
+
+      <div class="stepper-rail" role="tablist" aria-label="5 bước workflow">
+        <button class="step-tab is-active" role="tab" aria-selected="true" data-step="1">
+          <div class="step-tab-top">
+            <span class="step-num">Bước 1</span>
+            <span aria-hidden="true">▸</span>
+          </div>
+          <div class="step-title">Khám và đánh giá</div>
+          <div class="step-desc">Lịch sử bệnh, xét nghiệm máu, tủy xương</div>
+        </button>
+        <button class="step-tab" role="tab" aria-selected="false" data-step="2">
+          <div class="step-tab-top">
+            <span class="step-num">Bước 2</span>
+            <span aria-hidden="true">▸</span>
+          </div>
+          <div class="step-title">Chẩn đoán và phân tầng</div>
+          <div class="step-desc">AML subtype, rủi ro tái phát, điều kiện hosts</div>
+        </button>
+        <button class="step-tab" role="tab" aria-selected="false" data-step="3">
+          <div class="step-tab-top">
+            <span class="step-num">Bước 3</span>
+            <span aria-hidden="true">▸</span>
+          </div>
+          <div class="step-title">Chọn hoạt chất và liều</div>
+          <div class="step-desc">Ivermectin, Fenbendazole, Bicanorm, EGCG, Acyclovir</div>
+        </button>
+        <button class="step-tab" role="tab" aria-selected="false" data-step="4">
+          <div class="step-tab-top">
+            <span class="step-num">Bước 4</span>
+            <span aria-hidden="true">▸</span>
+          </div>
+          <div class="step-title">Theo dõi phản ứng</div>
+          <div class="step-desc">CR, CRi, MRD, độc tính gan thận</div>
+        </button>
+        <button class="step-tab" role="tab" aria-selected="false" data-step="5">
+          <div class="step-tab-top">
+            <span class="step-num">Bước 5</span>
+            <span aria-hidden="true">▸</span>
+          </div>
+          <div class="step-title">Điều chỉnh và duy trì</div>
+          <div class="step-desc">Tăng giảm liều, ngắt thuốc, chăm sóc sau</div>
+        </button>
+      </div>
+
+      <div class="step-panel is-active" id="panel-1">
+        <h3>Bước 1 — Khám và đánh giá bệnh nhân</h3>
+        <div class="step-grid">
+          <div class="card">
+            <h4>Mục tiêu</h4>
+            <p>Xác định trạng thái sức khỏe tổng thể, mức độ suy tủy, và các bệnh đồng phát ảnh hưởng đến việc chọn liệu pháp.</p>
+          </div>
+          <div class="card">
+            <h4>Xét nghiệm chính</h4>
+            <p>Hàm máu CBC, sinh hóa gan-thận, điện giải, LDH, uric acid, xét nghiệm tủy xương (morphology, cytogenetics, FISH, NGS).</p>
+          </div>
+          <div class="card">
+            <h4>Chỉ số lưu ý</h4>
+            <p>Tuổi, ECOG performance status, comorbid (tiểu đường, thận, gan), chỉ số Sokal/European AML risk.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-panel" id="panel-2">
+        <h3>Bước 2 — Chẩn đoán và phân tầng rủi ro</h3>
+        <div class="step-grid">
+          <div class="card">
+            <h4>Phân loại AML</h4>
+            <p>Theo WHO 2022: AML với biến đổi gen (RUNX1, NPM1, CEBPA, FLT3, IDH1/2, KMT2A, PML::RARA...), AML liên quan đến điều trị trước, AML đa tủy.</p>
+          </div>
+          <div class="card">
+            <h4>Phân tầng rủi ro</h4>
+            <p>Thấp / Trung bình / Cao dựa trên cytogenetics và phân tử. Rủi ro cao → cân nhắc ghép tủy allo-HCT sớm.</p>
+          </div>
+          <div class="card">
+            <h4>Hoạt chất liên quan</h4>
+            <div class="agent-list">
+              <span class="agent-chip">Ivermectin</span>
+              <span class="agent-chip">Fenbendazole</span>
+              <span class="agent-chip">Bicanorm</span>
+              <span class="agent-chip">EGCG</span>
+              <span class="agent-chip">Acyclovir</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-panel" id="panel-3">
+        <h3>Bước 3 — Chọn hoạt chất và liều lượng</h3>
+        <div class="step-grid">
+          <div class="card">
+            <h4>Nguyên tắc chọn</h4>
+            <p>Dựa trên phân tầng rủi ro, trạng thái tạng tạng, tương thích dược lực (xem trang Xung đột dược lực), và mục tiêu điều trị (điều trị chuẩn hóa vs duy trì).</p>
+          </div>
+          <div class="card">
+            <h4>Liều lượng khởi điểm</h4>
+            <p>Theo bảng tham khảo trên trang Mô hình tác dụng phân tử. Bắt đầu liều thấp, tăng dần theo sự kháng nộp.</p>
+          </div>
+          <div class="card">
+            <h4>Lưu ý dược lý</h4>
+            <p>Tác dụng tương tác giữa các hoạt chất, thời gian dùng, và cách dùng trước/sau ăn để tối đa hóa hấp thu.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-panel" id="panel-4">
+        <h3>Bước 4 — Theo dõi phản ứng điều trị</h3>
+        <div class="step-grid">
+          <div class="card">
+            <h4>Chỉ số lâm sàng</h4>
+            <p>CR (complete remission), CRi, MLFS, thời gian đạt CR, thời gian thoái bệnh.</p>
+          </div>
+          <div class="card">
+            <h4>Xét nghiệm theo dõi</h4>
+            <p>CBDT định kỳ, MRD (minimal residual disease) bằng flow cytometry hoặc NGS, chụp hình nếu cần.</p>
+          </div>
+          <div class="card">
+            <h4>Độc tính cần theo dõi</h4>
+            <p>Gan (AST/ALT, bilirubin), thận (creatinine, urea), huyết thanh, điện giải, ECG nếu có rủi ro QT dài.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-panel" id="panel-5">
+        <h3>Bước 5 — Điều chỉnh và duy trì điều trị</h3>
+        <div class="step-grid">
+          <div class="card">
+            <h4>Điều chỉnh liều</h4>
+            <p>Tăng liều nếu không phản ứng và không độc tính; giảm liều hoặc ngắt thuốc nếu có tác dụng phụ cấpGrade ≥3.</p>
+          </div>
+          <div class="card">
+            <h4>Duy trì</h4>
+            <p>Sau đạt CR, chuyển sang liều duy trì dài hạn, theo dõi MRD định kỳ (3–6 tháng/lần).</p>
+          </div>
+          <div class="card">
+            <h4>Chăm sóc sau</h4>
+            <p>Tập thể dục, dinh dưỡng, hỗ trợ tâm lý, tiêm chủng theo lịch, khám tái định kỳ.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer style="margin-top:var(--space-3xl);padding-top:var(--space-lg);border-top:var(--rule-stone);color:var(--on-surface-variant);font-size:0.8125rem;">
+      Trạm Nghiên Cứu Hoạt Chất Hỗ Trợ AML — Hồ Sơ Nghiên Cứu Lâm Sàng · AML Sau Ghép Tủy Allo-HCT
+    </footer>
+  </div>
+
+  <script>
+    (function(){
+      var tabs = document.querySelectorAll('.step-tab');
+      var panels = document.querySelectorAll('.step-panel');
+      tabs.forEach(function(tab){
+        tab.addEventListener('click', function(){
+          var step = tab.dataset.step;
+          tabs.forEach(function(t){ t.classList.remove('is-active'); t.setAttribute('aria-selected','false'); });
+          panels.forEach(function(p){ p.classList.remove('is-active'); });
+          tab.classList.add('is-active');
+          tab.setAttribute('aria-selected','true');
+          var panel = document.getElementById('panel-'+step);
+          if(panel) panel.classList.add('is-active');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
