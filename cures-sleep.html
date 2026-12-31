@@ -344,6 +344,9 @@
     .checklist-card li {
       margin-bottom: var(--space-xs);
     }
+    .checklist-card li input[type="checkbox"] {
+      margin-right: var(--space-xs);
+    }
     .checklist-note {
       font-size: 0.8125rem;
       color: var(--secondary);
@@ -615,68 +618,78 @@
       <p class="lede">Mục tiêu: giúp bạn phục hồi đồng thời 4 hệ thống — đồng hồ sinh học (circadian rhythm), hệ thần kinh, chất lượng giấc ngủ và sức khỏe tâm thần. Lịch khởi điểm dưới đây có thể điều chỉnh cho phù hợp với lịch sinh hoạt thực tế, nhưng nên giữ ổn định mỗi ngày.</p>
 
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:var(--space-md); margin-bottom:var(--space-lg);">
-        <div style="padding:var(--space-sm); background:var(--surface-container-low); border:var(--rule-stone);">
-          <div class="label-caps" style="font-size:0.7rem;">Thức dậy</div>
-          <div style="font-size:0.85rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">06:30–07:00</div>
-        </div>
-        <div style="padding:var(--space-sm); background:var(--surface-container-low); border:var(--rule-stone);">
-          <div class="label-caps" style="font-size:0.7rem;">Vận động</div>
-          <div style="font-size:0.85rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">16:00–18:00</div>
-        </div>
-        <div style="padding:var(--space-sm); background:var(--surface-container-low); border:var(--rule-stone);">
-          <div class="label-caps" style="font-size:0.7rem;">Thiền thư giãn</div>
-          <div style="font-size:0.85rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">20:30</div>
-        </div>
-        <div style="padding:var(--space-sm); background:var(--surface-container-low); border:var(--rule-stone);">
-          <div class="label-caps" style="font-size:0.7rem;">Chuẩn bị ngủ</div>
-          <div style="font-size:0.85rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">22:30–23:00</div>
-        </div>
-      </div>
-
-      <div class="callout">
-        <strong>Trước tiên, một điều quan trọng:</strong> Cảm giác nhắm mắt nhưng vẫn biết mọi thứ xung quanh, mơ màng hoặc cảm thấy chưa ngủ hẳn có thể xảy ra trong giai đoạn chuyển tiếp giữa thức và ngủ. Điều này không nhất thiết có nghĩa là bạn không có giấc ngủ sâu. Chưa thể kết luận cortisol cao chỉ dựa trên mất ngủ và lo âu. Không nên tự dùng thực phẩm bổ sung để hạ cortisol khi chưa xác định nguyên nhân. Nếu khó thở rõ, khó thở tăng lên, đau ngực, ngất hoặc đau đầu đột ngột dữ dội, hãy đi cấp cứu.
+        <a href="#checklist-sang" style="text-decoration:none; color:inherit; display:block;">
+          <div style="padding:var(--space-sm); background:var(--surface-container-low); border:var(--rule-stone);">
+            <div class="label-caps" style="font-size:0.7rem;">Thức dậy</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">06:30–07:00</div>
+          </div>
+        </a>
+        <a href="#checklist-dinh-duong" style="text-decoration:none; color:inherit; display:block;">
+          <div style="padding:var(--space-sm); background:var(--surface-container-low); border:var(--rule-stone);">
+            <div class="label-caps" style="font-size:0.7rem;">Ăn uống</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">12:00</div>
+          </div>
+        </a>
+        <a href="#checklist-tap-luyen" style="text-decoration:none; color:inherit; display:block;">
+          <div style="padding:var(--space-sm); background:var(--surface-container-low); border:var(--rule-stone);">
+            <div class="label-caps" style="font-size:0.7rem;">Vận động</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">16:00–18:00</div>
+          </div>
+        </a>
+        <a href="#checklist-thien" style="text-decoration:none; color:inherit; display:block;">
+          <div style="padding:var(--space-sm); background:var(--surface-container-low); border:var(--rule-stone);">
+            <div class="label-caps" style="font-size:0.7rem;">Thiền thư giãn</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">20:30</div>
+          </div>
+        </a>
+        <a href="#checklist-toi" style="text-decoration:none; color:inherit; display:block;">
+          <div style="padding:var(--space-sm); background:var(--surface-container-low); border:var(--rule-stone);">
+            <div class="label-caps" style="font-size:0.7rem;">Chuẩn bị ngủ</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">22:30–23:00</div>
+          </div>
+        </a>
       </div>
     </section>
 
     <!-- Checklist buổi sáng -->
     <section class="checklist-section">
-      <h2 class="section-headline">1. Checklist buổi sáng (06:30–09:00)</h2>
+      <h2 class="section-headline" id="checklist-sang">1. Checklist buổi sáng (06:30–09:00)</h2>
       <p class="checklist-meta">Ưu tiên cao nhất · Morning routine · 0/6</p>
       <div class="checklist-grid">
         <div class="checklist-card">
           <h3>Thức dậy</h3>
           <ul>
-            <li>Thức dậy cùng một giờ, kể cả cuối tuần.</li>
+            <li><input type="checkbox">Thức dậy cùng một giờ, kể cả cuối tuần.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Ánh sáng</h3>
           <ul>
-            <li>Ra ngoài tiếp xúc ánh sáng tự nhiên 20–30 phút.</li>
+            <li><input type="checkbox">Ra ngoài tiếp xúc ánh sáng tự nhiên 20–30 phút.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Đi bộ</h3>
           <ul>
-            <li>Đi bộ nhẹ 10–15 phút.</li>
+            <li><input type="checkbox">Đi bộ nhẹ 10–15 phút.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Nước</h3>
           <ul>
-            <li>Uống một cốc nước.</li>
+            <li><input type="checkbox">Uống một cốc nước.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Ăn sáng</h3>
           <ul>
-            <li>Có protein: trứng, sữa chua, đậu hoặc cá.</li>
+            <li><input type="checkbox">Có protein: trứng, sữa chua, đậu hoặc cá.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Điện thoại</h3>
           <ul>
-            <li>Không kiểm tra điện thoại và tin tức ngay khi vừa thức dậy.</li>
+            <li><input type="checkbox">Không kiểm tra điện thoại và tin tức ngay khi vừa thức dậy.</li>
           </ul>
         </div>
       </div>
@@ -685,61 +698,61 @@
 
     <!-- Checklist dinh dưỡng -->
     <section class="checklist-section">
-      <h2 class="section-headline">2. Checklist dinh dưỡng</h2>
+      <h2 class="section-headline" id="checklist-dinh-duong">2. Checklist dinh dưỡng</h2>
       <p class="checklist-meta">Mục tiêu: ổn định năng lượng, tránh yếu tố kích thích làm gián đoạn giấc ngủ · Nutrition checklist · 0/9</p>
       <div class="checklist-grid">
         <div class="checklist-card">
           <h3>3 bữa ăn</h3>
           <ul>
-            <li>Ăn đủ 3 bữa, không bỏ bữa để giảm cân.</li>
+            <li><input type="checkbox">Ăn đủ 3 bữa, không bỏ bữa để giảm cân.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Protein</h3>
           <ul>
-            <li>Có protein trong mỗi bữa ăn.</li>
+            <li><input type="checkbox">Có protein trong mỗi bữa ăn.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Rau xanh &amp; trái cây</h3>
           <ul>
-            <li>Ăn rau xanh và trái cây mỗi ngày.</li>
+            <li><input type="checkbox">Ăn rau xanh và trái cây mỗi ngày.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Magnesium</h3>
           <ul>
-            <li>Thực phẩm giàu magnesium: hạt bí, hạnh nhân, rau xanh.</li>
+            <li><input type="checkbox">Thực phẩm giàu magnesium: hạt bí, hạnh nhân, rau xanh.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Cá</h3>
           <ul>
-            <li>Ăn cá 2–3 lần/tuần.</li>
+            <li><input type="checkbox">Ăn cá 2–3 lần/tuần.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Nước</h3>
           <ul>
-            <li>Uống đủ nước trong ngày, giảm uống nhiều sát giờ ngủ.</li>
+            <li><input type="checkbox">Uống đủ nước trong ngày, giảm uống nhiều sát giờ ngủ.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Cà phê</h3>
           <ul>
-            <li>Không uống cà phê sau 12:00–13:00.</li>
+            <li><input type="checkbox">Không uống cà phê sau 12:00–13:00.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Rượu</h3>
           <ul>
-            <li>Không uống rượu để dễ ngủ.</li>
+            <li><input type="checkbox">Không uống rượu để dễ ngủ.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Ăn tối</h3>
           <ul>
-            <li>Tránh ăn quá no trong 2–3 giờ trước khi ngủ.</li>
+            <li><input type="checkbox">Tránh ăn quá no trong 2–3 giờ trước khi ngủ.</li>
           </ul>
         </div>
       </div>
@@ -748,31 +761,31 @@
 
     <!-- Checklist tập luyện -->
     <section class="checklist-section">
-      <h2 class="section-headline">3. Checklist tập luyện</h2>
+      <h2 class="section-headline" id="checklist-tap-luyen">3. Checklist tập luyện</h2>
       <p class="checklist-meta">Chuyển trọng tâm từ tăng hiệu suất tập luyện sang phục hồi trong hai tuần này.</p>
       <div class="checklist-grid">
         <div class="checklist-card">
           <h3>Đi bộ</h3>
           <ul>
-            <li>20–30 phút mỗi ngày.</li>
-            <li>Cường độ nhẹ đến vừa.</li>
-            <li>Ưu tiên buổi sáng hoặc chiều.</li>
+            <li><input type="checkbox">20–30 phút mỗi ngày.</li>
+            <li><input type="checkbox">Cường độ nhẹ đến vừa.</li>
+            <li><input type="checkbox">Ưu tiên buổi sáng hoặc chiều.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Strength training</h3>
           <ul>
-            <li>3 buổi/tuần.</li>
-            <li>Giảm tải 20–30% so với cường độ thường lệ nếu đang mệt.</li>
-            <li>Không tập đến kiệt sức.</li>
+            <li><input type="checkbox">3 buổi/tuần.</li>
+            <li><input type="checkbox">Giảm tải 20–30% so với cường độ thường lệ nếu đang mệt.</li>
+            <li><input type="checkbox">Không tập đến kiệt sức.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Yoga / stretching</h3>
           <ul>
-            <li>10–15 phút mỗi tối.</li>
-            <li>Giãn cổ, vai, lưng, hông.</li>
-            <li>Không tập mạnh trước khi ngủ.</li>
+            <li><input type="checkbox">10–15 phút mỗi tối.</li>
+            <li><input type="checkbox">Giãn cổ, vai, lưng, hông.</li>
+            <li><input type="checkbox">Không tập mạnh trước khi ngủ.</li>
           </ul>
         </div>
       </div>
@@ -781,33 +794,33 @@
 
     <!-- Checklist thiền và hệ thần kinh -->
     <section class="checklist-section">
-      <h2 class="section-headline">4. Checklist thiền và điều hòa hệ thần kinh</h2>
+      <h2 class="section-headline" id="checklist-thien">4. Checklist thiền và điều hòa hệ thần kinh</h2>
       <p class="checklist-meta">Phần đầu tư nhiều nhất. Mục tiêu: học cách để suy nghĩ xuất hiện mà không phải phản ứng với chúng.</p>
       <div class="checklist-grid">
         <div class="checklist-card">
           <h3>Mindfulness sáng</h3>
           <ul>
-            <li>5 phút: quan sát hơi thở tự nhiên.</li>
-            <li>Nhận biết cảm giác cơ thể.</li>
+            <li><input type="checkbox">5 phút: quan sát hơi thở tự nhiên.</li>
+            <li><input type="checkbox">Nhận biết cảm giác cơ thể.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Reset trưa</h3>
           <ul>
-            <li>5 phút: ngồi yên, thả lỏng vai.</li>
-            <li>Nhận biết suy nghĩ đang xuất hiện.</li>
+            <li><input type="checkbox">5 phút: ngồi yên, thả lỏng vai.</li>
+            <li><input type="checkbox">Nhận biết suy nghĩ đang xuất hiện.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Body scan tối</h3>
           <ul>
-            <li>10 phút: thư giãn trán, hàm, vai, bụng, chân.</li>
+            <li><input type="checkbox">10 phút: thư giãn trán, hàm, vai, bụng, chân.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Gratitude journaling</h3>
           <ul>
-            <li>5 phút: viết 3 điều tích cực trong ngày, dù nhỏ.</li>
+            <li><input type="checkbox">5 phút: viết 3 điều tích cực trong ngày, dù nhỏ.</li>
           </ul>
         </div>
       </div>
@@ -838,123 +851,70 @@
 
     <!-- Checklist buổi tối -->
     <section class="checklist-section">
-      <h2 class="section-headline">5. Checklist buổi tối (19:00–23:00)</h2>
+      <h2 class="section-headline" id="checklist-toi">5. Checklist buổi tối (19:00–23:00)</h2>
       <p class="checklist-meta">Quan trọng đối với người mất ngủ · Evening checklist · 0/9</p>
       <div class="checklist-grid">
         <div class="checklist-card">
           <h3>Ăn tối</h3>
           <ul>
-            <li>Ăn tối trước 19:30 nếu phù hợp lịch sinh hoạt.</li>
+            <li><input type="checkbox">Ăn tối trước 19:30 nếu phù hợp lịch sinh hoạt.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Căng thẳng</h3>
           <ul>
-            <li>Không làm việc hoặc xử lý vấn đề căng thẳng sau 20:30.</li>
+            <li><input type="checkbox">Không làm việc hoặc xử lý vấn đề căng thẳng sau 20:30.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Ánh sáng</h3>
           <ul>
-            <li>Giảm ánh sáng trong nhà từ 20:30.</li>
+            <li><input type="checkbox">Giảm ánh sáng trong nhà từ 20:30.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Tắm</h3>
           <ul>
-            <li>Tắm nước ấm trước khi ngủ khoảng 60–90 phút.</li>
+            <li><input type="checkbox">Tắm nước ấm trước khi ngủ khoảng 60–90 phút.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Nội dung</h3>
           <ul>
-            <li>Không xem tin tức, thị trường crypto hoặc nội dung kích thích trước ngủ.</li>
+            <li><input type="checkbox">Không xem tin tức, thị trường crypto hoặc nội dung kích thích trước ngủ.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Viết giấy</h3>
           <ul>
-            <li>Viết những lo lắng và công việc ngày mai ra giấy.</li>
+            <li><input type="checkbox">Viết những lo lắng và công việc ngày mai ra giấy.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Thư giãn</h3>
           <ul>
-            <li>Thực hiện body scan hoặc PMR 10 phút.</li>
+            <li><input type="checkbox">Thực hiện body scan hoặc PMR 10 phút.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Lên giường</h3>
           <ul>
-            <li>Lên giường khi có cảm giác buồn ngủ.</li>
+            <li><input type="checkbox">Lên giường khi có cảm giác buồn ngủ.</li>
           </ul>
         </div>
         <div class="checklist-card">
           <h3>Tỉnh dậy</h3>
           <ul>
-            <li>Nếu tỉnh táo lâu trên giường, ra ngoài ngồi thư giãn dưới ánh sáng yếu rồi quay lại khi buồn ngủ.</li>
+            <li><input type="checkbox">Nếu tỉnh táo lâu trên giường, ra ngoài ngồi thư giãn dưới ánh sáng yếu rồi quay lại khi buồn ngủ.</li>
           </ul>
         </div>
       </div>
       <p class="checklist-note"><strong>Nguyên tắc quan trọng:</strong> đừng biến việc ngủ thành một nhiệm vụ phải hoàn thành. Nếu bạn nằm xuống và bắt đầu tự hỏi "Mình đã ngủ chưa?", "Tại sao não vẫn hoạt động?", hãy nhận biết suy nghĩ đó rồi để nó trôi qua. Không cần kiểm tra trạng thái ngủ liên tục.</p>
     </section>
 
-    <!-- Timeline 14 ngày -->
-    <section class="timeline">
-      <h2 class="section-headline">6. Lộ trình 14 ngày</h2>
-      <p class="lede">Chia thành 3 giai đoạn để không tạo thêm áp lực cho hệ thần kinh.</p>
-      <div class="timeline-grid">
-        <div class="timeline-phase">
-          <h3>Ngày 1–4 · Ổn định đồng hồ sinh học</h3>
-          <ul>
-            <li>Giờ thức cố định.</li>
-            <li>Ánh sáng buổi sáng.</li>
-            <li>Đi bộ mỗi ngày.</li>
-            <li>Cắt caffeine đúng giờ.</li>
-            <li>Không cố ép bản thân ngủ sớm.</li>
-          </ul>
-        </div>
-        <div class="timeline-phase">
-          <h3>Ngày 5–9 · Giảm trạng thái cảnh giác</h3>
-          <ul>
-            <li>Duy trì lịch sinh hoạt.</li>
-            <li>Thiền body scan mỗi tối.</li>
-            <li>Tập PMR.</li>
-            <li>Viết nhật ký cảm xúc.</li>
-            <li>Duy trì vận động vừa phải.</li>
-          </ul>
-        </div>
-        <div class="timeline-phase">
-          <h3>Ngày 10–14 · Củng cố giấc ngủ</h3>
-          <ul>
-            <li>Tiếp tục tất cả thói quen tốt.</li>
-            <li>Quan sát mức độ tỉnh táo ban ngày.</li>
-            <li>Không phụ thuộc vào sleep tracker.</li>
-            <li>Đánh giá sự cải thiện thực tế.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
 
-    <!-- Schedule table -->
-    <section class="schedule-card">
-      <h2 class="section-headline">7. Lịch tập luyện cụ thể trong 2 tuần</h2>
-      <table>
-        <thead>
-          <tr><th>Ngày</th><th>Hoạt động chính</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Thứ 2</td><td>Gym nhẹ + đi bộ</td></tr>
-          <tr><td>Thứ 3</td><td>Cardio nhẹ 25 phút</td></tr>
-          <tr><td>Thứ 4</td><td>Gym nhẹ + stretching</td></tr>
-          <tr><td>Thứ 5</td><td>Đi bộ + yoga</td></tr>
-          <tr><td>Thứ 6</td><td>Gym nhẹ</td></tr>
-          <tr><td>Thứ 7</td><td>Đi bộ ngoài trời 30 phút</td></tr>
-          <tr><td>Chủ nhật</td><td>Nghỉ chủ động, stretching</td></tr>
-        </tbody>
-      </table>
-      <p class="checklist-note"><strong>Lưu ý:</strong> Lặp lại lịch này trong tuần thứ hai. Không cần tập đủ nếu cơ thể mệt. Ưu tiên phục hồi hơn thành tích.</p>
-    </section>
+
+
 
     <!-- Sleep tracking -->
     <section class="tracking-card">
@@ -1008,61 +968,9 @@
       </div>
     </section>
 
-    <!-- Key points -->
-    <section class="key-points">
-      <h2 class="section-headline">9. Ba điều muốn bạn đặc biệt lưu ý</h2>
-      <ol>
-        <li><strong>Đừng cố ngủ bù bằng cách nằm trên giường quá lâu.</strong> Nếu có buồn ngủ ban ngày, có thể ngủ ngắn 10–20 phút trước 15:00. Không cần ép bản thân thức khi quá buồn ngủ.</li>
-        <li><strong>Đừng tập trung quá nhiều vào cortisol.</strong> Cortisol là hormone cần thiết cho hoạt động bình thường. Điều bạn cần là xử lý lo âu và mất ngủ. Nếu mất ngủ kéo dài, CBT-I (liệu pháp nhận thức hành vi dành cho mất ngủ) là phương pháp điều trị có bằng chứng tốt, đáng ưu tiên hơn việc tự tìm thuốc hoặc supplement.</li>
-        <li><strong>Đừng bỏ qua sức khỏe tâm thần.</strong> Nếu đã được chẩn đoán rối loạn lo âu, hãy trao đổi với bác sĩ hoặc chuyên gia tâm lý về điều trị song song. Nếu có dùng thuốc, không tự ý ngưng hoặc thay đổi liều.</li>
-      </ol>
-    </section>
 
-    <!-- Survey -->
-    <section class="survey-card">
-      <h2 class="section-headline">10. Tư vấn để điều chỉnh chương trình</h2>
-      <p class="lede">Có bốn thông tin sẽ giúp phân biệt mất ngủ do lo âu, rối loạn nhịp ngủ hay một vấn đề khác.</p>
-      <div class="survey-question">
-        <h3>1. Vấn đề giấc ngủ lớn nhất hiện nay?</h3>
-        <div class="survey-options">
-          <label><input type="radio" name="q1" checked> Khó vào giấc, nằm lâu mới ngủ <span class="survey-selected">(đã chọn)</span></label>
-          <label><input type="radio" name="q1"> Thức giấc nhiều lần giữa đêm</label>
-          <label><input type="radio" name="q1"> Ngủ nông, mơ nhiều</label>
-          <label><input type="radio" name="q1"> Thức dậy quá sớm và không ngủ lại được</label>
-          <label><input type="radio" name="q1"> Kết hợp nhiều vấn đề</label>
-        </div>
-      </div>
-      <div class="survey-question">
-        <h3>2. Khi nhắm mắt chuẩn bị ngủ, bạn cảm thấy thế nào?</h3>
-        <div class="survey-options">
-          <label><input type="radio" name="q2"> Não vẫn tỉnh, nghe được mọi thứ xung quanh</label>
-          <label><input type="radio" name="q2" checked> Suy nghĩ liên tục, không dừng được <span class="survey-selected">(đã chọn)</span></label>
-          <label><input type="radio" name="q2"> Tim đập nhanh, hồi hộp</label>
-          <label><input type="radio" name="q2"> Cơ thể mệt nhưng đầu óc tỉnh</label>
-          <label><input type="radio" name="q2"> Cảm giác hụt hơi</label>
-        </div>
-      </div>
-      <div class="survey-question">
-        <h3>3. Hiện tại bạn có dùng thuốc hoặc supplement hỗ trợ ngủ không?</h3>
-        <div class="survey-options">
-          <label><input type="radio" name="q3" checked> Không sử dụng <span class="survey-selected">(đã chọn)</span></label>
-          <label><input type="radio" name="q3"> Melatonin</label>
-          <label><input type="radio" name="q3"> Thuốc ngủ kê đơn</label>
-          <label><input type="radio" name="q3"> Supplement khác</label>
-        </div>
-      </div>
-      <div class="survey-question">
-        <h3>4. Tình trạng rối loạn lo âu của bạn?</h3>
-        <div class="survey-options">
-          <label><input type="radio" name="q4"> Đã được bác sĩ chẩn đoán</label>
-          <label><input type="radio" name="q4" checked> Tự nhận thấy triệu chứng, chưa khám <span class="survey-selected">(đã chọn)</span></label>
-          <label><input type="radio" name="q4"> Đang điều trị với bác sĩ</label>
-        </div>
-      </div>
-      <div class="tracking-actions" style="margin-top:var(--space-lg);">
-        <button class="btn pri">Gửi câu trả lời</button>
-      </div>
-    </section>
+
+
 
     <p class="conclusion">Mục tiêu 14 ngày không phải ép mình ngủ thật sâu, mà là khiến cơ thể dần cảm thấy an toàn để tự ngủ. Đừng biến hành trình phục hồi thành thêm một nguồn áp lực mới nhé.</p>
 
