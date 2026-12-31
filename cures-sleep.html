@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="atelier">
+  <title>Chương trình ngủ 14 ngày · For Việt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #fafaf8;
+      --surface-pure: #ffffff;
+      --surface-container-low: #ece8e1;
+      --surface-container: #e5e0d8;
+      --surface-container-high: #ddd7cd;
+
+      /* Ink */
+      --on-surface: #111111;
+      --on-surface-variant: #5b5752;
+
+      /* Rules */
+      --outline: #111111;
+      --outline-variant: #d8d3cb;
+
+      /* Accents */
+      --primary: #111111;
+      --on-primary: #fafaf8;
+      --primary-container: #ece8e1;
+      --on-primary-container: #111111;
+      --secondary: #7a5c48;
+      --tertiary: #a89c8c;
+      --error: #9a2b22;
+      --on-error: #fafaf8;
+      --positive: #2d5a3c;
+      --warning: #875516;
+      --focus: #111111;
+
+      /* Data series */
+      --data-1: #111111;
+      --data-2: #7a5c48;
+      --data-3: #948a7d;
+      --data-4: #55657a;
+      --data-context: #cfc9bf;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape - Atelier sharp architectural geometry */
+      --rounded: 0px;
+      --rounded-lg: 0px;
+      --rounded-full: 0px;
+
+      /* Style effects */
+      --rule-ink: 1px solid var(--outline);
+      --rule-ink-heavy: 2px solid var(--outline);
+      --rule-stone: 1px solid var(--outline-variant);
+      --label-tracking: 0.11em;
+
+      /* Type scale */
+      --display-size: clamp(2.15rem, 1.5rem + 2vw, 3.1rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 0.9vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.35vw, 1.35rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.14vw, 1.02rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 400;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-xl) var(--space-3xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Typography roles */
+    .label-caps {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .mono-figure {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.14;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .lede {
+      font-weight: 300;
+      font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.18rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      margin: var(--space-md) 0 0;
+    }
+    .kicker {
+      color: var(--secondary);
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+
+    /* Header Masthead */
+    .masthead {
+      border-bottom: var(--rule-stone);
+      padding: var(--space-lg) 0 var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+    .masthead-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+    }
+    .meta-stat-label {
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .meta-stat-value {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .meta-stat-note {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Hub menu grid */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .hub-card {
+      border: var(--rule-ink);
+      background: var(--surface-pure);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .hub-card:hover {
+      border-color: var(--primary);
+      background-color: var(--surface-container-low);
+    }
+    .hub-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+    .hub-title {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .hub-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      margin: 0;
+    }
+    .hub-arrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      align-self: flex-start;
+      margin-top: var(--space-xs);
+    }
+
+    .rule-ink { border-top: var(--rule-ink); margin: var(--space-xl) 0; }
+
+    /* Box button */
+    .boxbtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-pure);
+      color: var(--on-surface);
+      font: 500 11px "Plus Jakarta Sans", sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 0px;
+      cursor: pointer;
+      transition: all 0.35s;
+      text-decoration: none;
+    }
+    .boxbtn:hover {
+      border-color: var(--outline);
+      background: var(--surface-container-low);
+    }
+
+    /* Navigation buttons */
+    .nav-buttons {
+      display: flex;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      border: var(--rule-ink);
+      background: var(--surface-pure);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      padding: var(--space-sm) var(--space-md);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* Checklist */
+    .checklist-section {
+      margin-bottom: var(--space-2xl);
+    }
+    .checklist-section h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .checklist-meta {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-md);
+    }
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .checklist-card {
+      border: var(--rule-stone);
+      background: var(--surface-pure);
+      padding: var(--space-md);
+    }
+    .checklist-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .checklist-card ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+    .checklist-card li {
+      margin-bottom: var(--space-xs);
+    }
+    .checklist-note {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-style: italic;
+      margin-top: var(--space-sm);
+    }
+
+    /* Sleep tracking */
+    .tracking-card {
+      border: var(--rule-ink);
+      background: var(--surface-pure);
+      padding: var(--space-xl);
+      margin-bottom: var(--space-2xl);
+    }
+    .tracking-card h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .tracking-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .tracking-field {
+      border: var(--rule-stone);
+      padding: var(--space-md);
+      background: var(--surface-pure);
+    }
+    .tracking-field label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .tracking-field input[type="text"],
+    .tracking-field input[type="number"] {
+      width: 100%;
+      padding: var(--space-sm);
+      border: var(--rule-stone);
+      background: var(--background);
+      font-size: 0.95rem;
+    }
+    .tracking-field input[type="radio"] {
+      margin-right: var(--space-xs);
+    }
+    .tracking-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .tracking-actions {
+      display: flex;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .btn {
+      border: var(--rule-ink);
+      background: var(--surface-pure);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn.pri {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn:hover {
+      border-color: var(--primary);
+    }
+    .btn.pri:hover {
+      background-color: var(--on-primary);
+      color: var(--primary);
+    }
+
+    /* Timeline */
+    .timeline {
+      margin-bottom: var(--space-2xl);
+    }
+    .timeline h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--space-md);
+    }
+    .timeline-phase {
+      border: var(--rule-stone);
+      background: var(--surface-pure);
+      padding: var(--space-md);
+    }
+    .timeline-phase h3 {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .timeline-phase ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+    .timeline-phase li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Schedule table */
+    .schedule-card {
+      border: var(--rule-ink);
+      background: var(--surface-pure);
+      padding: var(--space-xl);
+      margin-bottom: var(--space-2xl);
+    }
+    .schedule-card h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    th, td {
+      text-align: left;
+      padding: var(--space-sm);
+      border-bottom: var(--rule-stone);
+    }
+    th {
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Warning / callout */
+    .callout {
+      border-left: 4px solid var(--warning);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .callout strong {
+      color: var(--on-surface);
+    }
+
+    /* Key points */
+    .key-points {
+      margin-bottom: var(--space-2xl);
+    }
+    .key-points h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .key-points ol {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--on-surface-variant);
+      line-height: 1.8;
+    }
+    .key-points li {
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Survey */
+    .survey-card {
+      border: var(--rule-ink);
+      background: var(--surface-pure);
+      padding: var(--space-xl);
+      margin-bottom: var(--space-2xl);
+    }
+    .survey-card h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .survey-question {
+      margin-bottom: var(--space-lg);
+    }
+    .survey-question h3 {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .survey-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-left: 1rem;
+    }
+    .survey-selected {
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .conclusion {
+      font-style: italic;
+      color: var(--on-surface-variant);
+      border-top: var(--rule-stone);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-2xl);
+    }
+
+    @media (max-width: 760px) {
+      .hub-grid { grid-template-columns: 1fr; }
+      .masthead { grid-template-columns: 1fr; }
+      .tracking-form { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top right button -->
+    <div style="display:flex; justify-content:flex-end; padding:var(--space-xs) var(--space-xl) 0 0;">
+      <a href="index.html" class="boxbtn" style="padding:0.5rem 1rem; font-size:0.85rem;">Hộp thư</a>
+    </div>
+    <header class="masthead">
+      <div>
+        <span class="label-caps kicker">TRẠM NGHIÊN CỨU HOẠT CHẤT HỖ TRỢ AML</span>
+        <h1 class="display-title">For Việt</h1>
+        <p class="lede">Chương trình phục hồi giấc ngủ 14 ngày: đồng bộ đồng hồ sinh học, giảm cảnh giác hệ thần kinh, cải thiện chất lượng ngủ và hỗ trợ sức khỏe tâm thần. Không phải chỉ đơn thuần là vài mẹo ngủ ngon.</p>
+      </div>
+      <div class="masthead-meta">
+        <div>
+          <span class="meta-stat-label">Chương trình</span>
+          <span class="meta-stat-value">14</span>
+          <span class="meta-stat-note">Ngày · 3 giai đoạn</span>
+        </div>
+        <div>
+          <span class="meta-stat-label">Hệ thống</span>
+          <span class="meta-stat-value">4</span>
+          <span class="meta-stat-note">Circadian · Thần kinh · Chất lượng ngủ · Tâm thần</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="nav-buttons" style="display:flex; gap:var(--space-sm); margin-bottom:var(--space-xl); flex-wrap:wrap;">
+      <a href="cures.html" class="nav-btn">← Về trang chủ</a>
+      <a href="references.html" class="nav-btn">Tài liệu tham chiếu →</a>
+    </div>
+
+    <section class="checklist-section">
+      <h2 class="section-headline">Chương trình phục hồi giấc ngủ 14 ngày</h2>
+      <p class="lede">Mục tiêu: giúp bạn phục hồi đồng thời 4 hệ thống — đồng hồ sinh học (circadian rhythm), hệ thần kinh, chất lượng giấc ngủ và sức khỏe tâm thần. Lịch khởi điểm dưới đây có thể điều chỉnh cho phù hợp với lịch sinh hoạt thực tế, nhưng nên giữ ổn định mỗi ngày.</p>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:var(--space-md); margin-bottom:var(--space-lg);">
+        <div style="padding:var(--space-sm); background:var(--surface-container-low); border:var(--rule-stone);">
+          <div class="label-caps" style="font-size:0.7rem;">Thức dậy</div>
+          <div style="font-size:0.85rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">06:30–07:00</div>
+        </div>
+        <div style="padding:var(--space-sm); background:var(--surface-container-low); border:var(--rule-stone);">
+          <div class="label-caps" style="font-size:0.7rem;">Vận động</div>
+          <div style="font-size:0.85rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">16:00–18:00</div>
+        </div>
+        <div style="padding:var(--space-sm); background:var(--surface-container-low); border:var(--rule-stone);">
+          <div class="label-caps" style="font-size:0.7rem;">Thiền thư giãn</div>
+          <div style="font-size:0.85rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">20:30</div>
+        </div>
+        <div style="padding:var(--space-sm); background:var(--surface-container-low); border:var(--rule-stone);">
+          <div class="label-caps" style="font-size:0.7rem;">Chuẩn bị ngủ</div>
+          <div style="font-size:0.85rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">22:30–23:00</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Trước tiên, một điều quan trọng:</strong> Cảm giác nhắm mắt nhưng vẫn biết mọi thứ xung quanh, mơ màng hoặc cảm thấy chưa ngủ hẳn có thể xảy ra trong giai đoạn chuyển tiếp giữa thức và ngủ. Điều này không nhất thiết có nghĩa là bạn không có giấc ngủ sâu. Chưa thể kết luận cortisol cao chỉ dựa trên mất ngủ và lo âu. Không nên tự dùng thực phẩm bổ sung để hạ cortisol khi chưa xác định nguyên nhân. Nếu khó thở rõ, khó thở tăng lên, đau ngực, ngất hoặc đau đầu đột ngột dữ dội, hãy đi cấp cứu.
+      </div>
+    </section>
+
+    <!-- Checklist buổi sáng -->
+    <section class="checklist-section">
+      <h2 class="section-headline">1. Checklist buổi sáng (06:30–09:00)</h2>
+      <p class="checklist-meta">Ưu tiên cao nhất · Morning routine · 0/6</p>
+      <div class="checklist-grid">
+        <div class="checklist-card">
+          <h3>Thức dậy</h3>
+          <ul>
+            <li>Thức dậy cùng một giờ, kể cả cuối tuần.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Ánh sáng</h3>
+          <ul>
+            <li>Ra ngoài tiếp xúc ánh sáng tự nhiên 20–30 phút.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Đi bộ</h3>
+          <ul>
+            <li>Đi bộ nhẹ 10–15 phút.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Nước</h3>
+          <ul>
+            <li>Uống một cốc nước.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Ăn sáng</h3>
+          <ul>
+            <li>Có protein: trứng, sữa chua, đậu hoặc cá.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Điện thoại</h3>
+          <ul>
+            <li>Không kiểm tra điện thoại và tin tức ngay khi vừa thức dậy.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="checklist-note"><strong>Tại sao quan trọng?</strong> Ánh sáng buổi sáng là tín hiệu mạnh giúp đồng bộ đồng hồ sinh học. Đây là một trong những biện pháp có ích nhất khi lịch ngủ bị lệch.</p>
+    </section>
+
+    <!-- Checklist dinh dưỡng -->
+    <section class="checklist-section">
+      <h2 class="section-headline">2. Checklist dinh dưỡng</h2>
+      <p class="checklist-meta">Mục tiêu: ổn định năng lượng, tránh yếu tố kích thích làm gián đoạn giấc ngủ · Nutrition checklist · 0/9</p>
+      <div class="checklist-grid">
+        <div class="checklist-card">
+          <h3>3 bữa ăn</h3>
+          <ul>
+            <li>Ăn đủ 3 bữa, không bỏ bữa để giảm cân.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Protein</h3>
+          <ul>
+            <li>Có protein trong mỗi bữa ăn.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Rau xanh &amp; trái cây</h3>
+          <ul>
+            <li>Ăn rau xanh và trái cây mỗi ngày.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Magnesium</h3>
+          <ul>
+            <li>Thực phẩm giàu magnesium: hạt bí, hạnh nhân, rau xanh.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Cá</h3>
+          <ul>
+            <li>Ăn cá 2–3 lần/tuần.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Nước</h3>
+          <ul>
+            <li>Uống đủ nước trong ngày, giảm uống nhiều sát giờ ngủ.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Cà phê</h3>
+          <ul>
+            <li>Không uống cà phê sau 12:00–13:00.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Rượu</h3>
+          <ul>
+            <li>Không uống rượu để dễ ngủ.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Ăn tối</h3>
+          <ul>
+            <li>Tránh ăn quá no trong 2–3 giờ trước khi ngủ.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="checklist-note"><strong>Lưu ý:</strong> Magnesium từ thực phẩm là lựa chọn tốt. Chưa cần tự bổ sung magnesium, melatonin hay ashwagandha để điều trị mất ngủ.</p>
+    </section>
+
+    <!-- Checklist tập luyện -->
+    <section class="checklist-section">
+      <h2 class="section-headline">3. Checklist tập luyện</h2>
+      <p class="checklist-meta">Chuyển trọng tâm từ tăng hiệu suất tập luyện sang phục hồi trong hai tuần này.</p>
+      <div class="checklist-grid">
+        <div class="checklist-card">
+          <h3>Đi bộ</h3>
+          <ul>
+            <li>20–30 phút mỗi ngày.</li>
+            <li>Cường độ nhẹ đến vừa.</li>
+            <li>Ưu tiên buổi sáng hoặc chiều.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Strength training</h3>
+          <ul>
+            <li>3 buổi/tuần.</li>
+            <li>Giảm tải 20–30% so với cường độ thường lệ nếu đang mệt.</li>
+            <li>Không tập đến kiệt sức.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Yoga / stretching</h3>
+          <ul>
+            <li>10–15 phút mỗi tối.</li>
+            <li>Giãn cổ, vai, lưng, hông.</li>
+            <li>Không tập mạnh trước khi ngủ.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="checklist-note"><strong>Cảnh báo:</strong> Trong thời gian còn cảm giác khó thở, không tập HIIT hoặc tập nặng. Nếu khó thở xuất hiện khi vận động, dừng tập và đi khám.</p>
+    </section>
+
+    <!-- Checklist thiền và hệ thần kinh -->
+    <section class="checklist-section">
+      <h2 class="section-headline">4. Checklist thiền và điều hòa hệ thần kinh</h2>
+      <p class="checklist-meta">Phần đầu tư nhiều nhất. Mục tiêu: học cách để suy nghĩ xuất hiện mà không phải phản ứng với chúng.</p>
+      <div class="checklist-grid">
+        <div class="checklist-card">
+          <h3>Mindfulness sáng</h3>
+          <ul>
+            <li>5 phút: quan sát hơi thở tự nhiên.</li>
+            <li>Nhận biết cảm giác cơ thể.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Reset trưa</h3>
+          <ul>
+            <li>5 phút: ngồi yên, thả lỏng vai.</li>
+            <li>Nhận biết suy nghĩ đang xuất hiện.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Body scan tối</h3>
+          <ul>
+            <li>10 phút: thư giãn trán, hàm, vai, bụng, chân.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Gratitude journaling</h3>
+          <ul>
+            <li>5 phút: viết 3 điều tích cực trong ngày, dù nhỏ.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Bài tập đặc biệt: Progressive Muscle Relaxation (PMR)</strong> — thực hiện 10 phút trước khi ngủ:
+        <ol style="margin-top:var(--space-sm); padding-left:1.2rem; color:var(--on-surface-variant); line-height:1.8;">
+          <li>Siết nhẹ bàn chân 5 giây, thả lỏng.</li>
+          <li>Siết bắp chân 5 giây, thả lỏng.</li>
+          <li>Siết đùi 5 giây, thả lỏng.</li>
+          <li>Siết bàn tay, cánh tay, thả lỏng.</li>
+          <li>Nhún vai nhẹ, thả lỏng.</li>
+          <li>Thư giãn cơ mặt và hàm.</li>
+        </ol>
+        <p style="margin-top:var(--space-xs); font-size:0.8125rem; color:var(--secondary); font-style:italic;">Không cần siết mạnh. Nếu có đau cơ thì bỏ qua vùng đó.</p>
+      </div>
+
+      <div class="callout">
+        <strong>Bài thở buổi tối:</strong>
+        <ol style="margin-top:var(--space-sm); padding-left:1.2rem; color:var(--on-surface-variant); line-height:1.8;">
+          <li>Hít vào nhẹ nhàng bằng mũi.</li>
+          <li>Thở ra tự nhiên, hơi dài hơn một chút nếu thoải mái.</li>
+          <li>Thực hiện 3–5 phút.</li>
+        </ol>
+        <p style="margin-top:var(--space-xs); font-size:0.8125rem; color:var(--secondary); font-style:italic;">Không cố hít thật sâu, không nín thở và không cố điều chỉnh CO₂. Nếu cảm giác hụt hơi tăng lên, dừng bài tập.</p>
+      </div>
+    </section>
+
+    <!-- Checklist buổi tối -->
+    <section class="checklist-section">
+      <h2 class="section-headline">5. Checklist buổi tối (19:00–23:00)</h2>
+      <p class="checklist-meta">Quan trọng đối với người mất ngủ · Evening checklist · 0/9</p>
+      <div class="checklist-grid">
+        <div class="checklist-card">
+          <h3>Ăn tối</h3>
+          <ul>
+            <li>Ăn tối trước 19:30 nếu phù hợp lịch sinh hoạt.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Căng thẳng</h3>
+          <ul>
+            <li>Không làm việc hoặc xử lý vấn đề căng thẳng sau 20:30.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Ánh sáng</h3>
+          <ul>
+            <li>Giảm ánh sáng trong nhà từ 20:30.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Tắm</h3>
+          <ul>
+            <li>Tắm nước ấm trước khi ngủ khoảng 60–90 phút.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Nội dung</h3>
+          <ul>
+            <li>Không xem tin tức, thị trường crypto hoặc nội dung kích thích trước ngủ.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Viết giấy</h3>
+          <ul>
+            <li>Viết những lo lắng và công việc ngày mai ra giấy.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Thư giãn</h3>
+          <ul>
+            <li>Thực hiện body scan hoặc PMR 10 phút.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Lên giường</h3>
+          <ul>
+            <li>Lên giường khi có cảm giác buồn ngủ.</li>
+          </ul>
+        </div>
+        <div class="checklist-card">
+          <h3>Tỉnh dậy</h3>
+          <ul>
+            <li>Nếu tỉnh táo lâu trên giường, ra ngoài ngồi thư giãn dưới ánh sáng yếu rồi quay lại khi buồn ngủ.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="checklist-note"><strong>Nguyên tắc quan trọng:</strong> đừng biến việc ngủ thành một nhiệm vụ phải hoàn thành. Nếu bạn nằm xuống và bắt đầu tự hỏi "Mình đã ngủ chưa?", "Tại sao não vẫn hoạt động?", hãy nhận biết suy nghĩ đó rồi để nó trôi qua. Không cần kiểm tra trạng thái ngủ liên tục.</p>
+    </section>
+
+    <!-- Timeline 14 ngày -->
+    <section class="timeline">
+      <h2 class="section-headline">6. Lộ trình 14 ngày</h2>
+      <p class="lede">Chia thành 3 giai đoạn để không tạo thêm áp lực cho hệ thần kinh.</p>
+      <div class="timeline-grid">
+        <div class="timeline-phase">
+          <h3>Ngày 1–4 · Ổn định đồng hồ sinh học</h3>
+          <ul>
+            <li>Giờ thức cố định.</li>
+            <li>Ánh sáng buổi sáng.</li>
+            <li>Đi bộ mỗi ngày.</li>
+            <li>Cắt caffeine đúng giờ.</li>
+            <li>Không cố ép bản thân ngủ sớm.</li>
+          </ul>
+        </div>
+        <div class="timeline-phase">
+          <h3>Ngày 5–9 · Giảm trạng thái cảnh giác</h3>
+          <ul>
+            <li>Duy trì lịch sinh hoạt.</li>
+            <li>Thiền body scan mỗi tối.</li>
+            <li>Tập PMR.</li>
+            <li>Viết nhật ký cảm xúc.</li>
+            <li>Duy trì vận động vừa phải.</li>
+          </ul>
+        </div>
+        <div class="timeline-phase">
+          <h3>Ngày 10–14 · Củng cố giấc ngủ</h3>
+          <ul>
+            <li>Tiếp tục tất cả thói quen tốt.</li>
+            <li>Quan sát mức độ tỉnh táo ban ngày.</li>
+            <li>Không phụ thuộc vào sleep tracker.</li>
+            <li>Đánh giá sự cải thiện thực tế.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Schedule table -->
+    <section class="schedule-card">
+      <h2 class="section-headline">7. Lịch tập luyện cụ thể trong 2 tuần</h2>
+      <table>
+        <thead>
+          <tr><th>Ngày</th><th>Hoạt động chính</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Thứ 2</td><td>Gym nhẹ + đi bộ</td></tr>
+          <tr><td>Thứ 3</td><td>Cardio nhẹ 25 phút</td></tr>
+          <tr><td>Thứ 4</td><td>Gym nhẹ + stretching</td></tr>
+          <tr><td>Thứ 5</td><td>Đi bộ + yoga</td></tr>
+          <tr><td>Thứ 6</td><td>Gym nhẹ</td></tr>
+          <tr><td>Thứ 7</td><td>Đi bộ ngoài trời 30 phút</td></tr>
+          <tr><td>Chủ nhật</td><td>Nghỉ chủ động, stretching</td></tr>
+        </tbody>
+      </table>
+      <p class="checklist-note"><strong>Lưu ý:</strong> Lặp lại lịch này trong tuần thứ hai. Không cần tập đủ nếu cơ thể mệt. Ưu tiên phục hồi hơn thành tích.</p>
+    </section>
+
+    <!-- Sleep tracking -->
+    <section class="tracking-card">
+      <h2 class="section-headline">8. Sleep tracking – đo kết quả mỗi ngày</h2>
+      <p class="lede">Đánh giá sự tiến bộ bằng dữ liệu thay vì chỉ dựa vào cảm giác. Chất lượng giấc ngủ và năng lượng ban ngày quan trọng hơn việc cố đạt một con số deep sleep trên đồng hồ thông minh.</p>
+      <div class="tracking-form">
+        <div class="tracking-field">
+          <label>Ngày</label>
+          <input type="text" placeholder="Ví dụ: Ngày 1">
+        </div>
+        <div class="tracking-field">
+          <label>Tổng thời gian ngủ (giờ)</label>
+          <input type="number" placeholder="Ví dụ: 7" step="0.5">
+        </div>
+        <div class="tracking-field">
+          <label>Chất lượng giấc ngủ</label>
+          <div class="tracking-options">
+            <label><input type="radio" name="quality" value="1"> 1 – Rất kém, tỉnh giấc nhiều</label>
+            <label><input type="radio" name="quality" value="2"> 2 – Kém</label>
+            <label><input type="radio" name="quality" value="3"> 3 – Trung bình</label>
+            <label><input type="radio" name="quality" value="4"> 4 – Khá tốt</label>
+            <label><input type="radio" name="quality" value="5"> 5 – Ngủ ngon, thức dậy sảng khoái</label>
+          </div>
+        </div>
+        <div class="tracking-field">
+          <label>Mức độ lo âu trong ngày (0–10)</label>
+          <div class="tracking-options">
+            <label><input type="radio" name="anxiety" value="0"> 0 = Không lo âu</label>
+            <label><input type="radio" name="anxiety" value="5"> 5 = Trung bình</label>
+            <label><input type="radio" name="anxiety" value="10"> 10 = Rất nghiêm trọng</label>
+          </div>
+        </div>
+        <div class="tracking-field">
+          <label>Mức năng lượng ban ngày</label>
+          <div class="tracking-options">
+            <label><input type="radio" name="energy" value="1"> 1 – Kiệt sức, buồn ngủ liên tục</label>
+            <label><input type="radio" name="energy" value="2"> 2 – Rất mệt</label>
+            <label><input type="radio" name="energy" value="3"> 3 – Bình thường</label>
+            <label><input type="radio" name="energy" value="4"> 4 – Khá tỉnh táo</label>
+            <label><input type="radio" name="energy" value="5"> 5 – Rất tỉnh táo, tập trung tốt</label>
+          </div>
+        </div>
+        <div class="tracking-field" style="grid-column: 1 / -1;">
+          <label>Ghi chú</label>
+          <textarea rows="2" placeholder="Ví dụ: tỉnh lúc 3h sáng, mơ nhiều, đau đầu, khó thở..." style="width:100%; padding:var(--space-sm); border:var(--rule-stone); background:var(--background);"></textarea>
+        </div>
+      </div>
+      <div class="tracking-actions">
+        <button class="btn pri">Lưu ngày và chuyển tiếp</button>
+        <button class="btn">Sao chép nhật ký</button>
+      </div>
+    </section>
+
+    <!-- Key points -->
+    <section class="key-points">
+      <h2 class="section-headline">9. Ba điều muốn bạn đặc biệt lưu ý</h2>
+      <ol>
+        <li><strong>Đừng cố ngủ bù bằng cách nằm trên giường quá lâu.</strong> Nếu có buồn ngủ ban ngày, có thể ngủ ngắn 10–20 phút trước 15:00. Không cần ép bản thân thức khi quá buồn ngủ.</li>
+        <li><strong>Đừng tập trung quá nhiều vào cortisol.</strong> Cortisol là hormone cần thiết cho hoạt động bình thường. Điều bạn cần là xử lý lo âu và mất ngủ. Nếu mất ngủ kéo dài, CBT-I (liệu pháp nhận thức hành vi dành cho mất ngủ) là phương pháp điều trị có bằng chứng tốt, đáng ưu tiên hơn việc tự tìm thuốc hoặc supplement.</li>
+        <li><strong>Đừng bỏ qua sức khỏe tâm thần.</strong> Nếu đã được chẩn đoán rối loạn lo âu, hãy trao đổi với bác sĩ hoặc chuyên gia tâm lý về điều trị song song. Nếu có dùng thuốc, không tự ý ngưng hoặc thay đổi liều.</li>
+      </ol>
+    </section>
+
+    <!-- Survey -->
+    <section class="survey-card">
+      <h2 class="section-headline">10. Tư vấn để điều chỉnh chương trình</h2>
+      <p class="lede">Có bốn thông tin sẽ giúp phân biệt mất ngủ do lo âu, rối loạn nhịp ngủ hay một vấn đề khác.</p>
+      <div class="survey-question">
+        <h3>1. Vấn đề giấc ngủ lớn nhất hiện nay?</h3>
+        <div class="survey-options">
+          <label><input type="radio" name="q1" checked> Khó vào giấc, nằm lâu mới ngủ <span class="survey-selected">(đã chọn)</span></label>
+          <label><input type="radio" name="q1"> Thức giấc nhiều lần giữa đêm</label>
+          <label><input type="radio" name="q1"> Ngủ nông, mơ nhiều</label>
+          <label><input type="radio" name="q1"> Thức dậy quá sớm và không ngủ lại được</label>
+          <label><input type="radio" name="q1"> Kết hợp nhiều vấn đề</label>
+        </div>
+      </div>
+      <div class="survey-question">
+        <h3>2. Khi nhắm mắt chuẩn bị ngủ, bạn cảm thấy thế nào?</h3>
+        <div class="survey-options">
+          <label><input type="radio" name="q2"> Não vẫn tỉnh, nghe được mọi thứ xung quanh</label>
+          <label><input type="radio" name="q2" checked> Suy nghĩ liên tục, không dừng được <span class="survey-selected">(đã chọn)</span></label>
+          <label><input type="radio" name="q2"> Tim đập nhanh, hồi hộp</label>
+          <label><input type="radio" name="q2"> Cơ thể mệt nhưng đầu óc tỉnh</label>
+          <label><input type="radio" name="q2"> Cảm giác hụt hơi</label>
+        </div>
+      </div>
+      <div class="survey-question">
+        <h3>3. Hiện tại bạn có dùng thuốc hoặc supplement hỗ trợ ngủ không?</h3>
+        <div class="survey-options">
+          <label><input type="radio" name="q3" checked> Không sử dụng <span class="survey-selected">(đã chọn)</span></label>
+          <label><input type="radio" name="q3"> Melatonin</label>
+          <label><input type="radio" name="q3"> Thuốc ngủ kê đơn</label>
+          <label><input type="radio" name="q3"> Supplement khác</label>
+        </div>
+      </div>
+      <div class="survey-question">
+        <h3>4. Tình trạng rối loạn lo âu của bạn?</h3>
+        <div class="survey-options">
+          <label><input type="radio" name="q4"> Đã được bác sĩ chẩn đoán</label>
+          <label><input type="radio" name="q4" checked> Tự nhận thấy triệu chứng, chưa khám <span class="survey-selected">(đã chọn)</span></label>
+          <label><input type="radio" name="q4"> Đang điều trị với bác sĩ</label>
+        </div>
+      </div>
+      <div class="tracking-actions" style="margin-top:var(--space-lg);">
+        <button class="btn pri">Gửi câu trả lời</button>
+      </div>
+    </section>
+
+    <p class="conclusion">Mục tiêu 14 ngày không phải ép mình ngủ thật sâu, mà là khiến cơ thể dần cảm thấy an toàn để tự ngủ. Đừng biến hành trình phục hồi thành thêm một nguồn áp lực mới nhé.</p>
+
+    <footer style="margin-top:var(--space-3xl);padding-top:var(--space-lg);border-top:var(--rule-stone);color:var(--on-surface-variant);font-size:0.8125rem;">
+      Nghiên Cứu Lâm Sàng · AML Sau Ghép Tủy
+    </footer>
+  </div>
+</body>
+</html>
