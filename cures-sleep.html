@@ -649,6 +649,59 @@
       </div>
     </section>
 
+    <!-- Sleep tracking -->
+    <section class="tracking-card">
+      <h2 class="section-headline">Sleep tracking</h2>
+      <div class="tracking-form">
+        <div class="tracking-field" style="display:flex; gap:var(--space-sm);">
+          <div style="flex:1;">
+            <label>Ngày</label>
+            <input type="text" id="sleep-date" placeholder="Ví dụ: Ngày 1">
+          </div>
+          <div style="flex:1;">
+            <label>Tổng thời gian ngủ (giờ)</label>
+            <input type="number" id="sleep-hours" placeholder="7" step="0.5">
+          </div>
+        </div>
+        <div class="tracking-field">
+          <label>Chất lượng giấc ngủ</label>
+          <div class="tracking-options">
+            <label><input type="radio" name="sleep-quality" id="quality-1" value="1"> 1 – Rất kém, tỉnh giấc nhiều</label>
+            <label><input type="radio" name="sleep-quality" id="quality-2" value="2"> 2 – Kém</label>
+            <label><input type="radio" name="sleep-quality" id="quality-3" value="3"> 3 – Trung bình</label>
+            <label><input type="radio" name="sleep-quality" id="quality-4" value="4"> 4 – Khá tốt</label>
+            <label><input type="radio" name="sleep-quality" id="quality-5" value="5"> 5 – Ngủ ngon, thức dậy sảng khoái</label>
+          </div>
+        </div>
+        <div class="tracking-field">
+          <label>Mức độ lo âu trong ngày (0–10)</label>
+          <div class="tracking-options">
+            <label><input type="radio" name="sleep-anxiety" id="anxiety-0" value="0"> 0 = Không lo âu</label>
+            <label><input type="radio" name="sleep-anxiety" id="anxiety-5" value="5"> 5 = Trung bình</label>
+            <label><input type="radio" name="sleep-anxiety" id="anxiety-10" value="10"> 10 = Rất nghiêm trọng</label>
+          </div>
+        </div>
+        <div class="tracking-field">
+          <label>Mức năng lượng ban ngày</label>
+          <div class="tracking-options">
+            <label><input type="radio" name="sleep-energy" id="energy-1" value="1"> 1 – Kiệt sức, buồn ngủ liên tục</label>
+            <label><input type="radio" name="sleep-energy" id="energy-2" value="2"> 2 – Rất mệt</label>
+            <label><input type="radio" name="sleep-energy" id="energy-3" value="3"> 3 – Bình thường</label>
+            <label><input type="radio" name="sleep-energy" id="energy-4" value="4"> 4 – Khá tỉnh táo</label>
+            <label><input type="radio" name="sleep-energy" id="energy-5" value="5"> 5 – Rất tỉnh táo, tập trung tốt</label>
+          </div>
+        </div>
+        <div class="tracking-field" style="grid-column: 1 / -1;">
+          <label>Ghi chú</label>
+          <textarea id="sleep-notes" rows="2" placeholder="Ví dụ: tỉnh lúc 3h sáng, mơ nhiều, đau đầu, khó thở..." style="width:100%; padding:var(--space-sm); border:var(--rule-stone); background:var(--background);"></textarea>
+        </div>
+      </div>
+      <div class="tracking-actions">
+        <button id="btn-save-sleep" class="btn pri">Lưu ngày và chuyển tiếp</button>
+        <button id="btn-copy-sleep" class="btn">Sao chép nhật ký</button>
+      </div>
+    </section>
+
     <!-- Checklist buổi sáng -->
     <section class="checklist-section">
       <h2 class="section-headline" id="checklist-sang">1. Checklist buổi sáng (06:30–09:00)</h2>
@@ -883,59 +936,7 @@
 
 
 
-    <!-- Sleep tracking -->
-    <section class="tracking-card">
-      <h2 class="section-headline">8. Sleep tracking – đo kết quả mỗi ngày</h2>
-      <p class="lede">Đánh giá sự tiến bộ bằng dữ liệu thay vì chỉ dựa vào cảm giác. Chất lượng giấc ngủ và năng lượng ban ngày quan trọng hơn việc cố đạt một con số deep sleep trên đồng hồ thông minh.</p>
-      <div class="tracking-form">
-        <div class="tracking-field" style="display:flex; gap:var(--space-sm);">
-          <div style="flex:1;">
-            <label>Ngày</label>
-            <input type="text" id="sleep-date" placeholder="Ví dụ: Ngày 1">
-          </div>
-          <div style="flex:1;">
-            <label>Tổng thời gian ngủ (giờ)</label>
-            <input type="number" id="sleep-hours" placeholder="7" step="0.5">
-          </div>
-        </div>
-        <div class="tracking-field">
-          <label>Chất lượng giấc ngủ</label>
-          <div class="tracking-options">
-            <label><input type="radio" name="sleep-quality" id="quality-1" value="1"> 1 – Rất kém, tỉnh giấc nhiều</label>
-            <label><input type="radio" name="sleep-quality" id="quality-2" value="2"> 2 – Kém</label>
-            <label><input type="radio" name="sleep-quality" id="quality-3" value="3"> 3 – Trung bình</label>
-            <label><input type="radio" name="sleep-quality" id="quality-4" value="4"> 4 – Khá tốt</label>
-            <label><input type="radio" name="sleep-quality" id="quality-5" value="5"> 5 – Ngủ ngon, thức dậy sảng khoái</label>
-          </div>
-        </div>
-        <div class="tracking-field">
-          <label>Mức độ lo âu trong ngày (0–10)</label>
-          <div class="tracking-options">
-            <label><input type="radio" name="sleep-anxiety" id="anxiety-0" value="0"> 0 = Không lo âu</label>
-            <label><input type="radio" name="sleep-anxiety" id="anxiety-5" value="5"> 5 = Trung bình</label>
-            <label><input type="radio" name="sleep-anxiety" id="anxiety-10" value="10"> 10 = Rất nghiêm trọng</label>
-          </div>
-        </div>
-        <div class="tracking-field">
-          <label>Mức năng lượng ban ngày</label>
-          <div class="tracking-options">
-            <label><input type="radio" name="sleep-energy" id="energy-1" value="1"> 1 – Kiệt sức, buồn ngủ liên tục</label>
-            <label><input type="radio" name="sleep-energy" id="energy-2" value="2"> 2 – Rất mệt</label>
-            <label><input type="radio" name="sleep-energy" id="energy-3" value="3"> 3 – Bình thường</label>
-            <label><input type="radio" name="sleep-energy" id="energy-4" value="4"> 4 – Khá tỉnh táo</label>
-            <label><input type="radio" name="sleep-energy" id="energy-5" value="5"> 5 – Rất tỉnh táo, tập trung tốt</label>
-          </div>
-        </div>
-        <div class="tracking-field" style="grid-column: 1 / -1;">
-          <label>Ghi chú</label>
-          <textarea id="sleep-notes" rows="2" placeholder="Ví dụ: tỉnh lúc 3h sáng, mơ nhiều, đau đầu, khó thở..." style="width:100%; padding:var(--space-sm); border:var(--rule-stone); background:var(--background);"></textarea>
-        </div>
-      </div>
-      <div class="tracking-actions">
-        <button id="btn-save-sleep" class="btn pri">Lưu ngày và chuyển tiếp</button>
-        <button id="btn-copy-sleep" class="btn">Sao chép nhật ký</button>
-      </div>
-    </section>
+
 
 
 
