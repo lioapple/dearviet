@@ -657,7 +657,7 @@
           <label>Ngày</label>
           <input type="date" id="sleep-date">
           <label style="margin-top:var(--space-sm); display:block;">Tổng thời gian ngủ (giờ)</label>
-          <input type="number" id="sleep-hours" placeholder="7" step="0.5">
+          <input type="number" id="sleep-hours" value="6" min="0" step="0.5">
         </div>
         <div class="tracking-field">
           <label>Chất lượng giấc ngủ</label>
@@ -976,6 +976,9 @@
         const notes = document.getElementById('sleep-notes').value.trim();
 
         if (!date) { msg.textContent = 'Vui lòng nhập ngày.'; msg.className = 'msg'; return; }
+
+        const hoursVal = parseFloat(hours);
+        if (!hours || hoursVal <= 0) { msg.textContent = 'Vui lòng nhập tổng thời gian ngủ lớn hơn 0.'; msg.className = 'msg'; return; }
 
         msg.textContent = 'Đang lưu…';
         msg.className = 'msg';
