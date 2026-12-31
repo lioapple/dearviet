@@ -571,6 +571,8 @@
       padding-top: var(--space-lg);
       margin-top: var(--space-2xl);
     }
+    .msg { margin-top: var(--space-md); font-size: 0.875rem; color: var(--on-surface-variant); }
+    .msg.ok { color: var(--positive); }
 
     @media (max-width: 760px) {
       .hub-grid { grid-template-columns: 1fr; }
@@ -889,48 +891,48 @@
       <div class="tracking-form">
         <div class="tracking-field">
           <label>Ngày</label>
-          <input type="text" placeholder="Ví dụ: Ngày 1">
+          <input type="text" id="sleep-date" placeholder="Ví dụ: Ngày 1">
         </div>
         <div class="tracking-field">
           <label>Tổng thời gian ngủ (giờ)</label>
-          <input type="number" placeholder="Ví dụ: 7" step="0.5">
+          <input type="number" id="sleep-hours" placeholder="Ví dụ: 7" step="0.5">
         </div>
         <div class="tracking-field">
           <label>Chất lượng giấc ngủ</label>
           <div class="tracking-options">
-            <label><input type="radio" name="quality" value="1"> 1 – Rất kém, tỉnh giấc nhiều</label>
-            <label><input type="radio" name="quality" value="2"> 2 – Kém</label>
-            <label><input type="radio" name="quality" value="3"> 3 – Trung bình</label>
-            <label><input type="radio" name="quality" value="4"> 4 – Khá tốt</label>
-            <label><input type="radio" name="quality" value="5"> 5 – Ngủ ngon, thức dậy sảng khoái</label>
+            <label><input type="radio" name="sleep-quality" id="quality-1" value="1"> 1 – Rất kém, tỉnh giấc nhiều</label>
+            <label><input type="radio" name="sleep-quality" id="quality-2" value="2"> 2 – Kém</label>
+            <label><input type="radio" name="sleep-quality" id="quality-3" value="3"> 3 – Trung bình</label>
+            <label><input type="radio" name="sleep-quality" id="quality-4" value="4"> 4 – Khá tốt</label>
+            <label><input type="radio" name="sleep-quality" id="quality-5" value="5"> 5 – Ngủ ngon, thức dậy sảng khoái</label>
           </div>
         </div>
         <div class="tracking-field">
           <label>Mức độ lo âu trong ngày (0–10)</label>
           <div class="tracking-options">
-            <label><input type="radio" name="anxiety" value="0"> 0 = Không lo âu</label>
-            <label><input type="radio" name="anxiety" value="5"> 5 = Trung bình</label>
-            <label><input type="radio" name="anxiety" value="10"> 10 = Rất nghiêm trọng</label>
+            <label><input type="radio" name="sleep-anxiety" id="anxiety-0" value="0"> 0 = Không lo âu</label>
+            <label><input type="radio" name="sleep-anxiety" id="anxiety-5" value="5"> 5 = Trung bình</label>
+            <label><input type="radio" name="sleep-anxiety" id="anxiety-10" value="10"> 10 = Rất nghiêm trọng</label>
           </div>
         </div>
         <div class="tracking-field">
           <label>Mức năng lượng ban ngày</label>
           <div class="tracking-options">
-            <label><input type="radio" name="energy" value="1"> 1 – Kiệt sức, buồn ngủ liên tục</label>
-            <label><input type="radio" name="energy" value="2"> 2 – Rất mệt</label>
-            <label><input type="radio" name="energy" value="3"> 3 – Bình thường</label>
-            <label><input type="radio" name="energy" value="4"> 4 – Khá tỉnh táo</label>
-            <label><input type="radio" name="energy" value="5"> 5 – Rất tỉnh táo, tập trung tốt</label>
+            <label><input type="radio" name="sleep-energy" id="energy-1" value="1"> 1 – Kiệt sức, buồn ngủ liên tục</label>
+            <label><input type="radio" name="sleep-energy" id="energy-2" value="2"> 2 – Rất mệt</label>
+            <label><input type="radio" name="sleep-energy" id="energy-3" value="3"> 3 – Bình thường</label>
+            <label><input type="radio" name="sleep-energy" id="energy-4" value="4"> 4 – Khá tỉnh táo</label>
+            <label><input type="radio" name="sleep-energy" id="energy-5" value="5"> 5 – Rất tỉnh táo, tập trung tốt</label>
           </div>
         </div>
         <div class="tracking-field" style="grid-column: 1 / -1;">
           <label>Ghi chú</label>
-          <textarea rows="2" placeholder="Ví dụ: tỉnh lúc 3h sáng, mơ nhiều, đau đầu, khó thở..." style="width:100%; padding:var(--space-sm); border:var(--rule-stone); background:var(--background);"></textarea>
+          <textarea id="sleep-notes" rows="2" placeholder="Ví dụ: tỉnh lúc 3h sáng, mơ nhiều, đau đầu, khó thở..." style="width:100%; padding:var(--space-sm); border:var(--rule-stone); background:var(--background);"></textarea>
         </div>
       </div>
       <div class="tracking-actions">
-        <button class="btn pri">Lưu ngày và chuyển tiếp</button>
-        <button class="btn">Sao chép nhật ký</button>
+        <button id="btn-save-sleep" class="btn pri">Lưu ngày và chuyển tiếp</button>
+        <button id="btn-copy-sleep" class="btn">Sao chép nhật ký</button>
       </div>
     </section>
 
@@ -944,5 +946,81 @@
       Nghiên Cứu Lâm Sàng · AML Sau Ghép Tủy
     </footer>
   </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (function() {
+      const SUPABASE_URL = 'https://tfjqxhswsjnngipwmkad.supabase.co';
+      const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRmanF4aHN3c25uZ2lwd21rYWQiLCJyb2xlIjoiYW5vbiIsImlhdCI6MTc5NjU2MTQyMCwiZXhwIjoyMTEyMTM3NDIwfQ.g-gCq7lH0Mu2IAnVZgGUl1PRx53phKpIecVxxXAy3mI';
+      const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+      const msg = document.createElement('p');
+      msg.className = 'msg';
+      msg.style.marginTop = 'var(--space-md)';
+      document.querySelector('.tracking-actions').after(msg);
+
+      function getChecked(name) {
+        const el = document.querySelector('input[name="' + name + '"]:checked');
+        return el ? el.value : null;
+      }
+
+      document.getElementById('btn-save-sleep').addEventListener('click', async () => {
+        const date = document.getElementById('sleep-date').value.trim();
+        const hours = document.getElementById('sleep-hours').value.trim();
+        const quality = getChecked('sleep-quality');
+        const anxiety = getChecked('sleep-anxiety');
+        const energy = getChecked('sleep-energy');
+        const notes = document.getElementById('sleep-notes').value.trim();
+
+        if (!date) { msg.textContent = 'Vui lòng nhập ngày.'; msg.className = 'msg'; return; }
+
+        msg.textContent = 'Đang lưu…';
+        msg.className = 'msg';
+
+        try {
+          const { error } = await sb.from('sleep_logs').insert({
+            sleep_date: date,
+            sleep_hours: hours ? parseFloat(hours) : null,
+            sleep_quality: quality ? parseInt(quality) : null,
+            anxiety_level: anxiety ? parseInt(anxiety) : null,
+            energy_level: energy ? parseInt(energy) : null,
+            notes: notes || null,
+            created_at: new Date().toISOString()
+          });
+          if (error) throw error;
+          msg.className = 'msg ok';
+          msg.textContent = 'Đã lưu nhật ký giấc ngủ vào cơ sở dữ liệu.';
+          document.getElementById('sleep-date').value = '';
+          document.getElementById('sleep-hours').value = '';
+          document.getElementById('sleep-notes').value = '';
+          document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+        } catch (e) {
+          msg.className = 'msg';
+          msg.textContent = 'Lỗi lưu: ' + e.message;
+        }
+      });
+
+      document.getElementById('btn-copy-sleep').addEventListener('click', () => {
+        const date = document.getElementById('sleep-date').value.trim();
+        const hours = document.getElementById('sleep-hours').value.trim();
+        const quality = getChecked('sleep-quality');
+        const anxiety = getChecked('sleep-anxiety');
+        const energy = getChecked('sleep-energy');
+        const notes = document.getElementById('sleep-notes').value.trim();
+        const text = [
+          'Ngày: ' + date,
+          'Giờ ngủ: ' + hours + 'h',
+          'Chất lượng: ' + quality + '/5',
+          'Lo âu: ' + anxiety + '/10',
+          'Năng lượng: ' + energy + '/5',
+          'Ghi chú: ' + notes
+        ].join('\n');
+        navigator.clipboard.writeText(text).then(() => {
+          msg.className = 'msg ok';
+          msg.textContent = 'Đã sao chép nhật ký vào clipboard.';
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
