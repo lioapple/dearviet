@@ -324,25 +324,22 @@
       margin-bottom: var(--space-lg);
     }
     .checklist-card {
-      border: var(--rule-stone);
-      background: var(--surface-pure);
-      padding: var(--space-md);
+      padding: var(--space-xs) 0;
     }
     .checklist-card h3 {
-      font-family: var(--font-headline);
-      font-size: 1.05rem;
-      margin: 0 0 var(--space-sm) 0;
-      color: var(--on-surface);
+      display: none;
     }
     .checklist-card ul {
       margin: 0;
-      padding-left: 1.2rem;
+      padding-left: 0;
       color: var(--on-surface-variant);
       font-size: 0.875rem;
       line-height: 1.6;
+      list-style: none;
     }
     .checklist-card li {
       margin-bottom: var(--space-xs);
+      list-style: none;
     }
     .checklist-card li input[type="checkbox"] {
       margin-right: var(--space-xs);
@@ -657,37 +654,31 @@
       <p class="checklist-meta">Ưu tiên cao nhất · Morning routine · 0/6</p>
       <div class="checklist-grid">
         <div class="checklist-card">
-          <h3>Thức dậy</h3>
           <ul>
             <li><input type="checkbox">Thức dậy cùng một giờ, kể cả cuối tuần.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Ánh sáng</h3>
           <ul>
             <li><input type="checkbox">Ra ngoài tiếp xúc ánh sáng tự nhiên 20–30 phút.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Đi bộ</h3>
           <ul>
             <li><input type="checkbox">Đi bộ nhẹ 10–15 phút.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Nước</h3>
           <ul>
             <li><input type="checkbox">Uống một cốc nước.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Ăn sáng</h3>
           <ul>
             <li><input type="checkbox">Có protein: trứng, sữa chua, đậu hoặc cá.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Điện thoại</h3>
           <ul>
             <li><input type="checkbox">Không kiểm tra điện thoại và tin tức ngay khi vừa thức dậy.</li>
           </ul>
@@ -702,55 +693,46 @@
       <p class="checklist-meta">Mục tiêu: ổn định năng lượng, tránh yếu tố kích thích làm gián đoạn giấc ngủ · Nutrition checklist · 0/9</p>
       <div class="checklist-grid">
         <div class="checklist-card">
-          <h3>3 bữa ăn</h3>
           <ul>
             <li><input type="checkbox">Ăn đủ 3 bữa, không bỏ bữa để giảm cân.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Protein</h3>
           <ul>
             <li><input type="checkbox">Có protein trong mỗi bữa ăn.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Rau xanh &amp; trái cây</h3>
           <ul>
             <li><input type="checkbox">Ăn rau xanh và trái cây mỗi ngày.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Magnesium</h3>
           <ul>
             <li><input type="checkbox">Thực phẩm giàu magnesium: hạt bí, hạnh nhân, rau xanh.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Cá</h3>
           <ul>
             <li><input type="checkbox">Ăn cá 2–3 lần/tuần.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Nước</h3>
           <ul>
             <li><input type="checkbox">Uống đủ nước trong ngày, giảm uống nhiều sát giờ ngủ.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Cà phê</h3>
           <ul>
             <li><input type="checkbox">Không uống cà phê sau 12:00–13:00.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Rượu</h3>
           <ul>
             <li><input type="checkbox">Không uống rượu để dễ ngủ.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Ăn tối</h3>
           <ul>
             <li><input type="checkbox">Tránh ăn quá no trong 2–3 giờ trước khi ngủ.</li>
           </ul>
@@ -765,7 +747,6 @@
       <p class="checklist-meta">Chuyển trọng tâm từ tăng hiệu suất tập luyện sang phục hồi trong hai tuần này.</p>
       <div class="checklist-grid">
         <div class="checklist-card">
-          <h3>Đi bộ</h3>
           <ul>
             <li><input type="checkbox">20–30 phút mỗi ngày.</li>
             <li><input type="checkbox">Cường độ nhẹ đến vừa.</li>
@@ -773,7 +754,6 @@
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Strength training</h3>
           <ul>
             <li><input type="checkbox">3 buổi/tuần.</li>
             <li><input type="checkbox">Giảm tải 20–30% so với cường độ thường lệ nếu đang mệt.</li>
@@ -781,7 +761,6 @@
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Yoga / stretching</h3>
           <ul>
             <li><input type="checkbox">10–15 phút mỗi tối.</li>
             <li><input type="checkbox">Giãn cổ, vai, lưng, hông.</li>
@@ -798,27 +777,23 @@
       <p class="checklist-meta">Phần đầu tư nhiều nhất. Mục tiêu: học cách để suy nghĩ xuất hiện mà không phải phản ứng với chúng.</p>
       <div class="checklist-grid">
         <div class="checklist-card">
-          <h3>Mindfulness sáng</h3>
           <ul>
             <li><input type="checkbox">5 phút: quan sát hơi thở tự nhiên.</li>
             <li><input type="checkbox">Nhận biết cảm giác cơ thể.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Reset trưa</h3>
           <ul>
             <li><input type="checkbox">5 phút: ngồi yên, thả lỏng vai.</li>
             <li><input type="checkbox">Nhận biết suy nghĩ đang xuất hiện.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Body scan tối</h3>
           <ul>
             <li><input type="checkbox">10 phút: thư giãn trán, hàm, vai, bụng, chân.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Gratitude journaling</h3>
           <ul>
             <li><input type="checkbox">5 phút: viết 3 điều tích cực trong ngày, dù nhỏ.</li>
           </ul>
@@ -855,55 +830,46 @@
       <p class="checklist-meta">Quan trọng đối với người mất ngủ · Evening checklist · 0/9</p>
       <div class="checklist-grid">
         <div class="checklist-card">
-          <h3>Ăn tối</h3>
           <ul>
             <li><input type="checkbox">Ăn tối trước 19:30 nếu phù hợp lịch sinh hoạt.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Căng thẳng</h3>
           <ul>
             <li><input type="checkbox">Không làm việc hoặc xử lý vấn đề căng thẳng sau 20:30.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Ánh sáng</h3>
           <ul>
             <li><input type="checkbox">Giảm ánh sáng trong nhà từ 20:30.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Tắm</h3>
           <ul>
             <li><input type="checkbox">Tắm nước ấm trước khi ngủ khoảng 60–90 phút.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Nội dung</h3>
           <ul>
             <li><input type="checkbox">Không xem tin tức, thị trường crypto hoặc nội dung kích thích trước ngủ.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Viết giấy</h3>
           <ul>
             <li><input type="checkbox">Viết những lo lắng và công việc ngày mai ra giấy.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Thư giãn</h3>
           <ul>
             <li><input type="checkbox">Thực hiện body scan hoặc PMR 10 phút.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Lên giường</h3>
           <ul>
             <li><input type="checkbox">Lên giường khi có cảm giác buồn ngủ.</li>
           </ul>
         </div>
         <div class="checklist-card">
-          <h3>Tỉnh dậy</h3>
           <ul>
             <li><input type="checkbox">Nếu tỉnh táo lâu trên giường, ra ngoài ngồi thư giãn dưới ánh sáng yếu rồi quay lại khi buồn ngủ.</li>
           </ul>
