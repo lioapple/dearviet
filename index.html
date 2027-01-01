@@ -235,7 +235,7 @@ function show(d,q,first){var l=L[cur],r=R[l.id]||{},h;
  if(l.kind==="quote")h='<p class="meta">'+esc(l.day)+'</p><div class="rule"></div><p class="qt">“'+esc(l.body.join(" "))+'”</p><p class="qa">— '+esc(l.author||"")+'</p>'+(l.tr?'<p class="tr">'+esc(l.tr)+'</p>':"");
  else h='<p class="meta">'+esc(l.ch)+(l.ch?" · ":"")+esc(l.day)+'</p><h2>'+esc(l.title)+'</h2><div class="rule"></div><div class="body">'+l.body.map(function(p,i){return'<p style="--i:'+i+'">'+esc(p)+'</p>'}).join("")+'<p class="sig" style="--i:'+l.body.length+'">'+esc(SIGN[l.lang]||SIGN.vi)+'<svg class="stamp sigst" viewBox="0 0 80 80" aria-hidden="true"><use href="#wax"/></svg></p></div>';
  h+=mediaHtml(l);if(l.itype!=="none"&&l.kind!=="quote")h+=askHtml(l,r);
- var el=$("letter");el.innerHTML=h;el.lang=l.lang;el.className="letter"+(q?" quiet":first?" inUp":d>0?" inR":d<0?" inL":"");list();if(SESSION&&!OPENED[l.id]){OPENED[l.id]=1;api("opened",{session:SESSION,letter_id:l.id}).catch(function(){})}}
+ var el=$("letter");el.innerHTML=h;el.lang=l.lang;el.className="letter"+(q?" quiet":first?" inUp":d>0?" inR":d<0?" inL":"");list();var t=$("txt");if(t){t.style.height="auto";t.style.height=t.scrollHeight+"px"}if(SESSION&&!OPENED[l.id]){OPENED[l.id]=1;api("opened",{session:SESSION,letter_id:l.id}).catch(function(){})}}
 var going=false;
 function go(i){if(going||i===cur||i<0||i>=L.length)return;going=true;var d=i>cur?1:-1;$("letter").className="letter "+(d>0?"outL":"outR");setTimeout(function(){cur=i;show(d);window.scrollTo(0,0);going=false},420)}
 var RR=[-4,2,-2],YY=[6,18,10];
@@ -273,7 +273,7 @@ document.addEventListener("click",function(e){var t=e.target,b;
   if(!r.sel&&!r.text){$("done").textContent="…";return}
   t.disabled=true;api("respond",{session:SESSION,letter_id:l2.id,selected_option:r.sel||null,response_text:r.text||null}).then(function(x){if(x.data.ok){r.saved=1;R[l2.id]=r;show(0,1)}else{t.disabled=false;$("done").textContent=x.status===401?"Phiên đã hết hạn, hãy tải lại trang":"Chưa gửi được, em thử lại nhé"}}).catch(function(){t.disabled=false;$("done").textContent="Chưa gửi được, em thử lại nhé"})}
 });
-document.addEventListener("input",function(e){if(e.target.id==="txt"){var l=L[cur];R[l.id]={text:e.target.value}}});
+document.addEventListener("input",function(e){if(e.target.id==="txt"){var l=L[cur];R[l.id]={text:e.target.value};var t=e.target;t.style.height="auto";t.style.height=t.scrollHeight+"px"}});
 (function(){var tx=0,ty=0,track=false;
  function skip(el){return!el||el.closest("input,textarea,select,button,iframe,#list")}
  document.addEventListener("touchstart",function(e){
